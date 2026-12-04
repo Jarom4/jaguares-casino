@@ -1,0 +1,12 @@
+intento 1 | 1 passed in 6.31s | 
+intento 2 | 1 failed in 6.19s | E       AssertionError: sin tendencias observadas
+intento 3 | 1 failed in 5.29s | E       AssertionError: assert 11 > 40
+intento 4 | 1 passed in 6.12s | 
+intento 5 | 1 passed in 13.11s | 
+intento 6 | 1 passed in 11.66s | 
+intento 7 | 1 passed in 9.79s | 
+intento 8 | 1 failed in 7.36s | E       AssertionError: assert 10 > 40
+intento 9 | 1 failed in 7.71s | E       AssertionError: assert 11 > 40
+intento 10 | 1 passed in 9.36s | 
+intento 11 | 1 passed in 10.14s | 
+intento 12 | 1 passed in 8.91s | 

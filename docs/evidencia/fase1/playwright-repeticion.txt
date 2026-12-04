@@ -1,0 +1,26 @@
+
+Running 9 tests using 1 worker
+
+  ✓  1 [chromium] › tests/h1.spec.ts:162:3 › H1 · administrador con segundo factor › alta obligatoria de TOTP, panel, step-up y verificación de auditoría (19.1s)
+  ✓  2 [chromium] › tests/h8.spec.ts:38:3 › Póker contra la casa › igualar y retirarse: cartas ocultas, resultado, saldo, historial y verificación (27.7s)
+  ✓  3 [chromium] › tests/h8.spec.ts:78:3 › Póker contra la casa › recargar a media partida la recupera sin cobrar dos veces; el doble clic es una sola decisión (8.2s)
+  ✓  4 [chromium] › tests/h8.spec.ts:103:5 › Póker contra la casa › la mesa se ve completa y legible a 390px, sin desbordar ni tapar tus cartas (5.0s)
+  ✓  5 [chromium] › tests/h8.spec.ts:103:5 › Póker contra la casa › la mesa se ve completa y legible a 360px, sin desbordar ni tapar tus cartas (2.2s)
+  ✓  6 [chromium] › tests/h8.spec.ts:103:5 › Póker contra la casa › la mesa se ve completa y legible a 820px, sin desbordar ni tapar tus cartas (3.5s)
+  ✓  7 [chromium] › tests/h8.spec.ts:103:5 › Póker contra la casa › la mesa se ve completa y legible a 1280px, sin desbordar ni tapar tus cartas (3.9s)
+  ✓  8 [chromium] › tests/h8.spec.ts:135:5 › H8 · el botón de jugar siempre a la vista › en los cinco juegos de mesa se ve sin bajar y al empezar se ve la mesa (1280px) (17.2s)
+  ✓  9 [chromium] › tests/h8.spec.ts:135:5 › H8 · el botón de jugar siempre a la vista › en los cinco juegos de mesa se ve sin bajar y al empezar se ve la mesa (390px) (7.7s)
+
+  9 passed (1.6m)
+docker : npm notice
+En C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\ops\scripts\e2e.ps1: 60 Carácter: 1
++ docker run --rm --init --ipc=host --network "container:$caddy" `
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice New major version of npm available! 11.20.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+[exit=0]

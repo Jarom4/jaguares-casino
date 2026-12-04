@@ -1,0 +1,74 @@
+# === SECRETOS Y CREDENCIALES (nunca al repositorio) ===
+.env
+.env.*
+!.env.example
+secrets/*
+!secrets/README.md
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+*.kdbx
+*credentials*.json
+service-account*.json
+.npmrc
+.pypirc
+.netrc
+*.token
+
+# === Datos, volcados y respaldos ===
+backups/
+*.dump
+*.sql.gz
+*.bak
+*.sqlite
+*.sqlite3
+*.db
+pgdata/
+
+# === Python ===
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+
+# === Node / Next.js ===
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+playwright-report/
+test-results/
+
+# === Sistema, editores y herramientas locales ===
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+.claude/
+*.log
+*.swp
+*.tmp
+
+# Artefactos temporales de Playwright (las capturas y el resultado sí se conservan)
+docs/evidencia/h1/e2e/artefactos/
+
+# Fase 3: paquetes de despliegue generados (imágenes y configuración)
+deploy/out/

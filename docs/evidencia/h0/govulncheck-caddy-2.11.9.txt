@@ -1,0 +1,115 @@
+=== Symbol Results ===
+
+Vulnerability #1: GO-2026-6975
+    Memory allocation amplification in W3C baggage parsing in
+    go.opentelemetry.io/otel
+  More info: https://pkg.go.dev/vuln/GO-2026-6975
+  Module: go.opentelemetry.io/otel
+    Found in: go.opentelemetry.io/otel@v1.46.0
+    Fixed in: go.opentelemetry.io/otel@v1.47.0
+    Vulnerable symbols found:
+      #1: baggage.Parse
+      #2: propagation.Baggage.Extract
+
+Vulnerability #2: GO-2026-6974
+    AttributeValueLengthLimit bypass via U+FFFD runes in
+    go.opentelemetry.io/otel/sdk
+  More info: https://pkg.go.dev/vuln/GO-2026-6974
+  Module: go.opentelemetry.io/otel
+    Found in: go.opentelemetry.io/otel@v1.46.0
+    Fixed in: N/A
+    Vulnerable symbols found:
+      #1: attrnorm.Truncate
+      #2: attrnorm.TruncateValue
+
+  Module: go.opentelemetry.io/otel/sdk
+    Found in: go.opentelemetry.io/otel/sdk@v1.46.0
+    Fixed in: go.opentelemetry.io/otel/sdk@v1.47.0
+    Vulnerable symbols found:
+      #1: attrnorm.Truncate
+      #2: attrnorm.TruncateValue
+
+  Module: go.opentelemetry.io/otel/sdk/log
+    Found in: go.opentelemetry.io/otel/sdk/log@v0.22.0
+    Fixed in: go.opentelemetry.io/otel/sdk/log@v1.47.0
+
+  Module: go.opentelemetry.io/otel/trace
+    Found in: go.opentelemetry.io/otel/trace@v1.46.0
+    Fixed in: go.opentelemetry.io/otel/trace@v1.47.0
+    Vulnerable symbols found:
+      #1: trace.autoSpan.AddEvent
+      #2: trace.autoSpan.AddLink
+      #3: trace.autoSpan.RecordError
+      #4: trace.autoSpan.SetAttributes
+      #5: trace.autoTracer.Start
+
+Vulnerability #3: GO-2026-6866
+    Check all ancestor namespace transitions when rendering raw text in html in
+    golang.org/x/net
+  More info: https://pkg.go.dev/vuln/GO-2026-6866
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.60.0
+    Fixed in: golang.org/x/net@v0.62.0
+    Vulnerable symbols found:
+      #1: html.Render
+
+Vulnerability #4: GO-2026-6865
+    Panic on two-block frames in github.com/klauspost/compress
+  More info: https://pkg.go.dev/vuln/GO-2026-6865
+  Module: github.com/klauspost/compress
+    Found in: github.com/klauspost/compress@v1.20.1
+    Fixed in: github.com/klauspost/compress@v1.20.2
+    Vulnerable symbols found:
+      #1: fse.Compress
+      #2: fse.Decompress
+      #3: huff0.Compress1X
+      #4: huff0.Compress4X
+      #5: huff0.EstimateSizes
+      Use '-show traces' to see the other 2 found symbols
+
+Vulnerability #5: GO-2026-6860
+    Avoid quadratic complexity when coalescing text nodes in html in
+    golang.org/x/net
+  More info: https://pkg.go.dev/vuln/GO-2026-6860
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.60.0
+    Fixed in: golang.org/x/net@v0.62.0
+    Vulnerable symbols found:
+      #1: html.Parse
+      #2: html.ParseFragment
+      #3: html.ParseFragmentWithOptions
+      #4: html.ParseWithOptions
+
+Vulnerability #6: GO-2026-6859
+    HTTP/1 server crash due to MaxBytesReader header race in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6859
+  Standard library
+    Found in: net/http@go1.27.3
+    Fixed in: net/http@go1.27.4
+    Vulnerable symbols found:
+      #1: http.CanonicalHeaderKey
+      #2: http.Client.CloseIdleConnections
+      #3: http.Client.Do
+      #4: http.Client.Get
+      #5: http.Client.Head
+      Use '-show traces' to see the other 144 found symbols
+
+Vulnerability #7: GO-2026-5932
+    The golang.org/x/crypto/openpgp package is unmaintained, unsafe by design,
+    and has known security issues
+  More info: https://pkg.go.dev/vuln/GO-2026-5932
+  Module: golang.org/x/crypto
+    Found in: golang.org/x/crypto@v0.57.0
+    Fixed in: golang.org/x/crypto@v0.58.1-0.20261009181718-2f1f834330b2
+    Vulnerable symbols found:
+      #1: armor.golang.org/x/crypto/openpgp/armor/*
+      #2: clearsign.golang.org/x/crypto/openpgp/clearsign/*
+      #3: elgamal.golang.org/x/crypto/openpgp/elgamal/*
+      #4: errors.golang.org/x/crypto/openpgp/errors/*
+      #5: openpgp.golang.org/x/crypto/openpgp/*
+      Use '-show traces' to see the other 2 found symbols
+
+Your code is affected by 7 vulnerabilities from 5 modules and the Go standard library.
+This scan found no other vulnerabilities in packages you import or modules you
+require.
+Use '-show verbose' for more details.

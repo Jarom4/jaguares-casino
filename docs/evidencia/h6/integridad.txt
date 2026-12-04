@@ -1,0 +1,22 @@
+== verify-ledger
+Monederos: 284 · transacciones: 779 · entradas: 1722
+Ledger: OK
+== verify-rounds
+Rondas: 223
+MAL [ronda_abierta] round:ec9440ae-dc70-5ac7-85d4-f27abb10a9d2: ronda en RESERVED con la reserva abierta mas alla del plazo
+Rondas: 1 hallazgo(s)
+== recover-rounds
+Recuperadas: 0 reembolsadas, 0 fallidas, 0 omitidas, 1 partidas por pasos completadas (nunca se reembolsan).
+== verify-rounds
+Rondas: 223
+Rondas: OK
+== verify-audit
+Puntos de control: OK
+== BD: rondas por juego y estado
+blackjack|SETTLED|113
+dados|SETTLED|94
+ruleta|SETTLED|16
+== reservas cerradas mas de una vez
+0
+== saldos negativos
+0

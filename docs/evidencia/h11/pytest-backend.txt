@@ -1,0 +1,55 @@
+﻿docker :  Container vogel-casino-redis-1 Running 
+En C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\ops\scripts\test-backend.ps1: 22 Carácter: 8
++ $out = docker compose --profile tools run --rm tests @cmd 2>&1 | Out- ...
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container vogel-casino-redis-1 Running :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container vogel-casino-mailpit-1 Running 
+ Container vogel-casino-postgres-1 Running 
+ Container vogel-casino-mailpit-1 Waiting 
+ Container vogel-casino-postgres-1 Waiting 
+ Container vogel-casino-redis-1 Waiting 
+ Container vogel-casino-redis-1 Healthy 
+ Container vogel-casino-mailpit-1 Healthy 
+ Container vogel-casino-postgres-1 Healthy 
+ Container vogel-casino-tests-run-eb4b83c8e86d Creating 
+ Container vogel-casino-tests-run-eb4b83c8e86d Created 
+........................................................................ [  3%]
+........................................................................ [  7%]
+........................................................................ [ 11%]
+........................................................................ [ 15%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 26%]
+........................................................................ [ 30%]
+.......................
+MEDICION_MESAS {"conexiones": 18, "mesas": 3, "jugadas": 72, "segundos": 5.9, "api_ms_mediana": 96.2, "todos_sincronizados_ms_mediana": 98.9, "todos_sincronizados_ms_p95": 130.2, "todos_sincronizados_ms_max": 198.5, "mensajes_enviados": 438, "bytes_por_mensaje_medio": 3929, "mensaje_mas_grande_bytes": 5078}
+................................................. [ 33%]
+........................................................................ [ 37%]
+........................................................................ [ 41%]
+........................................................................ [ 45%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 56%]
+........................................................................ [ 60%]
+........................................................................ [ 64%]
+........................................................................ [ 67%]
+........................................................................ [ 71%]
+........................................................................ [ 75%]
+........................................................................ [ 79%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 90%]
+........................................................................ [ 94%]
+........................................................................ [ 98%]
+....................................                                     [100%]
+=============================== warnings summary ===============================
+../opt/venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /opt/venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1908 passed, 1 warning in 917.52s (0:15:17)
+
+[exit=0]

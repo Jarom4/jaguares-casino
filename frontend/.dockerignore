@@ -1,0 +1,8 @@
+node_modules
+.next
+out
+*.md
+.env
+.env.*
+secrets
+e2e

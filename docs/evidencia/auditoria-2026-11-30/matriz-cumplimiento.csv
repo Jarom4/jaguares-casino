@@ -1,0 +1,88 @@
+﻿ID,Categoría,Módulo,Requisito,Estado,Evidencia,Prueba existente,Prueba necesaria,Riesgo,Prioridad,Acción,Dependencias,Criterio de aceptación
+J-DAD-1,Juegos,Dados,"Reglas, pagos y RTP correctos",VALIDADO,36 combinaciones exactas; evidencia previa H12 (simulación),"22 unitarias, pytest 2026-11-30",—,—,P3,Conservar,—,Enumeración exacta sin diferencias
+J-DAD-2,Juegos,Dados,"Reserva, liquidación, idempotencia y recuperación",VALIDADO,pytest 2026-11-30; verify-rounds sobre copia,integración + verify-rounds,Repetir tras R1,R-01,P1,Conservar,R1,Verde tras cambiar el ledger
+J-DAD-3,Juegos,Dados,Interfaz funcional contra el servidor,VALIDADO PARCIALMENTE,E2E aislado 2026-11-30: 133/136,"h4, h6",Revisión visual del dueño,—,P3,Conservar,R11,E2E verde y aprobación
+J-BJ-1,Juegos,Blackjack,"Reglas declaradas (S17, 3:2, doblar, dividir por valor)",VALIDADO,60 000 rondas contra verificador independiente; evidencia previa H12 (simulación),"unitarias e integración, pytest 2026-11-30",—,—,P2,Conservar,—,0 discrepancias
+J-BJ-2,Juegos,Blackjack,Ventaja de la casa y RTP,IMPLEMENTADO NO VALIDADO,"Solo estrategia de referencia, IC amplio",simulación,Cálculo exacto,R-19,P1,Calcular,—,Cifra exacta verificada
+J-BJ-3,Juegos,Blackjack,"Estado, concurrencia, liquidación reanudable",VALIDADO,pytest 2026-11-30,58 de integración,Repetir tras R1,R-01,P1,Conservar,R1,Verde
+J-BJ-4,Juegos,Blackjack,Interfaz,VALIDADO PARCIALMENTE,E2E aislado 2026-11-30: 133/136,"h5, h7",Revisión visual,—,P3,Conservar,R11,E2E verde y aprobación
+J-RUL-1,Juegos,Ruleta,"Europea: selecciones, pagos y RTP 36/37",VALIDADO,5 809 pares exactos; evidencia previa H12 (simulación),"17 unitarias, 12 API, pytest 2026-11-30",—,—,P3,Conservar,—,Exacto
+J-RUL-2,Juegos,Ruleta,"Resultado CSPRNG, liquidación e idempotencia",VALIDADO,pytest 2026-11-30; traza verificable,integración,Repetir tras R1,R-01,P1,Conservar,R1,Verde
+J-RUL-3,Juegos,Ruleta,Interfaz,VALIDADO PARCIALMENTE,E2E aislado 2026-11-30: 133/136,h6,Revisión visual,—,P3,Conservar,R11,E2E y aprobación
+J-BAC-1,Juegos,Baccarat,"Tercera carta, comisión, probabilidades exactas",VALIDADO,árbol independiente; evidencia previa H12 (simulación),"18 unitarias, pytest 2026-11-30",—,—,P3,Conservar,—,Exacto
+J-BAC-2,Juegos,Baccarat,"Liquidación, idempotencia, recuperación",VALIDADO,pytest 2026-11-30,10 API,Repetir tras R1,R-01,P1,Conservar,R1,Verde
+J-BAC-3,Juegos,Baccarat,Interfaz,VALIDADO PARCIALMENTE,E2E aislado 2026-11-30: 133/136,h7,Revisión visual,—,P3,Conservar,R11,E2E y aprobación
+J-POK-1,Juegos,Póker,Evaluación de manos y botes,VALIDADO,2 598 960 manos; botes contra verificador; evidencia previa H12 (simulación),"27 de reglas y evaluador, pytest 2026-11-30",—,—,P2,Reutilizar,—,0 discrepancias
+J-POK-2,Juegos,Póker,Juego individual contra el sistema SIN bots ni multijugador,NO IMPLEMENTADO,servicio dependiente de bots,—,Suite del nuevo juego,R-04,P1,Reconstruir,R0,Criterios de R4
+J-POK-3,Juegos,Póker,Ventaja y RTP definidos,NO IMPLEMENTADO,no existen en Hold'em contra bots,—,RTP exacto,R-04,P1,Elegir variante,R0,RTP verificado
+J-POK-4,Juegos,Póker,Modalidad actual estable con varias personas,RIESGO,503 intermitente,test_h12_bots_api,Carga,R-06,P1,Investigar o retirar,R4,10 corridas
+J-CRA-1,Juegos,Crash,"Distribución, curva y RTP 99 %",VALIDADO,exacto en 99 901 multiplicadores; evidencia previa H12 (simulación),"test_arcade_math, pytest 2026-11-30",—,—,P2,Conservar,—,Exacto
+J-CRA-2,Juegos,Crash,"Cobro único, sin cobro tras la caída, recuperación",VALIDADO,pytest 2026-11-30,16 API,—,—,P1,Conservar,—,Verde
+J-CRA-3,Juegos,Crash,Ningún cobro a tiempo se pierde con carga o latencia,NO COMPROBADO,solo código,—,Carga y latencia,R-20,P1,Probar,R2,0 cobros a tiempo perdidos
+J-CRA-4,Juegos,Crash,Interfaz coherente con el servidor,VALIDADO PARCIALMENTE,E2E aislado 2026-11-30: 133/136,"h10, h10b (parte interceptada)",Revisión visual,R-23,P3,Conservar,R11,E2E y aprobación
+J-COM-1,Juegos,Motor,Resultado solo del CSPRNG del servidor y sin sesgo,VALIDADO,código y pytest 2026-11-30,"test_rng, fairness",—,R-21,P3,Conservar,—,Pruebas verdes
+E-01,Economía,General,"Sin depósitos, retiros ni conversión a dinero",VALIDADO,"inspección de rutas, tablas y dependencias",contratos de import,Repetir con deportes,—,P0,Mantener,R9,Ninguna ruta de pago
+E-02,Economía,Ledger,"Doble entrada, suma cero y saldos derivados",VALIDADO,disparadores; pytest 2026-11-30; verify-ledger en copia,"ledger_db_guards, service",—,—,P0,Conservar,—,Verde
+E-03,Economía,Ledger,Inmutabilidad frente al rol de la app,VALIDADO,privilegios y disparadores leídos en la base; pytest 2026-11-30,ledger_roles,—,R-03,P0,Conservar,—,UPDATE/DELETE rechazados
+E-04,Economía,Ledger,La base impide crear créditos sin juego,DEFECTO CONFIRMADO,PoC 1,ninguna,PoC como prueba,R-01,P0,Corregir,R1,PoC 1 falla
+E-05,Economía,Ledger,Detección de manipulación,DEFECTO CONFIRMADO,verificadores OK tras PoC; 0 puntos de control,"ledger_verify, audit",Alteración con anclaje,R-03,P0,Corregir,R1,Se detecta
+E-06,Economía,Billetera,"El cliente no modifica saldos (API, parámetros, IDOR)",VALIDADO,código; pytest 2026-11-30,"wallet_api, authorization",Fuzzing,—,P1,Conservar,—,Rechazos
+E-07,Economía,Billetera,Bono 24 h y recarga 12 h / 3 por semana,VALIDADO,también en la base; pytest 2026-11-30,"wallet_operations, economy",—,—,P1,Conservar,—,Verde
+E-08,Economía,Billetera,"Tope, excedente y liberación",VALIDADO,base y pytest 2026-11-30,"economy, wallet",—,—,P1,Conservar,—,Verde
+E-09,Economía,Ledger,Una reserva se liquida o reembolsa una sola vez,VALIDADO,índices únicos; pytest 2026-11-30,ledger_concurrency,—,—,P0,Conservar,—,Verde
+E-10,Economía,Ledger,Concurrencia sin duplicar créditos,VALIDADO PARCIALMENTE,pytest 2026-11-30; una prueba de 40 monederos intermitente,wallet/ledger concurrency,Carga estable,R-06,P0,Estabilizar,R2,10 corridas
+E-11,Economía,Reversiones,"Inversa exacta, una vez, sin saldo negativo",VALIDADO,pytest 2026-11-30,ledger_service,—,—,P1,Conservar,—,Verde
+E-12,Economía,Doble aprobación,"Dos personas, por la API",VALIDADO,pytest 2026-11-30; E2E,admin_adjustments,—,R-23,P0,Conservar,—,Verde
+E-13,Economía,Doble aprobación,Independiente del rol de la aplicación,DEFECTO CONFIRMADO,PoC 2,ninguna,PoC como prueba,R-02,P0,Corregir,R1,PoC 2 falla
+E-14,Economía,Clasificación,"Excluye bots, cuentas inactivas y perfiles privados",VALIDADO,código; pytest 2026-11-30,wallet_api,—,—,P3,Conservar,—,Verde
+S-01,Seguridad,Autenticación,"Registro, acceso y recuperación sin enumeración",VALIDADO,código; pytest 2026-11-30,"registration_login, recovery",Dinámica,—,P1,Conservar,—,Verde
+S-02,Seguridad,Sesiones,"Opacas, rotación, caducidad y revocación",VALIDADO,código; pytest 2026-11-30,sessions_csrf,—,—,P1,Conservar,—,Verde
+S-03,Seguridad,MFA,"TOTP, recuperación y WebAuthn",VALIDADO PARCIALMENTE,pytest 2026-11-30,"mfa, webauthn (virtual)",Llave física,—,P2,Conservar,R15,Prueba física
+S-04,Seguridad,RBAC,Denegar por defecto en la API,VALIDADO,pytest 2026-11-30,authorization,—,—,P1,Conservar,—,Verde
+S-05,Seguridad,RBAC,La base impide escalar privilegios desde la app,DEFECTO CONFIRMADO,privilegios y PoC 2,—,Escalada,R-02,P0,Corregir,R1,Rechazado por la base
+S-06,Seguridad,CSRF/CORS,Origin y token; sin CORS,VALIDADO,código; pytest 2026-11-30,sessions_csrf,—,—,P2,Conservar,—,Verde
+S-07,Seguridad,CSP/HTTPS,CSP con nonce y HTTPS,VALIDADO PARCIALMENTE,código; E2E aislado 2026-11-30: 133/136,E2E con certificado ignorado,TLS público,R-13,P2,Revisar en nube,R10,Validado con certificado real
+S-08,Seguridad,Límites,Límite de intentos que falla cerrado,VALIDADO PARCIALMENTE,pytest 2026-11-30,ratelimit,Expulsión y reinicio de Redis,R-15,P2,Endurecer,R10,Bloqueos persisten según política
+S-09,Seguridad,Código,"Sin inyección, XSS ni SSRF conocidos",VALIDADO PARCIALMENTE,Semgrep y bandit 0; revisión parcial,—,Dinámica y fuzzing,—,P2,Probar,R12,Sin hallazgos
+S-10,Seguridad,Dependencias,Sin HIGH/CRITICAL conocidos,VALIDADO,"Trivy, pip-audit, npm audit 2026-11-30",scan-security,Repetir periódicamente,—,P1,Mantener,—,0 en la fecha
+S-11,Seguridad,Contenedores,Endurecimiento y puertos solo locales,VALIDADO PARCIALMENTE,inspección del entorno aislado,verify-h0 (no ejecutado hoy),verify-h0 aislable,—,P2,Parametrizar verify-h0,R2,105/105 sobre el entorno auditado
+S-12,Seguridad,Secretos,Fuera de Git; sin secretos en historial,VALIDADO,gitleaks 2026-11-30,scan-security,—,—,P1,Mantener,—,Sin hallazgos
+S-13,Seguridad,Secretos,Rotación de claves,NO IMPLEMENTADO,código,—,Ensayo,R-11,P2,Diseñar,R10,Rotación sin pérdidas
+S-14,Seguridad,Logs,Sin datos sensibles,DEFECTO CONFIRMADO,registros de Caddy,—,Revisión automática,R-14,P2,Redactar,R7,0 coincidencias
+S-15,Seguridad,Privacidad,"Borrado, exportación y retención",NO IMPLEMENTADO,inspección,purge,Pruebas,R-16,P2,Diseñar,R10,Función probada
+S-16,Seguridad,Proxy,Denegar por defecto fuera del canal local,RIESGO,código,lan_channel,Sin cabecera,R-10,P2,Corregir,R10,Rechazado
+S-17,Seguridad,General,Prueba de penetración y carga,NO COMPROBADO,—,—,Ambas,—,P2,Planificar,R12,Informe sin altos
+A-01,Administración,Admin,Usuarios: listar y buscar,VALIDADO,paginación: pytest 2026-11-30; búsqueda: h8 en E2E aislado 2026-11-30: 133/136,"admin_adjustments, authorization, h8",Pruebas por función,R-14,P2,Conservar,R7,Criterios de R7
+A-02,Administración,Admin,Revocar sesiones,VALIDADO,pytest 2026-11-30,"admin_adjustments, authorization, h8",Pruebas por función,—,P2,Conservar,R7,Criterios de R7
+A-03,Administración,Admin,Solicitudes con doble aprobación en la interfaz,VALIDADO PARCIALMENTE,pytest 2026-11-30; E2E aislado 2026-11-30: 133/136,"admin_adjustments, authorization, h8",Pruebas por función,R-02,P2,Construir,R7,Criterios de R7
+A-04,Administración,Admin,Panel e indicadores,NO IMPLEMENTADO,inspección,—,Pruebas por función,R-08,P2,Construir,R7,Criterios de R7
+A-05,Administración,Admin,Suspender y bloquear cuentas,NO IMPLEMENTADO,no hay ruta,—,Pruebas por función,R-08,P2,Construir,R7,Criterios de R7
+A-06,Administración,Admin,Gestión de roles,NO IMPLEMENTADO,solo CLI,—,Pruebas por función,R-08,P2,Construir,R7,Criterios de R7
+A-07,Administración,Admin,Activar y desactivar juegos,NO IMPLEMENTADO,sin API,—,Pruebas por función,R-08,P2,Construir,R7,Criterios de R7
+A-08,Administración,Admin,"Reportes, estadísticas y exportación",NO IMPLEMENTADO,inspección,—,Pruebas por función,R-08,P2,Construir,R7,Criterios de R7
+A-09,Administración,Admin,Incidencias y rondas atascadas,NO IMPLEMENTADO,solo CLI,—,Pruebas por función,R-08,P2,Construir,R7,Criterios de R7
+A-10,Administración,Admin,Explorar y verificar auditoría,VALIDADO PARCIALMENTE,solo verificar,"admin_adjustments, authorization, h8",Pruebas por función,R-08,P2,Construir,R7,Criterios de R7
+I-01,Observabilidad,Salud,Comprobaciones de salud,VALIDADO,healthchecks en el entorno aislado,test_health,—,—,P3,Conservar,—,Sanos
+I-02,Observabilidad,Monitoreo,"Métricas, alertas y retención de logs",NO IMPLEMENTADO,inspección,—,Alerta de prueba,R-09,P2,Construir,R7,Alerta recibida
+I-03,Observabilidad,Tareas,"Puntos de control, purga y respaldo programados",NO IMPLEMENTADO,manuales,—,Ejecución programada,R-03,P1,Construir,R1,Ejecución registrada
+I-04,Infraestructura,Respaldo,Respaldo y restauración verificables,VALIDADO PARCIALMENTE,copia restaurada idéntica hoy; scripts probados en H12,restore-verify,Cifrado y externo,R-12,P1,Ampliar,R10,Restauración externa
+I-05,Infraestructura,Pruebas,Arranque reproducible desde cero,DEFECTO CONFIRMADO,intento 1 falló,—,Volumen vacío,R-07,P0,Corregir,R2,Un comando en verde
+I-06,Infraestructura,Pruebas,Baterías estables,DEFECTO CONFIRMADO,backend 1 949/1 951; navegador 133/136,"pytest, Playwright",10 corridas,R-06,P0,Corregir,R2,Sin fallos
+I-07,Nube,PostgreSQL,"TLS, PITR, roles gestionados, migraciones seguras",NO IMPLEMENTADO,"ssl off, archive off",—,Ensayo,R-12,P2,Diseñar,R10,Criterios de R10
+I-08,Nube,Redis,Seguridad y política para producción,IMPLEMENTADO NO VALIDADO,configuración local,ratelimit,Reinicio,R-15,P2,Diseñar,R10,Política probada
+I-09,Nube,Despliegue,"Perfil de producción, dominio, TLS, correo, reversa",NO IMPLEMENTADO,inspección,—,Ensayo local,R-13,P2,Construir,R10,Despliegue y reversa
+I-10,Nube,Capacidad,Carga y escalado,NO COMPROBADO,—,—,Carga,R-06,P2,Probar,R10,Objetivo definido cumplido
+D-01s,Deportes,Proveedor,"Proveedor con eventos reales, cuotas, resultados y términos aceptables",BLOQUEADO,investigación documental,—,Semana de datos reales,R-22,P2,Elegir y validar,decisión y cuenta del dueño,Criterios de R8
+D-02s,Deportes,Estados,"Aplazados, cancelados y suspendidos",BLOQUEADO,guía v4 no los documenta,—,Casos reales,R-22,P2,Resolver,R8,Anulación correcta
+D-03s,Deportes,Módulo,Adaptador sin acceso a billetera y clave solo en servidor,NO IMPLEMENTADO,no implementado,—,Lista de la sección J,R-22,P2,Construir,"R1, R8",Criterios de R9
+D-04s,Deportes,Módulo,"Eventos, mercados y capturas de cuotas inmutables",NO IMPLEMENTADO,no implementado,—,Lista de la sección J,R-22,P2,Construir,"R1, R8",Criterios de R9
+D-05s,Deportes,Módulo,Boletos: cierre por reloj del servidor y cuota vigente,NO IMPLEMENTADO,no implementado,—,Lista de la sección J,R-22,P2,Construir,"R1, R8",Criterios de R9
+D-06s,Deportes,Módulo,"Liquidación y anulación idempotentes, ligadas en la base",NO IMPLEMENTADO,no implementado,—,Lista de la sección J,R-01,P2,Construir,"R1, R8",Criterios de R9
+D-07s,Deportes,Módulo,Sin eventos inventados; aviso cuando no hay,NO IMPLEMENTADO,no implementado,—,Lista de la sección J,R-22,P2,Construir,"R1, R8",Criterios de R9
+I-11,Infraestructura,Pruebas,La prueba de navegador de administración actúa sobre el usuario elegido,DEFECTO CONFIRMADO,falla en base limpia; en desarrollo pulsaba un usuario sobrante,h1.spec,Base limpia,R-24,P0,Corregir,R2,Pasa en base limpia sobre la víctima
+X-01,Retirada,Slots,"Sin rutas, procesos ni apuestas activas, con historial verificable",NO IMPLEMENTADO,sigue activo; 113 rondas históricas,pruebas actuales del módulo,"404, sin apuestas, huella igual",R-05,P1,Retirar por plan,R3,Criterios de R5
+X-02,Retirada,Plinko,"Sin rutas, procesos ni apuestas activas, con historial verificable",NO IMPLEMENTADO,sigue activo; 232 rondas históricas,pruebas actuales del módulo,"404, sin apuestas, huella igual",R-05,P1,Retirar por plan,R3,Criterios de R5
+X-03,Retirada,Mines,"Sin rutas, procesos ni apuestas activas, con historial verificable",NO IMPLEMENTADO,sigue activo; 255 rondas históricas,pruebas actuales del módulo,"404, sin apuestas, huella igual",R-05,P1,Retirar por plan,R3,Criterios de R5
+X-04,Retirada,Multijugador,"Sin rutas, procesos ni apuestas activas, con historial verificable",NO IMPLEMENTADO,sigue activo; 135 asientos; 3 mesas abiertas vacías de reservas,pruebas actuales del módulo,"404, sin apuestas, huella igual",R-05,P1,Retirar por plan,R3,Criterios de R5
+X-05,Retirada,Bots,"Sin rutas, procesos ni apuestas activas, con historial verificable",NO IMPLEMENTADO,sigue activo; 83 sesiones,pruebas actuales del módulo,"404, sin apuestas, huella igual",R-05,P1,Retirar por plan,"R3, R4",Criterios de R5
+X-06,Retirada,Verificador,Avisar cuando una ronda no se pueda recalcular,DEFECTO CONFIRMADO,PoC 3,—,Registro recortado,R-05,P1,Corregir,R2,600 rondas informadas o recalculadas

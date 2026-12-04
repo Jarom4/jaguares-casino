@@ -1,0 +1,41 @@
+# VOGEL CASINO · sitio de la RED LOCAL (solo en modo LAN). Escucha en el 8444 del contenedor, que Compose publica
+# ÚNICAMENTE en la IP privada de la computadora (LAN_IP:8443). Desde ese puerto no se puede llegar al sitio de localhost.
+# Es más estrecho que el local: sin Mailpit (contiene enlaces de correo), sin administración y sin WebSockets.
+https://{$LAN_IP}:8444 {
+	tls /run/secrets/lan_tls_cert /run/secrets/lan_tls_key
+	import security_headers
+	encode zstd gzip
+
+	request_body {
+		max_size 1MB
+	}
+
+	@interno path /mailpit /mailpit/* /admin /admin/* /api/v1/admin /api/v1/admin/* /api/docs* /api/redoc* /api/openapi.json /openapi.json /docs /redoc /healthz /metrics /ws
+
+	# `route` respeta el orden escrito: primero lo prohibido.
+	# Certificado de la CA del casino para instalarlo en el teléfono (es la parte PÚBLICA; restringida por nombre a esta IP).
+	@ca path /vogel-casino-ca.crt
+	@metodo_no_permitido not method GET HEAD POST PUT PATCH DELETE OPTIONS
+
+	route {
+		respond @metodo_no_permitido 405
+		respond @interno "No disponible desde la red local" 404
+		header @ca Content-Type application/x-x509-ca-cert
+		header @ca Content-Disposition "attachment; filename=vogel-casino-ca.crt"
+		file_server @ca {
+			root /srv/ca
+		}
+		reverse_proxy /api/* backend:8000 {
+			header_up X-Forwarded-Proto https
+			header_up X-Vogel-Channel lan
+		}
+		reverse_proxy frontend:3000 {
+			header_up X-Vogel-Channel lan
+		}
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

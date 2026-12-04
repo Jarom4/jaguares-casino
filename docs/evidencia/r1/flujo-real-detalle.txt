@@ -1,0 +1,12 @@
+== 1. motivo exacto del rechazo al crear un administrador desde el backend
+rechazado: integridad: el rol de administrador solo se asigna fuera de la aplicacion
+cuentas intrusas guardadas: 0
+== 2. frase de paso equivocada
+Error: key: no se pudo abrir la clave (ruta o frase de paso incorrecta)
+firmas guardadas: 0
+== 3. sin escribir la frase de confirmacion
+Escribe «APROBAR 0c7b0026» para firmar: No se firmó nada.
+firmas guardadas: 0
+== 4. anclar un estado alterado
+Error: unhealthy: el ledger tiene 1 hallazgo(s): no se ancla
+anclas en disco: 1

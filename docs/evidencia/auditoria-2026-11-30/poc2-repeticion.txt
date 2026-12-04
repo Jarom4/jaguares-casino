@@ -1,0 +1,3 @@
+rol conectado: vc_app | base: vogel_casino_restore
+PoC-2 doble aprobacion fabricada ACEPTADA: patrimonio 9907 -> 10407 (sin MFA ni sesion)
+  [tras PoC-2] verify-ledger ok=True hallazgos=0 | verify-rounds hallazgos=0

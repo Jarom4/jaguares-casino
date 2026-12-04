@@ -1,0 +1,55 @@
+=== verify-ledger
+Monederos: 2115 · transacciones: 4598 · entradas: 10292
+Ledger: OK
+exit=0
+=== verify-rounds
+Rondas: 1173
+Rondas: 22 hallazgo(s)
+     22 ronda_abierta
+exit=1
+=== recover-rounds
+Recuperadas: 0 reembolsadas, 0 fallidas, 0 omitidas, 29 partidas por pasos completadas (nunca se reembolsan).
+exit=0
+=== verify-rounds
+Rondas: 1173
+Rondas: OK
+exit=0
+=== verify-ledger
+Monederos: 2115 · transacciones: 4627 · entradas: 10402
+Ledger: OK
+exit=0
+=== verify-audit
+exit=0 · líneas MAL: 0
+Puntos de control: OK
+=== SQL
+                                      comprobacion                                      | valor 
+----------------------------------------------------------------------------------------+-------
+ reservas cerradas dos veces (debe ser 0)                                               |     0
+ billeteras de jugador con saldo negativo (debe ser 0)                                  |     0
+ asientos usados por mas de una solicitud (debe ser 0)                                  |     0
+ solicitudes decididas por quien las creo, salvo cancelar (debe ser 0)                  |     0
+ ejecutadas sin asiento o sin ejecutar con asiento (debe ser 0)                         |     0
+ ajustes o reversiones desde la 0009 sin solicitud ejecutada (debe ser 0)               |     0
+ disparador de pruebas en la base de desarrollo (debe ser 0)                            |     0
+ disparador de doble aprobacion habilitado (debe ser 1)                                 |     1
+ mesas de poker liquidadas                                                              |    56
+ solicitudes de ajuste ejecutadas                                                       |    43
+ administradores e2e todavia activos (debe ser 0)                                       |     0
+ slots: pago distinto de (apuesta/20) x unidades (debe ser 0)                           |     0
+ slots: apuesta no multiplo de 20 o fuera de limites (debe ser 0)                       |     0
+ slots: giros gratis guardados distintos de los que dan los bonos (debe ser 0)          |     0
+ slots: ronda liquidada sin exactamente una reserva y una liquidacion (debe ser 0)      |     0
+ slots: rondas liquidadas sin traza del generador (debe ser 0)                          |     0
+ slots: rondas liquidadas en la base de desarrollo                                      |    64
+ plinko: pago distinto de apuesta x tabla o casilla distinta del recorrido (debe ser 0) |     0
+ mines: pago cobrado distinto de la formula recalculada en SQL (debe ser 0)             |     0
+ mines: mina pagada o abandono sin devolver (debe ser 0)                                |     0
+ crash: cobro por encima de la caida o pago distinto de apuesta x cobro (debe ser 0)    |     0
+ crash: ronda liquidada sin exactamente un cierre (debe ser 0)                          |     0
+ H10: ronda liquidada sin exactamente una reserva y una liquidacion (debe ser 0)        |     0
+ H10: ronda liquidada sin traza del generador (debe ser 0)                              |     0
+ plinko liquidadas en desarrollo                                                        |    89
+ mines liquidadas en desarrollo                                                         |    44
+ crash liquidadas en desarrollo                                                         |    32
+(27 rows)
+

@@ -1,0 +1,28 @@
+== verify-ledger
+Monederos: 487 · transacciones: 1404 · entradas: 3128
+Ledger: OK
+== verify-rounds
+Rondas: 418
+Rondas: OK
+== recover-rounds
+Recuperadas: 0 reembolsadas, 0 fallidas, 0 omitidas, 0 partidas por pasos completadas (nunca se reembolsan).
+== verify-rounds
+Rondas: 418
+Rondas: OK
+== verify-audit
+Puntos de control: OK
+== rondas por juego, variante, reglas y estado
+baccarat|punto_banco_8|1.0.0|SETTLED|40
+blackjack|bj6_s17|1.0.0|SETTLED|116
+blackjack|bj6_s17_value_split|2.0.0|SETTLED|98
+dados|suma_2d6|1.0.0|SETTLED|132
+ruleta|europea_0|1.0.0|SETTLED|32
+== huellas publicadas de blackjack
+bj6_s17|1.0.0|d3b54e8c8cc1d0373279cc9d6dc2d637fdac8171a9432d2948d31ac403ef3dc9
+bj6_s17_value_split|2.0.0|f709d3ca30589579b6e61ef524ee487647357b5e29149056c88fddf0a1f24f59
+== reservas cerradas mas de una vez
+0
+== rondas liquidadas cuyo pago en el ledger no coincide
+0
+== saldos negativos
+0

@@ -1,0 +1,4 @@
+table,category,observed,expected,probability
+ganador,banker,27535,27515.845,0.458597422632763
+ganador,player,26655,26774.797,0.44624660934359683
+ganador,tie,5810,5709.358,0.0951559680236402

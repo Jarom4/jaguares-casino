@@ -1,0 +1,60 @@
+=== verify-ledger
+Monederos: 1177 · transacciones: 2778 · entradas: 6140
+Ledger: OK
+exit=0
+=== verify-rounds
+MAL [ronda_abierta] round:280a652a-ab4a-5ba7-8695-0b37f5b5c6c7: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:a349f42f-1b9d-5951-a148-db9882b0eb47: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:fe20fd4c-f398-576f-898c-2e711cb6a96b: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:0ec7b283-a58c-5ebb-a4f4-3af90f9996ab: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:e230b5ec-727c-566a-ad4a-1c1347bc1c51: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:6abee0a9-2c08-5b33-802e-d341ca014c16: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:47242999-5101-5213-93b7-0b5976dfc843: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:ce4f2219-4dfe-5e55-9425-9b0b49dab638: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:e0b002c2-aa87-5053-921a-6e155d1a8c8e: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:c6273dc9-d231-59d2-890f-8ef9d6b55f3b: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:1447948f-b534-54ef-9911-97b4223b13e0: ronda en RESERVED con la reserva abierta mas alla del plazo
+Rondas: 53 hallazgo(s)
+exit=1
+=== recover-rounds
+Recuperadas: 0 reembolsadas, 0 fallidas, 0 omitidas, 53 partidas por pasos completadas (nunca se reembolsan).
+exit=0
+=== verify-rounds
+Rondas: 766
+Rondas: OK
+exit=0
+=== verify-audit
+OK  wallet:fce5749f-42af-4ad3-8994-435f63f869a8: 4 evento(s)
+OK  wallet:fcedf2d7-c8a8-49f9-92ba-39ac63d0581a: 2 evento(s)
+OK  wallet:fd20df9a-adc8-44c9-b036-ebb1cf737244: 2 evento(s)
+OK  wallet:fd8f446b-da3c-46da-bac6-351b6dc894b8: 2 evento(s)
+OK  wallet:fe375a18-0080-47c3-bcea-f304d43fa9c8: 3 evento(s)
+OK  wallet:fe3f4e1c-01a7-47e2-8c87-2a837fb842f6: 2 evento(s)
+OK  wallet:fe76c4aa-38de-4bfc-85a1-410553762be1: 2 evento(s)
+OK  wallet:fe829ccd-9561-4a12-9da7-0bc400b0abec: 3 evento(s)
+OK  wallet:fefbc57e-7c49-4d47-a1ee-74a1b42bb2cc: 2 evento(s)
+OK  wallet:ff0a8f8d-a2e5-41f9-b0ab-9b7a4389d285: 4 evento(s)
+OK  wallet:ffa67d51-cff7-4db2-88dc-f8bcbb41c450: 2 evento(s)
+Puntos de control: OK
+exit=0
+=== verify-ledger (tras la recuperacion)
+Monederos: 1177 · transacciones: 2831 · entradas: 6330
+Ledger: OK
+=== hallazgos de auditoria con MAL:
+0
+=== SQL
+                               comprobacion                               | valor 
+--------------------------------------------------------------------------+-------
+ reservas cerradas dos veces (debe ser 0)                                 |     0
+ billeteras de jugador con saldo negativo (debe ser 0)                    |     0
+ asientos usados por mas de una solicitud (debe ser 0)                    |     0
+ solicitudes decididas por quien las creo, salvo cancelar (debe ser 0)    |     0
+ ejecutadas sin asiento o sin ejecutar con asiento (debe ser 0)           |     0
+ ajustes o reversiones desde la 0009 sin solicitud ejecutada (debe ser 0) |     0
+ disparador de pruebas en la base de desarrollo (debe ser 0)              |     0
+ disparador de doble aprobacion habilitado (debe ser 1)                   |     1
+ mesas de poker liquidadas                                                |    41
+ solicitudes de ajuste ejecutadas                                         |    24
+ administradores e2e todavia activos (debe ser 0)                         |     0
+(11 rows)
+

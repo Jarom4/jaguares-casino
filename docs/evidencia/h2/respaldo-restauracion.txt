@@ -1,0 +1,104 @@
+﻿Origen: 6 transacciones, 5 monederos, 426 eventos de auditoria
+RESPALDO OK: C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\backups\vogel-casino-20261124-072804.dump
+  sha256 629f23302ea0be8d1f601da3d4da15e9c429315212fe49e6686770b35dbb4adb
+  manifiesto vogel-casino-20261124-072804.manifest.json (conteos y huellas del ledger, monederos y auditoria)
+C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\backups\vogel-casino-20261124-072804.dump
+
+== Restauracion de prueba: C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\backups\vogel-casino-20261124-072804.dump
+[PASA ] sha256 del respaldo = manifiesto  629f23302ea0be8d
+[PASA ] el archivo se puede leer (pg_restore --list)  
+powershell : NOTICE:  database "vogel_casino_restore" does not exist, skipping
+En línea: 1 Carácter: 665
++ ... Name; $o2 = powershell -NoProfile -ExecutionPolicy Bypass -File ops/s ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (NOTICE:  databa...exist, skipping:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[PASA ] pg_restore termino sin errores  
+[PASA ] restaurado.users = manifiesto  5
+[PASA ] restaurado.wallets = manifiesto  5
+[PASA ] restaurado.ledger_transactions = manifiesto  6
+[PASA ] restaurado.ledger_entries = manifiesto  12
+[PASA ] restaurado.audit_log = manifiesto  426
+[PASA ] restaurado.audit_checkpoints = manifiesto  0
+[PASA ] restaurado.ledger_sum = manifiesto  0
+[PASA ] restaurado.ledger_digest = manifiesto  c1c6e285552cdd97130e77c5fd6d9ec4
+[PASA ] restaurado.wallets_digest = manifiesto  570aa261469ae18d44d6677204d4764e
+[PASA ] restaurado.audit_digest = manifiesto  a558918771be3940298bf76733ba13de
+[PASA ] la suma de todas las entradas es 0  
+ Container vogel-casino-backend-run-d47c5bef7e45 Creating 
+ Container vogel-casino-backend-run-d47c5bef7e45 Created 
+Monederos: 5 · transacciones: 6 · entradas: 12
+Ledger: OK
+[PASA ] verify-ledger sobre la copia restaurada  
+ Container vogel-casino-backend-run-6e7e0c573a32 Creating 
+ Container vogel-casino-backend-run-6e7e0c573a32 Created 
+OK  admin: 45 evento(s)
+OK  anon-auth: 54 evento(s)
+OK  system: 1 evento(s)
+OK  user:0bc9620c-133c-4038-b670-c063360671ef: 2 evento(s)
+OK  user:164a2ceb-850c-43e5-9ebf-69cd0e35a0a5: 8 evento(s)
+OK  user:1a9e67de-f3cf-4726-b740-a643bda4d5ae: 12 evento(s)
+OK  user:36ebedff-ee5b-4112-bf48-d2e4d77af35a: 3 evento(s)
+OK  user:3a150b13-a292-413d-b478-8ec8914475aa: 12 evento(s)
+OK  user:3aa2587d-9c16-4bae-b6b7-9c87efaa07b7: 6 evento(s)
+OK  user:3afc485a-9994-49f5-acf5-6c3ca262ac35: 12 evento(s)
+OK  user:3b354f5d-8bed-4bce-8a8d-2ccf0cb1c954: 3 evento(s)
+OK  user:3ecd302c-5dd4-4b02-8175-d3c7d25ae66f: 3 evento(s)
+OK  user:3f7d4ba3-25d5-4c79-a61e-84a32d603511: 12 evento(s)
+OK  user:43f2e9db-9712-4f62-8f43-8fa7fc349d8b: 11 evento(s)
+OK  user:45535dff-abd3-4124-99ad-64666e78e020: 3 evento(s)
+OK  user:4f2b6c2d-abde-44cd-b856-739e6223deab: 3 evento(s)
+OK  user:59847dca-7470-4e80-9ce9-efc0d1cadb5d: 2 evento(s)
+OK  user:5a261034-a748-4c11-b4e8-911f0ad8fbcd: 11 evento(s)
+OK  user:5d7bc912-b8a0-4201-985d-4087d8d27eff: 3 evento(s)
+OK  user:5dea7687-0f08-4ad2-872c-e2e7409c89c5: 8 evento(s)
+OK  user:699d5ed8-ffb2-404b-b648-7bbd90b97572: 3 evento(s)
+OK  user:6e9d4fe9-9d2c-4461-a26e-77fb95e4feec: 8 evento(s)
+OK  user:70853a27-aa6d-4f31-b99d-51619fcdb404: 2 evento(s)
+OK  user:82d9eae9-cc77-4a47-9cb4-fa29f8652be2: 6 evento(s)
+OK  user:87b82ab9-802a-4cda-8a2e-56ce483091f8: 8 evento(s)
+OK  user:9b54a831-0bc3-4746-ad3d-10118d3e99dc: 7 evento(s)
+OK  user:9c72bb7f-9fb7-41f3-add5-3e528a4e5935: 7 evento(s)
+OK  user:9c98829b-34fc-4517-a1e3-f44de84ee9ae: 8 evento(s)
+OK  user:a2c1193c-4ff3-476c-995e-0d1101ad7716: 3 evento(s)
+OK  user:a91761be-73bf-4f4b-a19d-60722e320191: 8 evento(s)
+OK  user:a9e3682d-1817-4c28-8ca2-2b208409b78c: 7 evento(s)
+OK  user:ad065e9e-3a1e-463d-97af-8f60461caa10: 8 evento(s)
+OK  user:c1b0f385-fe63-49b3-91e8-92dc25e69988: 3 evento(s)
+OK  user:cfb571e6-0ebf-4dc7-8972-73d301c895eb: 1 evento(s)
+OK  user:d50739cc-a41a-4062-ab4f-95b17ac8d4b9: 11 evento(s)
+OK  user:d644c09a-7782-48f8-b5b7-ad919cbef4e5: 7 evento(s)
+OK  user:d8202130-407f-4912-a597-50757fa2110d: 12 evento(s)
+OK  user:d8519302-25f7-4ec7-adf6-31d502fe30d1: 3 evento(s)
+OK  user:da936340-9513-4cd1-8ef8-7430f3181287: 12 evento(s)
+OK  user:dcb68883-4eb6-4256-9ac2-097a3194bd8a: 7 evento(s)
+OK  user:e0af6a10-2f51-42a3-8ea3-9f43d8aa3f89: 3 evento(s)
+OK  user:e0bdbb73-bf17-43f7-80d4-af71f574d2ad: 8 evento(s)
+OK  user:e4e50a65-8522-461d-a10c-dac14a4d995d: 12 evento(s)
+OK  user:e8c09a07-7679-4b85-afb5-2c22c7dd095e: 12 evento(s)
+OK  user:f006be34-1b52-4b51-ae35-ddf2b5a9acae: 12 evento(s)
+OK  user:f5e0260a-0395-4a41-a488-cdaf5369c22b: 12 evento(s)
+OK  user:f6a15df5-6156-46bc-aca5-81638a77ac06: 3 evento(s)
+OK  user:ff2cf30d-4d81-48d1-8d9e-e7c28e7a7350: 8 evento(s)
+OK  wallet:4f2b6c2d-abde-44cd-b856-739e6223deab: 3 evento(s)
+OK  wallet:9c72bb7f-9fb7-41f3-add5-3e528a4e5935: 2 evento(s)
+OK  wallet:d8519302-25f7-4ec7-adf6-31d502fe30d1: 2 evento(s)
+OK  wallet:f5e0260a-0395-4a41-a488-cdaf5369c22b: 2 evento(s)
+OK  wallet:f6a15df5-6156-46bc-aca5-81638a77ac06: 2 evento(s)
+Puntos de control: OK
+[PASA ] verify-audit sobre la copia restaurada  
+ Container vogel-casino-backend-run-562acf492c8e Creating 
+ Container vogel-casino-backend-run-562acf492c8e Created 
+
+[PASA ] prueba negativa: verify-ledger DETECTA un saldo alterado en la copia  
+[PASA ] la base ORIGINAL no cambio durante la restauracion  
+(base vogel_casino_restore eliminada)
+RESTAURACION VERIFICADA: sin movimientos perdidos ni duplicados.
+
+
+=== respaldo corrupto (un byte alterado) ===
+== Restauracion de prueba: C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\backups\vogel-casino-20261124-072804-corrupto.dump
+[FALLA] sha256 del respaldo = manifiesto  b6c8677438dbc3d6
+RESTAURACION ABORTADA: el archivo no es el original.
+

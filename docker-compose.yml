@@ -1,0 +1,478 @@
+# VOGEL CASINO · H0 · infraestructura local de desarrollo.
+# Imágenes oficiales fijadas por versión Y por digest. Solo Caddy y la UI de Mailpit publican puertos,
+# y únicamente en 127.0.0.1. PostgreSQL y Redis viven en una red interna sin salida a Internet.
+name: vogel-casino
+
+x-hardening: &hardening
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  init: true
+  pids_limit: 200
+  restart: "on-failure:5"
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+networks:
+  public:            # única red con salida; solo la usa Caddy (puertos en 127.0.0.1)
+  app:               # Caddy <-> frontend/backend. Sin salida a Internet.
+    internal: true
+  data:              # backend <-> PostgreSQL/Redis. Sin salida a Internet.
+    internal: true
+  mail:              # backend <-> SMTP de Mailpit. Sin salida a Internet.
+    internal: true
+  egress:            # SOLO `sports-sync` (datos deportivos) y `payments` (Stripe en modo prueba). Sin puertos publicados.
+  pay:               # backend <-> pasarela de pagos de prueba. Sin salida a Internet.
+    internal: true
+
+volumes:
+  pgdata:            # única persistencia: datos de PostgreSQL
+
+secrets:
+  caddy_local_root_cert:
+    file: ./secrets/caddy_local_root.crt
+  caddy_local_root_key:
+    file: ./secrets/caddy_local_root.key
+  postgres_superuser_password:
+    file: ./secrets/postgres_superuser_password.txt
+  vc_migrator_password:
+    file: ./secrets/vc_migrator_password.txt
+  vc_app_password:
+    file: ./secrets/vc_app_password.txt
+  vc_readonly_password:
+    file: ./secrets/vc_readonly_password.txt
+  redis_password:
+    file: ./secrets/redis_password.txt
+  vc_maintenance_password:
+    file: ./secrets/vc_maintenance_password.txt
+  vc_treasurer_password:
+    file: ./secrets/vc_treasurer_password.txt
+  vc_sports_password:
+    file: ./secrets/vc_sports_password.txt
+  odds_api_key:        # clave de The Odds API (la pone el propietario; vacía = módulo deportivo sin datos)
+    file: ./secrets/odds_api_key.txt
+  stripe_secret_key:   # clave secreta de PRUEBA de Stripe (sk_test_...). La pone el propietario; vacía = sin depósitos.
+    file: ./secrets/stripe_secret_key.txt
+  payments_internal_token:  # token compartido backend <-> pasarela de pagos (aleatorio, local)
+    file: ./secrets/payments_internal_token.txt
+  app_secret_key:
+    file: ./secrets/app_secret_key.txt
+  app_encryption_key:
+    file: ./secrets/app_encryption_key.txt
+  mailpit_ui_hash:     # hash bcrypt de la contraseña de la interfaz de Mailpit (solo lo lee Caddy)
+    file: ./secrets/mailpit_ui_hash.txt
+
+services:
+  postgres:
+    <<: *hardening
+    build:
+      context: ./ops/postgres
+    image: vogel-casino/postgres:h0   # = postgres:18.7-alpine (oficial, por digest) + parche mínimo, ver ops/postgres/Dockerfile
+    user: "70:70"
+    read_only: true
+    networks: [data]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_superuser_password
+      # Alpine usa musl: se fija ICU (und) como proveedor de ordenación, independiente de la libc.
+      POSTGRES_INITDB_ARGS: "--data-checksums --encoding=UTF8 --locale=C.UTF-8 --locale-provider=icu --icu-locale=und"
+    command:
+      - postgres
+      - -c
+      - hba_file=/etc/postgresql/pg_hba.conf
+      - -c
+      - password_encryption=scram-sha-256
+      - -c
+      - log_connections=on
+      - -c
+      - log_disconnections=on
+      - -c
+      - log_statement=ddl
+      - -c
+      - max_connections=50
+      - -c
+      - shared_buffers=128MB
+    secrets:
+      - postgres_superuser_password
+      - vc_migrator_password
+      - vc_app_password
+      - vc_readonly_password
+      - vc_maintenance_password
+      - vc_treasurer_password
+      - vc_sports_password
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./ops/postgres/init:/docker-entrypoint-initdb.d:ro
+      - ./ops/postgres/pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+    tmpfs:
+      - /tmp
+      - /var/run/postgresql:uid=70,gid=70,mode=0755
+    mem_limit: 512m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d vogel_casino -q"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  redis:
+    <<: *hardening
+    build:
+      context: ./ops/redis
+    image: vogel-casino/redis:h0   # = redis:8.12.0-alpine oficial (por digest) + apk upgrade, ver ops/redis/Dockerfile
+    user: "999:1000"
+    read_only: true
+    networks: [data]
+    # Redis es DESECHABLE: sin persistencia (ni RDB ni AOF). Contraseña desde un secreto, no por variable de entorno.
+    command:
+      - sh
+      - -c
+      - >-
+        exec redis-server
+        --requirepass "$$(cat /run/secrets/redis_password)"
+        --save ""
+        --appendonly no
+        --dir /tmp
+        --maxmemory 128mb
+        --maxmemory-policy allkeys-lru
+        --protected-mode yes
+    secrets:
+      - redis_password
+    tmpfs:
+      - /tmp
+    mem_limit: 192m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$(cat /run/secrets/redis_password)\" redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 5s
+
+  mailpit:
+    <<: *hardening
+    build:
+      context: ./ops/mailpit
+    image: vogel-casino/mailpit:h0   # = axllent/mailpit:v1.34.0 oficial (por digest) + apk upgrade, ver ops/mailpit/Dockerfile
+    user: "10001:10001"
+    read_only: true
+    # Sin puertos publicados: la interfaz solo se alcanza por Caddy (https://localhost:8443/mailpit/, con
+    # usuario y contraseña). El SMTP (1025) solo existe dentro de la red interna `mail`.
+    networks: [mail, app]
+    environment:
+      MP_DATABASE: /tmp/mailpit.db
+      MP_MAX_MESSAGES: "500"
+      MP_WEBROOT: /mailpit/
+    tmpfs:
+      - /tmp:uid=10001,gid=10001
+    mem_limit: 128m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  backend:
+    <<: *hardening
+    build:
+      context: ./backend
+    image: vogel-casino/backend:h0
+    read_only: true
+    networks: [app, data, mail, pay]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: vogel_casino
+      DB_USER: vc_app
+      DB_PASSWORD_FILE: /run/secrets/vc_app_password
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD_FILE: /run/secrets/redis_password
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      PAYMENTS_URL: http://payments:8100
+      PAYMENTS_TOKEN_FILE: /run/secrets/payments_internal_token
+      # Compra de fichas con Mercado Pago (ADR-0014): valores en .env (fuera de git), ver .env.example
+      MP_MODO: ${MP_MODO:-prueba}
+      MP_WEBHOOK_SECRET: ${MP_WEBHOOK_SECRET:-}
+      SITIO_URL_PUBLICA: ${SITIO_URL_PUBLICA:-}
+      FICHAS_POR_PESO: ${FICHAS_POR_PESO:-20}
+      PAQUETES_MXN: ${PAQUETES_MXN:-50,100,200}
+      MAX_DIARIO_MXN: ${MAX_DIARIO_MXN:-500}
+    secrets:
+      - vc_app_password
+      - redis_password
+      - app_secret_key
+      - app_encryption_key
+      - payments_internal_token
+    tmpfs:
+      - /tmp
+    mem_limit: 384m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3).status == 200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # --- Herramientas puntuales (perfil `tools`): no arrancan con `docker compose up`. ---
+  migrate:
+    <<: *hardening
+    profiles: ["tools"]
+    restart: "no"
+    image: vogel-casino/backend:h0
+    read_only: true
+    networks: [data]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # Único contenedor que recibe el secreto del rol MIGRADOR (dueño del esquema).
+    secrets:
+      - vc_migrator_password
+    tmpfs:
+      - /tmp
+    working_dir: /srv
+    command: ["alembic", "upgrade", "head"]
+    mem_limit: 256m
+    cpus: 0.5
+
+  # Purga de sesiones y tokens caducados con un rol de BD de privilegios mínimos (vc_maintenance). Ejecución manual:
+  #   docker compose --profile tools run --rm maintenance
+  maintenance:
+    <<: *hardening
+    profiles: ["tools"]
+    restart: "no"
+    image: vogel-casino/backend:h0
+    read_only: true
+    networks: [data]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_USER: vc_maintenance
+      DB_PASSWORD_FILE: /run/secrets/vc_maintenance_password
+    secrets:
+      - vc_maintenance_password
+    tmpfs:
+      - /tmp
+    working_dir: /srv
+    command: ["python", "-m", "app.cli", "purge-expired"]
+    mem_limit: 192m
+    cpus: 0.5
+
+  # R1 · Administración fuera de la aplicación: crear administradores y registrar sus claves PÚBLICAS de firma.
+  #   docker compose --profile tools run --rm admin-cli create-admin --email ... --alias ...
+  admin-cli:
+    <<: *hardening
+    profiles: ["tools"]
+    restart: "no"
+    image: vogel-casino/backend:h0
+    read_only: true
+    networks: [data]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_USER: vc_migrator
+      DB_PASSWORD_FILE: /run/secrets/vc_migrator_password
+    secrets:
+      - vc_migrator_password
+    tmpfs:
+      - /tmp
+    working_dir: /srv
+    entrypoint: ["python", "-m", "app.cli"]
+    mem_limit: 192m
+    cpus: 0.5
+
+  # R1 · Tesorería: único contenedor con la contraseña de `vc_treasurer`. Las claves privadas (cifradas) y las anclas
+  # viven en carpetas del equipo que el backend NO monta.
+  #   docker compose --profile tools run --rm treasury sign --request <id> --key <tu-clave>
+  treasury:
+    <<: *hardening
+    profiles: ["tools"]
+    restart: "no"
+    image: vogel-casino/backend:h0
+    read_only: true
+    networks: [data]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_USER: vc_treasurer
+      DB_PASSWORD_FILE: /run/secrets/vc_treasurer_password
+    secrets:
+      - vc_treasurer_password
+    volumes:
+      - ./secrets/admin-keys:/keys
+      - ./backups/anchors:/anchors
+    tmpfs:
+      - /tmp
+    working_dir: /srv
+    entrypoint: ["python", "-m", "app.treasury"]
+    mem_limit: 256m
+    cpus: 0.5
+
+  # Fase 2: único proceso con salida a Internet. Trae partidos, cuotas y resultados de The Odds API y los escribe con el
+  # rol `vc_sports` (no tiene la contraseña de la aplicación ni acceso a la billetera). Sin clave, queda en espera.
+  sports-sync:
+    <<: *hardening
+    image: vogel-casino/backend:h0
+    read_only: true
+    networks: [data, egress]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: vogel_casino
+      DB_USER: vc_sports
+      DB_PASSWORD_FILE: /run/secrets/vc_sports_password
+      ODDS_API_KEY_FILE: /run/secrets/odds_api_key
+    secrets:
+      - vc_sports_password
+      - odds_api_key
+    tmpfs:
+      - /tmp
+    working_dir: /srv
+    entrypoint: ["python", "-m", "app.sports_sync"]
+    mem_limit: 192m
+    cpus: 0.25
+
+  # Depósitos de PRUEBA: único proceso que habla con Stripe, y solo con claves `sk_test_` (nunca dinero real).
+  # Sin base de datos ni billetera: el backend le pide crear o consultar sesiones de pago por la red interna `pay`.
+  payments:
+    <<: *hardening
+    image: vogel-casino/backend:h0
+    read_only: true
+    networks: [pay, egress]
+    environment:
+      STRIPE_SECRET_KEY_FILE: /run/secrets/stripe_secret_key
+      PAYMENTS_TOKEN_FILE: /run/secrets/payments_internal_token
+      MP_ACCESS_TOKEN: ${MP_ACCESS_TOKEN:-}   # solo la pasarela lo recibe; vacío = compra desactivada
+    secrets:
+      - stripe_secret_key
+      - payments_internal_token
+    tmpfs:
+      - /tmp
+    working_dir: /srv
+    entrypoint: ["python", "-m", "app.payments_gateway"]
+    mem_limit: 96m
+    cpus: 0.25
+
+  tests:
+    <<: *hardening
+    profiles: ["tools"]
+    restart: "no"
+    build:
+      context: ./backend
+      target: dev
+    image: vogel-casino/backend:dev
+    read_only: true
+    networks: [data, mail]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mailpit:
+        condition: service_healthy
+    environment:
+      APP_ENV: test
+      DB_NAME: vogel_casino_test
+      REDIS_DB: "15"
+      MAILPIT_API: http://mailpit:8025/mailpit
+      PYTHONDONTWRITEBYTECODE: "1"
+    secrets:
+      - vc_app_password
+      - vc_migrator_password
+      - vc_readonly_password
+      - vc_maintenance_password
+      - vc_treasurer_password
+      - vc_sports_password
+      - redis_password
+      - app_secret_key
+      - app_encryption_key
+    tmpfs:
+      - /tmp
+    working_dir: /srv
+    command: ["pytest", "-p", "no:cacheprovider", "-q"]
+    mem_limit: 512m
+    cpus: 1.0
+
+  frontend:
+    <<: *hardening
+    build:
+      context: ./frontend
+    image: vogel-casino/frontend:h0
+    read_only: true
+    networks: [app]
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+      NEXT_TELEMETRY_DISABLED: "1"
+      BACKEND_URL: http://backend:8000   # consulta de sesión desde el servidor de Next (red interna)
+    tmpfs:
+      - /tmp
+      - /app/.next/cache:uid=1000,gid=1000
+    mem_limit: 384m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  caddy:
+    <<: *hardening
+    build:
+      context: ./ops/caddy
+    image: vogel-casino/caddy:h0   # = Caddy v2.11.9 oficial recompilado con Go 1.27.4 y dependencias corregidas, ver ops/caddy/Dockerfile
+    user: "1000:1000"
+    read_only: true
+    networks: [public, app]
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${HTTPS_PORT:-8443}:8443"
+      - "127.0.0.1:${HTTP_PORT:-8080}:8080"
+    secrets:
+      - mailpit_ui_hash
+      - caddy_local_root_cert
+      - caddy_local_root_key
+    volumes:
+      - ./ops/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+    # La raíz de la CA local es FIJA (secrets/caddy_local_root.*): así Windows la reconoce siempre y el navegador no
+    # vuelve a avisar tras reiniciar. Los certificados intermedios y de sitio siguen en memoria.
+    tmpfs:
+      - /data:uid=1000,gid=1000,mode=0700
+      - /config:uid=1000,gid=1000,mode=0700
+      - /tmp
+    mem_limit: 128m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 5s

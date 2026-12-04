@@ -1,0 +1,10 @@
+[Unit]
+Description=Respaldo diario de la base de VOGEL CASINO
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/vogel-casino
+ExecStart=/bin/bash /opt/vogel-casino/server/backup.sh
+Nice=10

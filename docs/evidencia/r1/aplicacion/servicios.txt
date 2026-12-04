@@ -1,0 +1,11 @@
+== admin-cli
+usage: app.cli [-h]
+               {enroll-key,revoke-key,verify-guards,create-admin,verify-audit,audit-checkpoint,verify-ledger,verify-rounds,recover-rounds,purge-expired} ...
+  {enroll-key,revoke-key,verify-guards,create-admin,verify-audit,audit-checkpoint,verify-ledger,verify-rounds,recover-rounds,purge-expired}
+== treasury
+usage: app.treasury [-h] [--keys KEYS] [--anchors ANCHORS]
+                    {keygen,sign,anchor,verify-anchors} ...
+== carpetas escribibles por la tesoreria
+claves: si
+anclas: si
+0

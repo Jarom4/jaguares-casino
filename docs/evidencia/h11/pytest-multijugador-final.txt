@@ -1,0 +1,23 @@
+﻿docker :  Container vogel-casino-redis-1 Running 
+En C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\ops\scripts\test-backend.ps1: 22 Carácter: 8
++ $out = docker compose --profile tools run --rm tests @cmd 2>&1 | Out- ...
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container vogel-casino-redis-1 Running :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container vogel-casino-postgres-1 Running 
+ Container vogel-casino-mailpit-1 Running 
+ Container vogel-casino-postgres-1 Waiting 
+ Container vogel-casino-redis-1 Waiting 
+ Container vogel-casino-mailpit-1 Waiting 
+ Container vogel-casino-redis-1 Healthy 
+ Container vogel-casino-mailpit-1 Healthy 
+ Container vogel-casino-postgres-1 Healthy 
+ Container vogel-casino-tests-run-a953dcd25648 Creating 
+ Container vogel-casino-tests-run-a953dcd25648 Created 
+.................................
+MEDICION_MESAS {"conexiones": 18, "mesas": 3, "jugadas": 72, "segundos": 7.42, "api_ms_mediana": 125.1, "todos_sincronizados_ms_mediana": 127.7, "todos_sincronizados_ms_p95": 193.1, "todos_sincronizados_ms_max": 204.9, "mensajes_enviados": 444, "bytes_por_mensaje_medio": 3944, "mensaje_mas_grande_bytes": 5082}
+..                                      [100%]
+35 passed in 104.75s (0:01:44)
+
+[exit=0]

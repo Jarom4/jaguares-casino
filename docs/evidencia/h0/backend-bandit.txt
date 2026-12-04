@@ -1,0 +1,38 @@
+﻿$ bandit -r app -c pyproject.toml
+docker.exe : [main]	INFO	profile include tests: None
+En C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\ops\scripts\check-backend.ps1: 24 Carácter: 10
++   $out = & docker run --rm vogel-casino/backend:dev sh -c "$cmd" 2>&1 ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([main]	INFO	profile include tests: None:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	using config: pyproject.toml
+[main]	INFO	running on Python 3.14.10
+Working... ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü 100% 0:00:02
+Run started:2026-12-03 00:00:07.131486+00:00
+
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 15033
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 1
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+Files skipped (0):
+
+[exit=0]

@@ -1,0 +1,3 @@
+| Ruff / format / mypy estricto (85 archivos) / import-linter (6 contratos) / bandit / pip-audit | todo limpio |
+| Semgrep (265 reglas, 137 archivos) · Gitleaks (historial) · npm audit | 0 hallazgos · sin fugas · 0 vulnerabilidades |
+| Trivy (imágenes y configuración) | 0 HIGH/CRITICAL en backend, frontend, postgres, redis y mailpit; **1 HIGH en Caddy (go-jose), sin corrección: el residual aceptado solo en local** |

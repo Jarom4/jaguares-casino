@@ -1,0 +1,29 @@
+== Restauracion de prueba: C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\backups\vogel-casino-20261129-154312.dump
+[PASA ] sha256 del respaldo = manifiesto  310d17ab99c0d65f
+[PASA ] el archivo se puede leer (pg_restore --list)  
+NOTICE:  database "vogel_casino_restore" does not exist, skipping
+[PASA ] pg_restore termino sin errores  
+[PASA ] restaurado.users = manifiesto  4171
+[PASA ] restaurado.wallets = manifiesto  4024
+[PASA ] restaurado.ledger_transactions = manifiesto  8257
+[PASA ] restaurado.ledger_entries = manifiesto  18756
+[PASA ] restaurado.audit_log = manifiesto  25445
+[PASA ] restaurado.audit_checkpoints = manifiesto  0
+[PASA ] restaurado.ledger_sum = manifiesto  0
+[PASA ] restaurado.ledger_digest = manifiesto  7be6ab9075ff7cc38bd60f61947c49f7
+[PASA ] restaurado.wallets_digest = manifiesto  225fb3e0fe4a1c3bc92107b9eee4f6f7
+[PASA ] restaurado.audit_digest = manifiesto  27bfaa95b6783f197b29035d5672a1f8
+[PASA ] la suma de todas las entradas es 0  
+ Container vogel-casino-backend-run-c783c45de4e4 Creating 
+ Container vogel-casino-backend-run-c783c45de4e4 Created 
+Monederos: 4024 · transacciones: 8257 · entradas: 18756
+Ledger: OK
+[PASA ] verify-ledger sobre la copia restaurada  
+ Container vogel-casino-backend-run-44c813d9eb34 Creating 
+ Container vogel-casino-backend-run-44c813d9eb34 Created 
+(resumido: 6340 líneas «OK  <cadena>: n evento(s)»)
+Puntos de control: OK
+[PASA ] verify-audit sobre la copia restaurada  
+[PASA ] la base ORIGINAL no cambio durante la restauracion  
+(base vogel_casino_restore eliminada)
+RESTAURACION VERIFICADA: sin movimientos perdidos ni duplicados.

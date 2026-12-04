@@ -1,0 +1,107 @@
+[PASA ] SALUD  servicio postgres  ::  postgres|healthy|running
+[PASA ] SALUD  servicio redis  ::  redis|healthy|running
+[PASA ] SALUD  servicio mailpit  ::  mailpit|healthy|running
+[PASA ] SALUD  servicio backend  ::  backend|healthy|running
+[PASA ] SALUD  servicio frontend  ::  frontend|healthy|running
+[PASA ] SALUD  servicio caddy  ::  caddy|healthy|running
+[PASA ] PUERTOS  ningun puerto publicado en 0.0.0.0 ni [::]  ::  vogel-casino-backend-1 8000/tcp ; vogel-casino-frontend-1 3000/tcp ; vogel-casino-caddy-1 127.0.0.1:8080->8080/tcp, 127.0.0.1:8443->8443/tcp ; vogel-casino-postgres-1 5432/tcp ; vogel-casino-mailpit-1 1025/tcp, 1110/tcp, 8025/tcp ; vogel-casino-redis-1 6379/tcp
+[PASA ] PUERTOS  PostgreSQL y Redis sin puertos publicados  ::  publicados=0
+[PASA ] PUERTOS  host no acepta conexiones en 127.0.0.1:5432  ::  conectable=False
+[PASA ] PUERTOS  host no acepta conexiones en 127.0.0.1:6379  ::  conectable=False
+[PASA ] PUERTOS  escuchas del host (8443/8080) solo en loopback  ::  127.0.0.1:8443, 127.0.0.1:8080
+[PASA ] PUERTOS  Caddy es el UNICO servicio que publica puertos (H0-3)  ::  vogel-casino-caddy-1
+[PASA ] PUERTOS  Mailpit sin acceso directo desde el host en 127.0.0.1:8025  ::  conectable=False
+[PASA ] PUERTOS  Mailpit sin acceso directo desde el host en 127.0.0.1:1025  ::  conectable=False
+[PASA ] HTTP  GET /api/health por HTTPS (Caddy -> backend)  ::  {"status":"ok"}
+[PASA ] HTTP  GET /api/ready (backend alcanza PostgreSQL y Redis)  ::  {"status":"ready"}
+[PASA ] HTTP  GET / (Caddy -> frontend)  ::  bytes=34035
+[PASA ] HTTP  documentacion interactiva de la API no expuesta  ::  http=404
+[PASA ] HTTP  HTTP redirige a HTTPS  ::  301-https://localhost:8443/algo
+[PASA ] MAILPIT  sin credenciales la interfaz responde 401  ::  http=401
+[PASA ] MAILPIT  con credenciales incorrectas responde 401  ::  http=401
+[PASA ] MAILPIT  con credenciales correctas responde 200 y sirve Mailpit  ::  http=200
+[PASA ] MAILPIT  la contrasena de Mailpit no se imprime en la evidencia  ::  
+[PASA ] CABECERAS  cabecera strict-transport-security  ::  
+[PASA ] CABECERAS  cabecera x-content-type-options  ::  
+[PASA ] CABECERAS  cabecera referrer-policy  ::  
+[PASA ] CABECERAS  cabecera permissions-policy  ::  
+[PASA ] CABECERAS  cabecera content-security-policy  ::  
+[PASA ] CABECERAS  cabecera cross-origin-opener-policy  ::  
+[PASA ] CABECERAS  sin cabecera Server ni X-Powered-By  ::  
+[PASA ] POSTGRES  vc_app inicia sesion por red (scram)  ::  vc_app
+[PASA ] POSTGRES  el superusuario NO puede entrar por red (pg_hba)  ::  docker : psql: error: connection to server at "127.0.0.1", port 5432 failed: FATAL:  pg_hba.conf rejects connection  for host "127.0.0.1", user "postgres", database "postgres", no encryption En C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\ops\scripts\verify-h0.ps1: 87 Car cter: 11 +   ($sql | docker compose exec -T postgres sh -c $sh 2>&1 | Out-String ... +           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~     + CategoryInfo          : NotSpecified: (psql: error: co..., no encryption:String) [], RemoteException     + FullyQualifiedErrorId : NativeCommandError
+[PASA ] POSTGRES  version de PostgreSQL 18  ::  18.7
+[PASA ] POSTGRES  roles vc_* (5) sin superuser/createdb/createrole/replication  ::  vc_app:falsefalsefalsefalse vc_ledger_definer:falsefalsefalsefalse vc_maintenance:falsefalsefalsefalse vc_migrator:falsefalsefalsefalse vc_readonly:falsefalsefalsefalse
+[PASA ] POSTGRES  vc_app NO puede crear tablas en public  ::  docker : ERROR:  permission denied for schema public En C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\ops\scripts\verify-h0.ps1: 87 Car cter: 11 +   ($sql | docker compose exec -T postgres sh -c $sh 2>&1 | Out-String ... +           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~     + CategoryInfo          : NotSpecified: (ERROR:  permiss...r schema public:String) [], RemoteException     + FullyQualifiedErrorId : NativeCommandError   LINE 1: create table x_prueba(id int)                      ^
+[PASA ] POSTGRES  vc_app no puede entrar a otras bases  ::  docker : psql: error: connection to server at "127.0.0.1", port 5432 failed: FATAL:  pg_hba.conf rejects connection  for host "127.0.0.1", user "vc_app", database "postgres", no encryption En C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\ops\scripts\verify-h0.ps1: 87 Car cter: 11 +   ($sql | docker compose exec -T postgres sh -c $sh 2>&1 | Out-String ... +           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~     + CategoryInfo          : NotSpecified: (psql: error: co..., no encryption:String) [], RemoteException     + FullyQualifiedErrorId : NativeCommandError
+[PASA ] POSTGRES  vc_app puede SELECT e INSERT en tablas nuevas  ::  select=1 insert=INSERT 0 1
+[PASA ] POSTGRES  vc_app NO puede UPDATE ni DELETE por defecto (se conceden por tabla; nunca en ledger_*)  ::  docker : ERROR:  permission denied for table pruebah0 En C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\ops\scripts\verify-h0.ps1: 87 Car cter: 11 +   ($sql | docker compose exec -T postgres sh -c $sh 2>&1 | Out-String ... +           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~     + CategoryInfo          : NotSpecified: (ERROR:  permiss... table pruebah0:String) [], RemoteException     + FullyQualifiedErrorId : NativeCommandError | docker : ERROR:  permission denied for table pruebah0 En C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\ops\scripts\verify-h0.ps1: 87 Car cter: 11 +   ($sql | docker compose exec -T postgres sh -c $sh 2>&1 | Out-String ... +           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~     + CategoryInfo          : NotSpecified: (ERROR:  permiss... table pruebah0:String) [], RemoteException     + FullyQualifiedErrorId : NativeCommandError
+[PASA ] POSTGRES  vc_readonly puede leer tablas nuevas  ::  2
+[PASA ] POSTGRES  la tabla de prueba fue eliminada  ::  tablas=0
+[PASA ] POSTGRES  vc_readonly en solo lectura  ::  docker : ERROR:  cannot execute CREATE TABLE in a read-only transaction En C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\ops\scripts\verify-h0.ps1: 87 Car cter: 11 +   ($sql | docker compose exec -T postgres sh -c $sh 2>&1 | Out-String ... +           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~     + CategoryInfo          : NotSpecified: (ERROR:  cannot ...nly transaction:String) [], RemoteException     + FullyQualifiedErrorId : NativeCommandError
+[PASA ] POSTGRES  checksums de datos y scram-sha-256  ::  on/scram-sha-256
+[PASA ] POSTGRES  base con proveedor de ordenacion ICU (independiente de musl)  ::  i/C
+[PASA ] POSTGRES  imagen basada en Alpine (sin los paquetes Debian afectados)  ::  alpine=3.24.4
+[PASA ] REDIS  sin contrasena Redis rechaza (NOAUTH)  ::  NOAUTH Authentication required.
+[PASA ] REDIS  con contrasena Redis responde PONG  ::  PONG
+[PASA ] REDIS  sin persistencia RDB (desechable)  ::  save
+[PASA ] REDIS  sin persistencia AOF  ::  appendonly no
+[PASA ] RED  backend NO tiene salida a Internet  ::  SIN-SALIDA: [Errno 101] Network unreachable
+[PASA ] RED  frontend NO tiene salida a Internet  ::  SIN-SALIDA
+[PASA ] RED  redes app/data/mail internas; solo public y tools con salida  ::  app=internal:true data=internal:true mail=internal:true tools=internal:false public=internal:false
+[PASA ] RED  postgres solo en la red interna data  ::  vogel-casino_data
+[PASA ] RED  redis solo en la red interna data  ::  vogel-casino_data
+[PASA ] HARDEN  postgres usuario sin root  ::  User=70:70
+[PASA ] HARDEN  postgres rootfs solo lectura  ::  ReadonlyRootfs=True
+[PASA ] HARDEN  postgres cap_drop ALL y no-new-privileges  ::  CapDrop=ALL SecOpt=no-new-privileges:true
+[PASA ] HARDEN  postgres no privilegiado  ::  Privileged=False
+[PASA ] HARDEN  postgres con limite de memoria, CPU y procesos  ::  Mem=512MB Cpus=1 Pids=200
+[PASA ] HARDEN  postgres politica de reinicio  ::  Restart=on-failure:5
+[PASA ] HARDEN  postgres imagen fijada  ::  vogel-casino/postgres:h0
+[PASA ] HARDEN  redis usuario sin root  ::  User=999:1000
+[PASA ] HARDEN  redis rootfs solo lectura  ::  ReadonlyRootfs=True
+[PASA ] HARDEN  redis cap_drop ALL y no-new-privileges  ::  CapDrop=ALL SecOpt=no-new-privileges:true
+[PASA ] HARDEN  redis no privilegiado  ::  Privileged=False
+[PASA ] HARDEN  redis con limite de memoria, CPU y procesos  ::  Mem=192MB Cpus=0.5 Pids=200
+[PASA ] HARDEN  redis politica de reinicio  ::  Restart=on-failure:5
+[PASA ] HARDEN  redis imagen fijada  ::  redis:8.12.0-alpine@sha256:ff55e25203f915f2fe9cc1428e6da969fec257dd6e6feb71a34fd0cf3a86b289
+[PASA ] HARDEN  mailpit usuario sin root  ::  User=10001:10001
+[PASA ] HARDEN  mailpit rootfs solo lectura  ::  ReadonlyRootfs=True
+[PASA ] HARDEN  mailpit cap_drop ALL y no-new-privileges  ::  CapDrop=ALL SecOpt=no-new-privileges:true
+[PASA ] HARDEN  mailpit no privilegiado  ::  Privileged=False
+[PASA ] HARDEN  mailpit con limite de memoria, CPU y procesos  ::  Mem=128MB Cpus=0.5 Pids=200
+[PASA ] HARDEN  mailpit politica de reinicio  ::  Restart=on-failure:5
+[PASA ] HARDEN  mailpit imagen fijada  ::  axllent/mailpit:v1.34.0@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e
+[PASA ] HARDEN  backend usuario sin root  ::  User=10001:10001
+[PASA ] HARDEN  backend rootfs solo lectura  ::  ReadonlyRootfs=True
+[PASA ] HARDEN  backend cap_drop ALL y no-new-privileges  ::  CapDrop=ALL SecOpt=no-new-privileges:true
+[PASA ] HARDEN  backend no privilegiado  ::  Privileged=False
+[PASA ] HARDEN  backend con limite de memoria, CPU y procesos  ::  Mem=384MB Cpus=1 Pids=200
+[PASA ] HARDEN  backend politica de reinicio  ::  Restart=on-failure:5
+[PASA ] HARDEN  backend imagen fijada  ::  vogel-casino/backend:h0
+[PASA ] HARDEN  frontend usuario sin root  ::  User=1000:1000
+[PASA ] HARDEN  frontend rootfs solo lectura  ::  ReadonlyRootfs=True
+[PASA ] HARDEN  frontend cap_drop ALL y no-new-privileges  ::  CapDrop=ALL SecOpt=no-new-privileges:true
+[PASA ] HARDEN  frontend no privilegiado  ::  Privileged=False
+[PASA ] HARDEN  frontend con limite de memoria, CPU y procesos  ::  Mem=384MB Cpus=1 Pids=200
+[PASA ] HARDEN  frontend politica de reinicio  ::  Restart=on-failure:5
+[PASA ] HARDEN  frontend imagen fijada  ::  vogel-casino/frontend:h0
+[PASA ] HARDEN  caddy usuario sin root  ::  User=1000:1000
+[PASA ] HARDEN  caddy rootfs solo lectura  ::  ReadonlyRootfs=True
+[PASA ] HARDEN  caddy cap_drop ALL y no-new-privileges  ::  CapDrop=ALL SecOpt=no-new-privileges:true
+[PASA ] HARDEN  caddy no privilegiado  ::  Privileged=False
+[PASA ] HARDEN  caddy con limite de memoria, CPU y procesos  ::  Mem=128MB Cpus=0.5 Pids=200
+[PASA ] HARDEN  caddy politica de reinicio  ::  Restart=on-failure:5
+[PASA ] HARDEN  caddy imagen fijada  ::  vogel-casino/caddy:h0
+[PASA ] HARDEN  postgres proceso en ejecucion con uid distinto de 0  ::  uid=70
+[PASA ] HARDEN  redis proceso en ejecucion con uid distinto de 0  ::  uid=999
+[PASA ] HARDEN  backend proceso en ejecucion con uid distinto de 0  ::  uid=10001
+[PASA ] HARDEN  frontend proceso en ejecucion con uid distinto de 0  ::  uid=1000
+[PASA ] HARDEN  caddy proceso en ejecucion con uid distinto de 0  ::  uid=1000
+[PASA ] SECRETOS  ningun valor de secreto aparece en docker inspect ni en compose config  ::  coincidencias=0
+[PASA ] SECRETOS  ningun secreto en variables de entorno de postgres/redis/backend  ::  coincidencias=0
+[PASA ] SECRETOS  backend solo recibe los secretos que necesita (app y redis)  ::      vc_app_password
+[PASA ] GIT  secrets/ y .env ignorados por Git  ::  secrets/vc_app_password.txt .env
+[PASA ] GIT  ningun archivo sensible rastreado  ::  rastreados=0
+
+RESULTADO: todas las comprobaciones pasaron (105).

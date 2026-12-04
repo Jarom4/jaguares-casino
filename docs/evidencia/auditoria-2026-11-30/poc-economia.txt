@@ -1,0 +1,7 @@
+rol conectado: vc_app | base: vogel_casino_restore
+  [copia sin modificar] verify-ledger ok=True hallazgos=0 | verify-rounds hallazgos=0
+PoC-1 premio sin juego ACEPTADO por la base: patrimonio 10000 -> 50009999 (ronda asociada: 0)
+  [tras PoC-1] verify-ledger ok=True hallazgos=0 | verify-rounds hallazgos=0
+PoC-2 rechazada: AppError execution_failed
+  [tras PoC-2] verify-ledger ok=True hallazgos=0 | verify-rounds hallazgos=0
+PoC-3 registro sin slots/plinko/mines: 600 rondas historicas, hallazgos=0, avisos de 'no se pudo recalcular'=0

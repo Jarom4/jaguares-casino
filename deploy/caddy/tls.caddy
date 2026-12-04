@@ -1,0 +1,2 @@
+# Producción: certificado automático (Let's Encrypt; si falla, ZeroSSL). Sin directivas: es el comportamiento
+# por defecto de Caddy para un dominio público.

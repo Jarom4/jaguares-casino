@@ -1,0 +1,3 @@
+﻿"Imagen","CVE","Severidad","Paquete","Instalada","Corregida","Estado","Ruta","Titulo"
+"caddy","CVE-2026-116587","HIGH","github.com/go-jose/go-jose/v3","v3.0.5",,"affected","usr/bin/caddy","github.com/go-jose/go-jose: go-jose: Denial of Service via crafted RSA parameters in JWKs"
+"caddy","CVE-2026-78661","HIGH","golang.org/x/net","v0.60.0","0.62.0","fixed","usr/bin/caddy","golang.org/x/net/html: golang.org/x/net/html: Denial of Service via crafted HTML input"

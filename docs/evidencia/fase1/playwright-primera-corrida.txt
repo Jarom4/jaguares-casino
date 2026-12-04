@@ -1,0 +1,153 @@
+
+Running 61 tests using 1 worker
+
+  ✓   1 [chromium] › tests/h1.spec.ts:10:3 › H1 · jugador › la portada es honesta, responsive y sin violaciones de CSP (2.1s)
+  ✓   2 [chromium] › tests/h1.spec.ts:23:3 › H1 · jugador › registro → correo → verificación (token en el fragmento, se borra de la URL) (5.7s)
+  ✓   3 [chromium] › tests/h1.spec.ts:55:3 › H1 · jugador › alias malicioso rechazado y sin inyección de HTML (812ms)
+  ✓   4 [chromium] › tests/h1.spec.ts:66:3 › H1 · jugador › inicio de sesión, cookie segura, perfil, sesiones y cierre (3.3s)
+  ✓   5 [chromium] › tests/h1.spec.ts:108:3 › H1 · jugador › recuperación de acceso por correo (un solo uso) (2.8s)
+  ✓   6 [chromium] › tests/h1.spec.ts:127:3 › H1 · jugador › cambiar la contraseña desde el perfil (764ms)
+  ✓   7 [chromium] › tests/h1.spec.ts:136:3 › H1 · jugador › un jugador no puede entrar a la administración (1.6s)
+  ✓   8 [chromium] › tests/h1.spec.ts:146:3 › H1 · jugador › fuerza bruta: tras varios fallos la interfaz informa el bloqueo (2.9s)
+  ✘   9 [chromium] › tests/h1.spec.ts:162:3 › H1 · administrador con segundo factor › alta obligatoria de TOTP, panel, step-up y verificación de auditoría (10.0m)
+  ✓  10 [chromium] › tests/h1.spec.ts:268:3 › H1 · administrador con llave de seguridad (autenticador virtual de Chromium) › alta obligatoria con llave, acceso con llave, protección del último factor y revocación (8.1s)
+  ✓  11 [chromium] › tests/h1.spec.ts:342:3 › H1 · jugador con llave de seguridad opcional › alta voluntaria desde el perfil y acceso con llave (5.7s)
+  ✓  12 [chromium] › tests/h1.spec.ts:368:3 › H2 · billetera y clasificación › saldo inicial al verificar el correo, bono con cuenta atrás, historial y clasificación (4.4s)
+  ✓  13 [chromium] › tests/h1.spec.ts:411:3 › H2 · billetera y clasificación › las llamadas de billetera sin sesión se rechazan y la interfaz exige iniciar sesión (304ms)
+  ✓  14 [chromium] › tests/h1.spec.ts:420:5 › H2 · billetera y clasificación › en teléfono › la billetera no desborda horizontalmente (2.4s)
+  ✓  15 [chromium] › tests/h1.spec.ts:441:5 › H1 · móvil › sin desbordamiento horizontal en / (818ms)
+  ✓  16 [chromium] › tests/h1.spec.ts:441:5 › H1 · móvil › sin desbordamiento horizontal en /entrar (452ms)
+  ✓  17 [chromium] › tests/h1.spec.ts:441:5 › H1 · móvil › sin desbordamiento horizontal en /registro (529ms)
+  ✓  18 [chromium] › tests/h1.spec.ts:449:3 › H1 · móvil › el menú móvil abre y navega (436ms)
+  ✓  19 [chromium] › tests/h10.spec.ts:84:3 › H10 · Crash › cuenta atrás, vuelo, cobro manual, caída, auto-cobro y verificación con el reloj del navegador alterado (37.1s)
+  ✓  20 [chromium] › tests/h10.spec.ts:170:3 › H10 · Crash › auto-cobro inválido, recarga en pleno vuelo y conexión cortada: la ronda sigue en el servidor (17.0s)
+  ✓  21 [chromium] › tests/h10.spec.ts:199:5 › H10 · diseño en cada pantalla › Crash a 1280px: sin desbordar, juego y botón visibles a la vez (3.0s)
+  ✓  22 [chromium] › tests/h10.spec.ts:199:5 › H10 · diseño en cada pantalla › Crash a 820px: sin desbordar, juego y botón visibles a la vez (1.6s)
+  ✓  23 [chromium] › tests/h10.spec.ts:199:5 › H10 · diseño en cada pantalla › Crash a 390px: sin desbordar, juego y botón visibles a la vez (1.8s)
+  ✓  24 [chromium] › tests/h10.spec.ts:199:5 › H10 · diseño en cada pantalla › Crash a 360px: sin desbordar, juego y botón visibles a la vez (2.2s)
+  ✓  25 [chromium] › tests/h10.spec.ts:220:3 › H10 · diseño en cada pantalla › el menú solo ofrece los seis juegos y cabe en una fila a 1280 px (1.5s)
+  ✓  26 [chromium] › tests/h10b.spec.ts:142:3 › Corrección H10 · Crash › cobro REAL: el avión no desaparece, recorre hasta el multiplicador del servidor y se queda ahí (21.9s)
+  ✓  27 [chromium] › tests/h10b.spec.ts:218:3 › Corrección H10 · Crash › manda el servidor: si el dibujo iba adelantado, el avión retrocede al multiplicador confirmado (6.9s)
+  ✓  28 [chromium] › tests/h10b.spec.ts:233:3 › Corrección H10 · Crash › manda el servidor: cobra en 2.35× aunque la caída posterior sea 6.00× (6.7s)
+  ✓  29 [chromium] › tests/h10b.spec.ts:250:3 › Corrección H10 · Crash › cobro tardío: se muestra la caída, nunca un cobro (8.7s)
+  ✓  30 [chromium] › tests/h10b.spec.ts:276:3 › Corrección H10 · Crash › auto-cobro: no se da por cobrado hasta que el servidor lo confirma (4.7s)
+  ✓  31 [chromium] › tests/h10b.spec.ts:301:3 › Corrección H10 · Crash › doble y triple clic en cobrar: una sola solicitud (1.8s)
+  ✓  32 [chromium] › tests/h10b.spec.ts:318:5 › Corrección H10 · Crash › avión, trayectoria y cifras sin cortes ni encimes · 320px (6.3s)
+  ✓  33 [chromium] › tests/h10b.spec.ts:318:5 › Corrección H10 · Crash › avión, trayectoria y cifras sin cortes ni encimes · 360px (6.0s)
+  ✓  34 [chromium] › tests/h10b.spec.ts:318:5 › Corrección H10 · Crash › avión, trayectoria y cifras sin cortes ni encimes · 375px (6.5s)
+  ✓  35 [chromium] › tests/h10b.spec.ts:318:5 › Corrección H10 · Crash › avión, trayectoria y cifras sin cortes ni encimes · 390px (6.6s)
+  ✓  36 [chromium] › tests/h10b.spec.ts:318:5 › Corrección H10 · Crash › avión, trayectoria y cifras sin cortes ni encimes · 414px (6.8s)
+  ✓  37 [chromium] › tests/h10b.spec.ts:318:5 › Corrección H10 · Crash › avión, trayectoria y cifras sin cortes ni encimes · 430px (7.5s)
+  ✓  38 [chromium] › tests/h10b.spec.ts:318:5 › Corrección H10 · Crash › avión, trayectoria y cifras sin cortes ni encimes · 768px (8.8s)
+  ✓  39 [chromium] › tests/h10b.spec.ts:318:5 › Corrección H10 · Crash › avión, trayectoria y cifras sin cortes ni encimes · 1024px (8.6s)
+  ✓  40 [chromium] › tests/h10b.spec.ts:318:5 › Corrección H10 · Crash › avión, trayectoria y cifras sin cortes ni encimes · 1280px (8.3s)
+  ✓  41 [chromium] › tests/h10b.spec.ts:318:5 › Corrección H10 · Crash › avión, trayectoria y cifras sin cortes ni encimes · 1440px (9.1s)
+  ✓  42 [chromium] › tests/h10b.spec.ts:356:3 › Corrección H10 · Crash › con movimiento reducido el punto confirmado aparece directo y con el avión (2.4s)
+  ✓  43 [chromium] › tests/h5.spec.ts:62:3 › H5 · Blackjack › partida completa: reparto, carta oculta, resultado, saldo e historial (15.8s)
+  ✓  44 [chromium] › tests/h5.spec.ts:98:3 › H5 · Blackjack › todas las decisiones: pedir, doblar y plantarse con apuestas reservadas (17.2s)
+  ✓  45 [chromium] › tests/h5.spec.ts:133:3 › H5 · Blackjack › dividir parejas: hasta varias manos, apuesta adicional y pago por mano (15.2s)
+  ✓  46 [chromium] › tests/h5.spec.ts:168:3 › H5 · Blackjack › recuperación: recargar a media partida conserva la mano sin cobrar dos veces (9.1s)
+  ✓  47 [chromium] › tests/h5.spec.ts:193:3 › H5 · Blackjack › pérdida de conexión: reintento seguro sin duplicar decisiones (6.8s)
+  ✓  48 [chromium] › tests/h5.spec.ts:213:3 › H5 · Blackjack › verificación: revelar la semilla marca la partida como verificable y muestra la prueba (10.5s)
+  ✓  49 [chromium] › tests/h5.spec.ts:227:3 › H5 · Blackjack › reglas y pagos accesibles; navegación y portada (5.2s)
+  ✓  50 [chromium] › tests/h5.spec.ts:240:3 › H5 · Blackjack › móvil y movimiento reducido: la mesa es utilizable sin desbordar (2.8s)
+  ✓  51 [chromium] › tests/h8.spec.ts:38:3 › Póker contra la casa › igualar y retirarse: cartas ocultas, resultado, saldo, historial y verificación (31.6s)
+  ✓  52 [chromium] › tests/h8.spec.ts:78:3 › Póker contra la casa › recargar a media partida la recupera sin cobrar dos veces; el doble clic es una sola decisión (9.8s)
+  ✓  53 [chromium] › tests/h8.spec.ts:103:5 › Póker contra la casa › la mesa se ve completa y legible a 390px, sin desbordar ni tapar tus cartas (4.8s)
+  ✘  54 [chromium] › tests/h8.spec.ts:103:5 › Póker contra la casa › la mesa se ve completa y legible a 360px, sin desbordar ni tapar tus cartas (10.7s)
+  ✓  55 [chromium] › tests/h8.spec.ts:103:5 › Póker contra la casa › la mesa se ve completa y legible a 820px, sin desbordar ni tapar tus cartas (6.7s)
+  ✘  56 [chromium] › tests/h8.spec.ts:103:5 › Póker contra la casa › la mesa se ve completa y legible a 1280px, sin desbordar ni tapar tus cartas (12.8s)
+  ✓  57 [chromium] › tests/h8.spec.ts:135:5 › H8 · el botón de jugar siempre a la vista › en los cinco juegos de mesa se ve sin bajar y al empezar se ve la mesa (1280px) (22.4s)
+  ✓  58 [chromium] › tests/h8.spec.ts:135:5 › H8 · el botón de jugar siempre a la vista › en los cinco juegos de mesa se ve sin bajar y al empezar se ve la mesa (390px) (8.4s)
+  ✓  59 [chromium] › tests/h8.spec.ts:155:3 › H8 · el botón de jugar siempre a la vista › Blackjack también reparte una por una cuando la mano termina al repartir (6.1s)
+  ✓  60 [chromium] › tests/h8.spec.ts:177:3 › H8 · el botón de jugar siempre a la vista › Blackjack reparte las cartas una por una aunque la pantalla se redibuje (10.2s)
+  ✓  61 [chromium] › tests/h8.spec.ts:250:3 › H8 · doble aprobación en el panel › crear, no poder aprobar desde la web, cancelar, rechazar y ver el historial (30.5s)
+
+
+  1) [chromium] › tests/h1.spec.ts:162:3 › H1 · administrador con segundo factor › alta obligatoria de TOTP, panel, step-up y verificación de auditoría 
+
+    Test timeout of 600000ms exceeded.
+
+    Error: locator.click: Test timeout of 600000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Revocar sesiones de e2e_v0a4c6fbf08', exact: true })
+
+
+      226 |     // Acción sensible: pide segundo factor reciente (step-up) solo si pasaron más de 10 min; aquí es reciente → directo.
+      227 |     // SOLO la víctima de esta prueba: el panel puede mostrar cuentas de otras ejecuciones y no se tocan
+    > 228 |     await page.getByRole("button", { name: `Revocar sesiones de ${victimAlias}`, exact: true }).click();
+          |                                                                                                 ^
+      229 |     await expect(page.getByText(/Se revocaron \d+ sesión/)).toBeVisible();
+      230 |
+      231 |     // Cerrar sesión y volver a entrar: ahora se pide el segundo factor (código de recuperación, de un solo uso).
+        at /e2e/tests/h1.spec.ts:228:97
+
+    Error Context: ../results/artefactos/h1-H1-·-administrador-con--cbb5b-y-verificación-de-auditoría-chromium/error-context.md
+
+  2) [chromium] › tests/h8.spec.ts:103:5 › Póker contra la casa › la mesa se ve completa y legible a 360px, sin desbordar ni tapar tus cartas 
+
+    Error: la barra de juego tapa tus cartas
+
+    la barra de juego tapa tus cartas
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    56
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      124 |           { message: "la barra de juego tapa tus cartas" },
+      125 |         )
+    > 126 |         .toBeLessThanOrEqual(1);
+          |          ^
+      127 |       await page.screenshot({ path: `${SHOTS}/pk-mesa-${width}.png`, fullPage: true });
+      128 |     });
+      129 |   }
+        at /e2e/tests/h8.spec.ts:126:10
+
+    Error Context: ../results/artefactos/h8-Póker-contra-la-casa-la-ee22f-sbordar-ni-tapar-tus-cartas-chromium/error-context.md
+
+  3) [chromium] › tests/h8.spec.ts:103:5 › Póker contra la casa › la mesa se ve completa y legible a 1280px, sin desbordar ni tapar tus cartas 
+
+    Error: la barra de juego tapa tus cartas
+
+    la barra de juego tapa tus cartas
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    30
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      124 |           { message: "la barra de juego tapa tus cartas" },
+      125 |         )
+    > 126 |         .toBeLessThanOrEqual(1);
+          |          ^
+      127 |       await page.screenshot({ path: `${SHOTS}/pk-mesa-${width}.png`, fullPage: true });
+      128 |     });
+      129 |   }
+        at /e2e/tests/h8.spec.ts:126:10
+
+    Error Context: ../results/artefactos/h8-Póker-contra-la-casa-la-6cb6f-sbordar-ni-tapar-tus-cartas-chromium/error-context.md
+
+  3 failed
+    [chromium] › tests/h1.spec.ts:162:3 › H1 · administrador con segundo factor › alta obligatoria de TOTP, panel, step-up y verificación de auditoría 
+    [chromium] › tests/h8.spec.ts:103:5 › Póker contra la casa › la mesa se ve completa y legible a 360px, sin desbordar ni tapar tus cartas 
+    [chromium] › tests/h8.spec.ts:103:5 › Póker contra la casa › la mesa se ve completa y legible a 1280px, sin desbordar ni tapar tus cartas 
+  58 passed (18.0m)
+docker : npm notice
+En C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\ops\scripts\e2e.ps1: 60 Carácter: 1
++ docker run --rm --init --ipc=host --network "container:$caddy" `
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice New major version of npm available! 11.20.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+[exit=1]

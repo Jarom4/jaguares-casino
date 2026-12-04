@@ -1,0 +1,8 @@
+OK  dice: 300,000 rondas, 4 comprobaciones, 0 fallan, 7.57 s  huella 8394bb594fde19f9
+OK  roulette: 300,000 rondas, 5 comprobaciones, 0 fallan, 10.6 s  huella 5c41d1c4ecb67a1a
+OK  baccarat: 60,000 rondas, 9 comprobaciones, 0 fallan, 56.55 s  huella 102eb92fc22b1e95
+OK  blackjack: 120,000 rondas, 7 comprobaciones, 0 fallan, 68.44 s  huella 753bd9274d9fb142
+OK  slots: 300,000 rondas, 6 comprobaciones, 0 fallan, 49.08 s  huella ee6388a33ed81601
+OK  plinko: 540,000 rondas, 36 comprobaciones, 0 fallan, 11.12 s  huella 6dc31672084d9d5b
+OK  mines: 100,000 rondas, 6 comprobaciones, 0 fallan, 13.51 s  huella b6d4b63d52fad62a
+OK  crash: 500,000 rondas, 10 comprobaciones, 0 fallan, 6.31 s  huella 17370b3ead54fd59

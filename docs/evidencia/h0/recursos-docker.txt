@@ -1,0 +1,24 @@
+﻿Instantanea de recursos Docker (solo lectura) - 2026-11-23 17:06
+Motor: memTotal=4107030528 bytes, cpus=12
+
+VOGEL CASINO (uso real | limite):
+  vogel-casino-caddy-1|12.8MiB / 128MiB|10.00%|0.01%|pids=7
+  vogel-casino-backend-1|62.09MiB / 384MiB|16.17%|0.33%|pids=6
+  vogel-casino-postgres-1|45.02MiB / 512MiB|8.79%|0.02%|pids=10
+  vogel-casino-mailpit-1|32.33MiB / 128MiB|25.26%|0.01%|pids=8
+  vogel-casino-redis-1|20.05MiB / 192MiB|10.44%|0.29%|pids=7
+  vogel-casino-frontend-1|110.4MiB / 384MiB|28.74%|0.02%|pids=12
+
+OTROS PROYECTOS (no modificados):
+  supabase_db_OrbiAI|Up About an hour (healthy)|2026-11-18 16:40:36 -0600 CST
+  supabase_pg_meta_OrbiAI|Up About an hour (healthy)|2026-11-18 14:07:50 -0600 CST
+  supabase_rest_OrbiAI|Up About an hour|2026-11-18 14:07:49 -0600 CST
+  supabase_auth_OrbiAI|Up About an hour (healthy)|2026-11-18 14:07:48 -0600 CST
+  supabase_kong_OrbiAI|Up About an hour (healthy)|2026-11-18 14:07:47 -0600 CST
+
+Volumenes y disco:
+  TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+  Images          66        30        14.89GB   6.193GB (41%)
+  Containers      77        11        5.337MB   4.968MB (93%)
+  Local Volumes   12        7         6.499GB   1.937GB (29%)
+  Build Cache     331       0         11.29GB   2.17GB

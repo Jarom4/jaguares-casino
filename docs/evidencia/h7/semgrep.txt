@@ -1,0 +1,42 @@
+﻿docker :                
+En C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\ops\scripts\scan-security.ps1: 52 Carácter: 7
++ $sg = docker run --rm -v "${root}:/src:ro" -w /src $semgrep semgrep s ...
++       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (               :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+               
+ÔöîÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÉ
+Ôöé Scan Status Ôöé
+ÔööÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÿ
+  Scanning 161 files with 602 Code rules:
+                                                                                                                       
+ 
+  Language      Rules   Files          Origin      Rules                                                               
+ 
+ ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ        
+ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ                                                              
+ 
+  <multilang>      40     161          Community     602                                                               
+ 
+  python          151      97                                                                                          
+ 
+  ts               74      59                                                                                          
+ 
+                                                                                                                       
+ 
+                
+                
+ÔöîÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÉ
+Ôöé Scan Summary Ôöé
+ÔööÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÿ
+Ô£à Scan completed successfully.
+ ÔÇó Findings: 0 (0 blocking)
+ ÔÇó Rules run: 265
+ ÔÇó Targets scanned: 161
+ ÔÇó Parsed lines: ~100.0%
+ ÔÇó No ignore information available
+Ran 265 rules on 161 files: 0 findings.
+(need more rules? `semgrep login` for additional free Semgrep Registry rules)
+
+

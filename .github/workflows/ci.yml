@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secretos:
+    name: Escaneo de secretos (gitleaks, historial completo)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: gitleaks
+        run: |
+          docker run --rm -v "$PWD:/repo" -w /repo \
+            -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo \
+            zricethezav/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+            git --redact --no-banner --verbose /repo
+
+  backend:
+    name: Backend (ruff, mypy, import-linter, pytest, bandit, pip-audit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Construir imagen de verificación (instala con --require-hashes)
+        run: docker build --target dev -t vogel-casino/backend:dev backend
+      - name: ruff check
+        run: docker run --rm vogel-casino/backend:dev ruff check .
+      - name: ruff format
+        run: docker run --rm vogel-casino/backend:dev ruff format --check .
+      - name: mypy
+        run: docker run --rm vogel-casino/backend:dev mypy
+      - name: import-linter
+        run: docker run --rm vogel-casino/backend:dev lint-imports
+      - name: pytest
+        run: docker run --rm vogel-casino/backend:dev pytest -q
+      - name: bandit
+        run: docker run --rm vogel-casino/backend:dev bandit -r app -c pyproject.toml
+      - name: pip-audit
+        run: docker run --rm vogel-casino/backend:dev pip-audit --require-hashes -r requirements.txt --disable-pip
+
+  frontend:
+    name: Frontend (npm ci, typecheck, build, npm audit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Construir (npm ci + tsc + next build dentro de Docker)
+        run: docker build -t vogel-casino/frontend:ci frontend
+      - name: npm audit
+        run: |
+          docker run --rm -v "$PWD/frontend:/app" -w /app \
+            node:24.22.3-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 \
+            npm audit --audit-level=high
+
+  compose:
+    name: Compose (validación y construcción)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Secretos efímeros solo para validar
+        run: |
+          mkdir -p secrets
+          for n in postgres_superuser_password vc_migrator_password vc_app_password vc_readonly_password redis_password mailpit_ui_hash; do
+            head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > "secrets/$n.txt"
+          done
+      - run: docker compose config -q
+      - run: docker compose build

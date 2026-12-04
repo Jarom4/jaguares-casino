@@ -1,0 +1,10 @@
+[Unit]
+Description=Purga diaria de sesiones y tokens caducados (temporizador)
+
+[Timer]
+OnCalendar=*-*-* 04:00:00 UTC
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

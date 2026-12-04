@@ -1,0 +1,20 @@
+== puntos publicados
+vogel-casino-backend-1  Up About a minute (healthy)  8000/tcp
+vogel-casino-frontend-1  Up About a minute (healthy)  3000/tcp
+vogel-casino-postgres-1  Up About an hour (healthy)  5432/tcp
+vogel-casino-caddy-1  Up 2 hours (healthy)  127.0.0.1:8080->8080/tcp, 127.0.0.1:8443->8443/tcp
+vogel-casino-mailpit-1  Up 2 hours (healthy)  1025/tcp, 1110/tcp, 8025/tcp
+vogel-casino-redis-1  Up 2 hours (healthy)  6379/tcp
+== respuesta
+pagina 200
+{"status":"ready"}  ready 200
+pagina de entrada 200
+== el backend no tiene la tesoreria
+sin secreto de tesoreria
+montajes de claves en el backend: 0
+== el backend intenta crear un administrador (no se guarda nada)
+rechazado: integridad: el rol de administrador solo se asigna fuera de la aplicacion
+cuentas de esa comprobacion guardadas: 0
+== errores en el arranque del backend
+0
+backend-1  | {"ts": "2026-11-30T22:18:52.379+00:00", "level": "INFO", "logger": "vogel.http", "msg": "juegos_publicados", "event": "games_published"}

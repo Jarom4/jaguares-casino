@@ -1,0 +1,186 @@
+[project]
+name = "vogel-casino-backend"
+version = "0.0.0"
+description = "VOGEL CASINO - backend (H0: solo esqueleto e infraestructura)"
+requires-python = ">=3.13"
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+src = ["."]
+
+[tool.ruff.lint]
+# S = reglas de seguridad (bandit), ASYNC, B = bugbear, UP, I = orden de imports, SIM
+select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC", "SIM", "TID"]
+
+[tool.ruff.lint.flake8-bugbear]
+# Idioma de FastAPI: `Depends(...)` y `Query(...)` como valores por defecto.
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "app.api.deps.require_permission"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+# H3-1: el RNG de juego debe ser criptográfico. `random` queda prohibido en todo el código de la app.
+"random".msg = "Usa `secrets` / `os.urandom` (RNG criptográfico). `random` no es seguro para juegos."
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S608", "E501", "B017", "PT011"]
+"tests/integration/test_wallet_concurrency.py" = ["B023"]  # lambdas que capturan el jugador de cada iteración
+"tests/unit/test_economy.py" = ["TID251", "S311"]  # `random` con semilla fija solo para generar casos de prueba
+"tests/integration/test_ledger_concurrency.py" = ["B023", "ASYNC109"]  # lambdas que capturan el jugador de cada iteración
+"tests/integration/test_ledger_verify.py" = ["TID251", "S311"]  # `random` con semilla fija solo para generar casos de prueba
+"app/modules/game_engine/*.py" = ["E501", "S608"]  # prosa y SQL de constantes del módulo; ningún dato del usuario entra en el SQL
+"app/api/v1/games.py" = ["E501"]
+"app/api/v1/admin_panel.py" = ["E501", "S608"]  # SQL de constantes (reportes); ningún dato del usuario entra en el texto
+"app/api/v1/sports.py" = ["E501"]
+"app/modules/sports/*.py" = ["E501", "S608"]  # SQL de constantes del módulo; los datos van como parámetros
+"app/sports_sync.py" = ["E501", "S608"]
+"app/modules/games/**/*.py" = ["E501"]  # prosa de reglas y matematicas del juego
+"app/modules/wallet/*.py" = ["E501", "S608"]  # S608: los fragmentos SQL concatenados son constantes del módulo, nunca datos del usuario
+"drill/*.py" = ["T201", "E501", "S101", "BLE001", "E731", "PLR0915", "C901", "S104", "ARG001", "ASYNC109"]  # simulacro de caida de PostgreSQL (script de operacion, imprime resultados)
+"tests/unit/test_blackjack_*.py" = ["TID251", "S311"]
+"tests/integration/test_blackjack_api.py" = ["TID251", "S311"]  # `random` con semilla fija solo para elegir decisiones de prueba  # `random` con semilla fija solo para generar barajas de prueba
+"tests/integration/test_roulette_api.py" = ["TID251", "S311"]
+"tests/unit/test_roulette.py" = ["TID251", "S311"]
+"tests/unit/test_casino_holdem.py" = ["TID251", "S311"]
+"tests/integration/test_casino_holdem_api.py" = ["TID251", "S311"]
+"tests/integration/test_admin_adjustments.py" = ["E501"]
+"tests/unit/test_poker_evaluator.py" = ["TID251", "S311"]
+"tests/unit/test_poker_rules.py" = ["TID251", "S311"]
+"tools/baccarat_math.py" = ["TID251", "S311"]
+"tools/sim/*.py" = ["T201"]  # herramienta de simulacion (imprime resultados); no usa `random`: RNG sembrado propio
+"tests/unit/test_baccarat.py" = ["TID251", "S311"]
+"tests/integration/test_baccarat_api.py" = ["TID251", "S311"]
+"tests/unit/test_blackjack_value_split.py" = ["TID251", "S311"]
+"tools/blackjack_math.py" = ["T201", "E501", "S101", "TID251", "S311"]  # simulación con semilla fija (no es azar de juego)
+"tools/*.py" = ["T201", "E501", "S101"]  # verificador independiente (solo biblioteca estandar, imprime resultados)
+"migrations/**" = ["S608", "E501"]
+"app/cli.py" = ["E501"]
+"app/treasury.py" = ["ASYNC240", "ASYNC250"]  # R1: herramienta de línea de comandos, sin servidor que bloquear
+"app/modules/integrity/*.py" = ["E501"]  # R1: SQL de constantes y prosa; ningún dato del usuario entra en el SQL
+"app/modules/auth/models.py" = ["E501"]
+"app/modules/auth/passwords.py" = ["E501"]
+"app/modules/auth/qr.py" = ["E501"]
+"app/modules/security/ratelimit.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+packages = ["app"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["asyncpg", "asyncpg.*"]
+ignore_missing_imports = true  # asyncpg no publica tipos (py.typed)
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+pythonpath = ["."]
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]
+
+[tool.importlinter]
+root_package = "app"
+
+[[tool.importlinter.contracts]]
+name = "core no depende de modulos, api ni db"
+type = "forbidden"
+source_modules = ["app.core"]
+forbidden_modules = ["app.modules", "app.api", "app.db"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "los juegos solo dependen del motor central"
+type = "forbidden"
+source_modules = ["app.modules.games"]
+forbidden_modules = [
+  "app.api", "app.db",
+  "app.modules.wallet", "app.modules.users", "app.modules.profiles", "app.modules.auth",
+  "app.modules.audit", "app.modules.security", "app.modules.bots",
+  "app.modules.admin", "app.modules.notifications", "app.modules.stats", "app.modules.mailer",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "ningun modulo importa los bots"
+type = "forbidden"
+source_modules = [
+  "app.core", "app.api", "app.db",
+  "app.modules.wallet", "app.modules.users", "app.modules.profiles", "app.modules.auth",
+  "app.modules.audit", "app.modules.security", "app.modules.game_engine",
+  "app.modules.games", "app.modules.admin", "app.modules.notifications", "app.modules.stats",
+  "app.modules.mailer",
+]
+forbidden_modules = ["app.modules.bots"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "la aplicacion web no puede usar la tesoreria (R1: no ejecuta ajustes)"
+type = "forbidden"
+source_modules = ["app.api", "app.modules", "app.core", "app.db", "app.main", "app.cli"]
+forbidden_modules = ["app.treasury"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "la aplicacion web no importa la pasarela de pagos (solo la llama por HTTP; ella guarda la clave de Stripe)"
+type = "forbidden"
+source_modules = ["app.api", "app.modules", "app.core", "app.db", "app.main", "app.cli", "app.treasury", "app.sports_sync"]
+forbidden_modules = ["app.payments_gateway"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "la pasarela de pagos no toca base de datos, billetera, usuarios, auditoria ni API"
+type = "forbidden"
+source_modules = ["app.payments_gateway"]
+forbidden_modules = ["app.api", "app.modules", "app.db", "app.treasury", "app.sports_sync", "app.main"]
+allow_indirect_imports = false
+
+[[tool.importlinter.contracts]]
+name = "la aplicacion web no usa el sincronizador deportivo (Fase 2: solo vc_sports escribe datos deportivos)"
+type = "forbidden"
+source_modules = ["app.api", "app.modules", "app.core", "app.db", "app.main", "app.cli", "app.treasury"]
+forbidden_modules = ["app.sports_sync"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "el sincronizador deportivo no toca billetera, motor, usuarios, auditoria ni API"
+type = "forbidden"
+source_modules = ["app.sports_sync", "app.modules.sports.odds"]
+forbidden_modules = [
+  "app.api", "app.modules.wallet", "app.modules.game_engine.engine", "app.modules.audit", "app.modules.users",
+  "app.modules.auth", "app.modules.admin_ops", "app.treasury",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "el historial retirado es de solo lectura (sin billetera, auditoria ni API)"
+type = "forbidden"
+source_modules = ["app.modules.history"]
+forbidden_modules = ["app.api", "app.modules.wallet", "app.modules.audit", "app.modules.users", "app.modules.auth"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "el motor de juegos no toca las tablas del ledger ni sus huellas (solo la interfaz de la billetera)"
+type = "forbidden"
+source_modules = ["app.modules.game_engine"]
+forbidden_modules = ["app.modules.wallet.models", "app.modules.wallet.hashing", "app.api"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "el nucleo matematico del motor es puro (sin base de datos, billetera ni API)"
+type = "forbidden"
+source_modules = [
+  "app.modules.game_engine.rng", "app.modules.game_engine.contract", "app.modules.game_engine.analysis",
+  "app.modules.game_engine.registry",
+]
+forbidden_modules = ["app.db", "app.api", "app.modules.wallet", "app.modules.audit", "app.modules.security", "app.modules.users"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "la billetera no depende del motor de juegos"
+type = "forbidden"
+source_modules = ["app.modules.wallet", "app.modules.audit", "app.modules.security", "app.modules.auth", "app.modules.users"]
+forbidden_modules = ["app.modules.game_engine"]
+allow_indirect_imports = true

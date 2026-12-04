@@ -1,0 +1,55 @@
+﻿
+Running 38 tests using 1 worker
+
+  Ô£ô   1 [chromium] ÔÇ║ tests/h10b.spec.ts:61:5 ÔÇ║ Correcci├│n H10 ┬À Mines estable ÔÇ║ nada se mueve en inicio, selecci├│n, cobro, mina y partida nueva ┬À 320px (8.8s)
+  Ô£ô   2 [chromium] ÔÇ║ tests/h10b.spec.ts:61:5 ÔÇ║ Correcci├│n H10 ┬À Mines estable ÔÇ║ nada se mueve en inicio, selecci├│n, cobro, mina y partida nueva ┬À 360px (8.2s)
+  Ô£ô   3 [chromium] ÔÇ║ tests/h10b.spec.ts:61:5 ÔÇ║ Correcci├│n H10 ┬À Mines estable ÔÇ║ nada se mueve en inicio, selecci├│n, cobro, mina y partida nueva ┬À 375px (8.1s)
+  Ô£ô   4 [chromium] ÔÇ║ tests/h10b.spec.ts:61:5 ÔÇ║ Correcci├│n H10 ┬À Mines estable ÔÇ║ nada se mueve en inicio, selecci├│n, cobro, mina y partida nueva ┬À 390px (8.4s)
+  Ô£ô   5 [chromium] ÔÇ║ tests/h10b.spec.ts:61:5 ÔÇ║ Correcci├│n H10 ┬À Mines estable ÔÇ║ nada se mueve en inicio, selecci├│n, cobro, mina y partida nueva ┬À 414px (8.5s)
+  Ô£ô   6 [chromium] ÔÇ║ tests/h10b.spec.ts:61:5 ÔÇ║ Correcci├│n H10 ┬À Mines estable ÔÇ║ nada se mueve en inicio, selecci├│n, cobro, mina y partida nueva ┬À 430px (8.7s)
+  Ô£ô   7 [chromium] ÔÇ║ tests/h10b.spec.ts:61:5 ÔÇ║ Correcci├│n H10 ┬À Mines estable ÔÇ║ nada se mueve en inicio, selecci├│n, cobro, mina y partida nueva ┬À 768px (9.0s)
+  Ô£ô   8 [chromium] ÔÇ║ tests/h10b.spec.ts:61:5 ÔÇ║ Correcci├│n H10 ┬À Mines estable ÔÇ║ nada se mueve en inicio, selecci├│n, cobro, mina y partida nueva ┬À 1024px (8.8s)
+  Ô£ô   9 [chromium] ÔÇ║ tests/h10b.spec.ts:61:5 ÔÇ║ Correcci├│n H10 ┬À Mines estable ÔÇ║ nada se mueve en inicio, selecci├│n, cobro, mina y partida nueva ┬À 1280px (8.3s)
+  Ô£ô  10 [chromium] ÔÇ║ tests/h10b.spec.ts:61:5 ÔÇ║ Correcci├│n H10 ┬À Mines estable ÔÇ║ nada se mueve en inicio, selecci├│n, cobro, mina y partida nueva ┬À 1440px (9.1s)
+  Ô£ô  11 [chromium] ÔÇ║ tests/h10b.spec.ts:117:3 ÔÇ║ Correcci├│n H10 ┬À Mines estable ÔÇ║ sin conexi├│n los avisos flotan sobre el tablero sin mover nada, y un doble clic es una sola decisi├│n (3.4s)
+  Ô£ô  12 [chromium] ÔÇ║ tests/h10b.spec.ts:254:3 ÔÇ║ Correcci├│n H10 ┬À Crash ÔÇ║ cobro REAL: el avi├│n no desaparece, recorre hasta el multiplicador del servidor y se queda ah├¡ (20.2s)
+  Ô£ô  13 [chromium] ÔÇ║ tests/h10b.spec.ts:330:3 ÔÇ║ Correcci├│n H10 ┬À Crash ÔÇ║ manda el servidor: si el dibujo iba adelantado, el avi├│n retrocede al multiplicador confirmado (6.9s)
+  Ô£ô  14 [chromium] ÔÇ║ tests/h10b.spec.ts:345:3 ÔÇ║ Correcci├│n H10 ┬À Crash ÔÇ║ manda el servidor: cobra en 2.35├ù aunque la ca├¡da posterior sea 6.00├ù (7.4s)
+  Ô£ô  15 [chromium] ÔÇ║ tests/h10b.spec.ts:362:3 ÔÇ║ Correcci├│n H10 ┬À Crash ÔÇ║ cobro tard├¡o: se muestra la ca├¡da, nunca un cobro (10.0s)
+  Ô£ô  16 [chromium] ÔÇ║ tests/h10b.spec.ts:388:3 ÔÇ║ Correcci├│n H10 ┬À Crash ÔÇ║ auto-cobro: no se da por cobrado hasta que el servidor lo confirma (6.2s)
+  Ô£ô  17 [chromium] ÔÇ║ tests/h10b.spec.ts:412:3 ÔÇ║ Correcci├│n H10 ┬À Crash ÔÇ║ doble y triple clic en cobrar: una sola solicitud (2.8s)
+  Ô£ô  18 [chromium] ÔÇ║ tests/h10b.spec.ts:429:5 ÔÇ║ Correcci├│n H10 ┬À Crash ÔÇ║ avi├│n, trayectoria y cifras sin cortes ni encimes ┬À 320px (8.2s)
+  Ô£ô  19 [chromium] ÔÇ║ tests/h10b.spec.ts:429:5 ÔÇ║ Correcci├│n H10 ┬À Crash ÔÇ║ avi├│n, trayectoria y cifras sin cortes ni encimes ┬À 360px (8.1s)
+  Ô£ô  20 [chromium] ÔÇ║ tests/h10b.spec.ts:429:5 ÔÇ║ Correcci├│n H10 ┬À Crash ÔÇ║ avi├│n, trayectoria y cifras sin cortes ni encimes ┬À 375px (8.3s)
+  Ô£ô  21 [chromium] ÔÇ║ tests/h10b.spec.ts:429:5 ÔÇ║ Correcci├│n H10 ┬À Crash ÔÇ║ avi├│n, trayectoria y cifras sin cortes ni encimes ┬À 390px (8.6s)
+  Ô£ô  22 [chromium] ÔÇ║ tests/h10b.spec.ts:429:5 ÔÇ║ Correcci├│n H10 ┬À Crash ÔÇ║ avi├│n, trayectoria y cifras sin cortes ni encimes ┬À 414px (9.1s)
+  Ô£ô  23 [chromium] ÔÇ║ tests/h10b.spec.ts:429:5 ÔÇ║ Correcci├│n H10 ┬À Crash ÔÇ║ avi├│n, trayectoria y cifras sin cortes ni encimes ┬À 430px (7.5s)
+  Ô£ô  24 [chromium] ÔÇ║ tests/h10b.spec.ts:429:5 ÔÇ║ Correcci├│n H10 ┬À Crash ÔÇ║ avi├│n, trayectoria y cifras sin cortes ni encimes ┬À 768px (10.0s)
+  Ô£ô  25 [chromium] ÔÇ║ tests/h10b.spec.ts:429:5 ÔÇ║ Correcci├│n H10 ┬À Crash ÔÇ║ avi├│n, trayectoria y cifras sin cortes ni encimes ┬À 1024px (8.6s)
+  Ô£ô  26 [chromium] ÔÇ║ tests/h10b.spec.ts:429:5 ÔÇ║ Correcci├│n H10 ┬À Crash ÔÇ║ avi├│n, trayectoria y cifras sin cortes ni encimes ┬À 1280px (9.2s)
+  Ô£ô  27 [chromium] ÔÇ║ tests/h10b.spec.ts:429:5 ÔÇ║ Correcci├│n H10 ┬À Crash ÔÇ║ avi├│n, trayectoria y cifras sin cortes ni encimes ┬À 1440px (10.0s)
+  Ô£ô  28 [chromium] ÔÇ║ tests/h10b.spec.ts:467:3 ÔÇ║ Correcci├│n H10 ┬À Crash ÔÇ║ con movimiento reducido el punto confirmado aparece directo y con el avi├│n (2.5s)
+  Ô£ô  29 [chromium] ÔÇ║ tests/h10b.spec.ts:484:5 ÔÇ║ Correcci├│n H10 ┬À Plinko en tel├®fono y escritorio ÔÇ║ las 9 tablas se leen completas, sin cortes ni encimes ┬À 320px (5.7s)
+  Ô£ô  30 [chromium] ÔÇ║ tests/h10b.spec.ts:484:5 ÔÇ║ Correcci├│n H10 ┬À Plinko en tel├®fono y escritorio ÔÇ║ las 9 tablas se leen completas, sin cortes ni encimes ┬À 360px (5.9s)
+  Ô£ô  31 [chromium] ÔÇ║ tests/h10b.spec.ts:484:5 ÔÇ║ Correcci├│n H10 ┬À Plinko en tel├®fono y escritorio ÔÇ║ las 9 tablas se leen completas, sin cortes ni encimes ┬À 375px (5.9s)
+  Ô£ô  32 [chromium] ÔÇ║ tests/h10b.spec.ts:484:5 ÔÇ║ Correcci├│n H10 ┬À Plinko en tel├®fono y escritorio ÔÇ║ las 9 tablas se leen completas, sin cortes ni encimes ┬À 390px (5.9s)
+  Ô£ô  33 [chromium] ÔÇ║ tests/h10b.spec.ts:484:5 ÔÇ║ Correcci├│n H10 ┬À Plinko en tel├®fono y escritorio ÔÇ║ las 9 tablas se leen completas, sin cortes ni encimes ┬À 414px (5.9s)
+  Ô£ô  34 [chromium] ÔÇ║ tests/h10b.spec.ts:484:5 ÔÇ║ Correcci├│n H10 ┬À Plinko en tel├®fono y escritorio ÔÇ║ las 9 tablas se leen completas, sin cortes ni encimes ┬À 430px (6.1s)
+  Ô£ô  35 [chromium] ÔÇ║ tests/h10b.spec.ts:484:5 ÔÇ║ Correcci├│n H10 ┬À Plinko en tel├®fono y escritorio ÔÇ║ las 9 tablas se leen completas, sin cortes ni encimes ┬À 768px (6.4s)
+  Ô£ô  36 [chromium] ÔÇ║ tests/h10b.spec.ts:484:5 ÔÇ║ Correcci├│n H10 ┬À Plinko en tel├®fono y escritorio ÔÇ║ las 9 tablas se leen completas, sin cortes ni encimes ┬À 1024px (6.2s)
+  Ô£ô  37 [chromium] ÔÇ║ tests/h10b.spec.ts:484:5 ÔÇ║ Correcci├│n H10 ┬À Plinko en tel├®fono y escritorio ÔÇ║ las 9 tablas se leen completas, sin cortes ni encimes ┬À 1280px (6.9s)
+  Ô£ô  38 [chromium] ÔÇ║ tests/h10b.spec.ts:484:5 ÔÇ║ Correcci├│n H10 ┬À Plinko en tel├®fono y escritorio ÔÇ║ las 9 tablas se leen completas, sin cortes ni encimes ┬À 1440px (7.1s)
+
+  38 passed (4.9m)
+docker : npm notice
+En C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\ops\scripts\e2e.ps1: 52 Carácter: 1
++ docker run --rm --init --ipc=host --network "container:$caddy" `
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice New major version of npm available! 11.20.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+[exit=0]

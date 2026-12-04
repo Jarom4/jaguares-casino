@@ -1,0 +1,2662 @@
+{
+ "seed": "vogel-h12-2026",
+ "python": "3.14.10",
+ "reports": [
+  {
+   "game": "dice",
+   "seed": "vogel-h12-2026",
+   "config": {
+    "rounds_requested": 300000,
+    "rounds_meaning": "rondas"
+   },
+   "rounds": 300000,
+   "truncated": false,
+   "failed_rounds": 0,
+   "errors": [],
+   "checks": [
+    {
+     "kind": "exacta",
+     "name": "las 36 combinaciones reproducen probabilidad y RTP de TODAS las selecciones",
+     "ok": true,
+     "detail": "74 selecciones, 0 diferencias"
+    },
+    {
+     "kind": "integridad",
+     "name": "pago de cada ronda = regla independiente",
+     "ok": true,
+     "detail": "300000 comparaciones, 0 discrepancias"
+    },
+    {
+     "kind": "estadistica",
+     "name": "distribución compatible: suma de los dos dados",
+     "ok": true,
+     "detail": "chi²=16.83, gl=10, p=0.0783, n=300000"
+    },
+    {
+     "kind": "estadistica",
+     "name": "RTP observado compatible: selecciones y apuestas al azar",
+     "ok": true,
+     "detail": "z=-0.24 (límite 4.5)"
+    }
+   ],
+   "metrics": {
+    "exact": {
+     "selections": 74,
+     "rtp_min_percent_bet_100": 96.47222222222223,
+     "rtp_max_percent_bet_100": 97.0
+    },
+    "rtp": {
+     "selecciones y apuestas al azar": {
+      "rounds": 300000,
+      "observed": 0.967333,
+      "ci95": [
+       0.959561,
+       0.975106
+      ],
+      "sd_observed": 2.1722,
+      "theoretical": 0.968288,
+      "deviation": -0.000955,
+      "z": -0.24,
+      "sd_theoretical": 2.1776
+     }
+    }
+   },
+   "frequencies": [
+    {
+     "table": "suma de los dos dados",
+     "category": "10",
+     "observed": 25124,
+     "expected": 25000.0,
+     "probability": 0.08333333333333333
+    },
+    {
+     "table": "suma de los dos dados",
+     "category": "11",
+     "observed": 16980,
+     "expected": 16666.667,
+     "probability": 0.05555555555555555
+    },
+    {
+     "table": "suma de los dos dados",
+     "category": "12",
+     "observed": 8111,
+     "expected": 8333.333,
+     "probability": 0.027777777777777776
+    },
+    {
+     "table": "suma de los dos dados",
+     "category": "2",
+     "observed": 8336,
+     "expected": 8333.333,
+     "probability": 0.027777777777777776
+    },
+    {
+     "table": "suma de los dos dados",
+     "category": "3",
+     "observed": 16566,
+     "expected": 16666.667,
+     "probability": 0.05555555555555555
+    },
+    {
+     "table": "suma de los dos dados",
+     "category": "4",
+     "observed": 25178,
+     "expected": 25000.0,
+     "probability": 0.08333333333333333
+    },
+    {
+     "table": "suma de los dos dados",
+     "category": "5",
+     "observed": 33237,
+     "expected": 33333.333,
+     "probability": 0.1111111111111111
+    },
+    {
+     "table": "suma de los dos dados",
+     "category": "6",
+     "observed": 41699,
+     "expected": 41666.667,
+     "probability": 0.1388888888888889
+    },
+    {
+     "table": "suma de los dos dados",
+     "category": "7",
+     "observed": 49709,
+     "expected": 50000.0,
+     "probability": 0.16666666666666666
+    },
+    {
+     "table": "suma de los dos dados",
+     "category": "8",
+     "observed": 41607,
+     "expected": 41666.667,
+     "probability": 0.1388888888888889
+    },
+    {
+     "table": "suma de los dos dados",
+     "category": "9",
+     "observed": 33453,
+     "expected": 33333.333,
+     "probability": 0.1111111111111111
+    }
+   ],
+   "digest": "8394bb594fde19f90c5d091f10521d397dfacfd004a6d9cf757c34aae3ece23b",
+   "performance": {
+    "seconds": 7.57,
+    "rounds_per_second": 39649
+   },
+   "ok": true
+  },
+  {
+   "game": "roulette",
+   "seed": "vogel-h12-2026",
+   "config": {
+    "rounds_requested": 300000,
+    "rounds_meaning": "giros"
+   },
+   "rounds": 300000,
+   "truncated": false,
+   "failed_rounds": 0,
+   "errors": [],
+   "checks": [
+    {
+     "kind": "exacta",
+     "name": "las selecciones y sus números coinciden con la mesa independiente",
+     "ok": true,
+     "detail": "157 selecciones"
+    },
+    {
+     "kind": "exacta",
+     "name": "cada selección: RTP = 36/37 y pago correcto en los 37 números",
+     "ok": true,
+     "detail": "5809 pares selección×número"
+    },
+    {
+     "kind": "integridad",
+     "name": "pago de cada giro (apuestas múltiples) = verificador independiente",
+     "ok": true,
+     "detail": "300000 comparaciones, 0 discrepancias"
+    },
+    {
+     "kind": "estadistica",
+     "name": "distribución compatible: número ganador",
+     "ok": true,
+     "detail": "chi²=51.66, gl=36, p=0.0440, n=300000"
+    },
+    {
+     "kind": "estadistica",
+     "name": "RTP observado compatible: carteras de apuestas al azar",
+     "ok": true,
+     "detail": "z=0.69 (límite 4.5)"
+    }
+   ],
+   "metrics": {
+    "exact": {
+     "pockets": 37,
+     "selections": 157,
+     "rtp": "36/37",
+     "house_edge": "1/37"
+    },
+    "rtp": {
+     "carteras de apuestas al azar": {
+      "rounds": 300000,
+      "observed": 0.976521,
+      "ci95": [
+       0.966485,
+       0.986557
+      ],
+      "sd_observed": 2.8046,
+      "theoretical": 0.972973,
+      "deviation": 0.003548,
+      "z": 0.693
+     }
+    }
+   },
+   "frequencies": [
+    {
+     "table": "número ganador",
+     "category": "0",
+     "observed": 8196,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "1",
+     "observed": 8247,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "10",
+     "observed": 8156,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "11",
+     "observed": 8054,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "12",
+     "observed": 8119,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "13",
+     "observed": 7848,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "14",
+     "observed": 8199,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "15",
+     "observed": 8225,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "16",
+     "observed": 8211,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "17",
+     "observed": 8183,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "18",
+     "observed": 8001,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "19",
+     "observed": 8052,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "2",
+     "observed": 8161,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "20",
+     "observed": 8180,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "21",
+     "observed": 8073,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "22",
+     "observed": 8147,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "23",
+     "observed": 8024,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "24",
+     "observed": 8213,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "25",
+     "observed": 8112,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "26",
+     "observed": 8306,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "27",
+     "observed": 8074,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "28",
+     "observed": 8015,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "29",
+     "observed": 8152,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "3",
+     "observed": 8119,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "30",
+     "observed": 7957,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "31",
+     "observed": 8182,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "32",
+     "observed": 8144,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "33",
+     "observed": 8080,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "34",
+     "observed": 8025,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "35",
+     "observed": 8197,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "36",
+     "observed": 8033,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "4",
+     "observed": 7935,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "5",
+     "observed": 8269,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "6",
+     "observed": 8197,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "7",
+     "observed": 7908,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "8",
+     "observed": 7934,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    },
+    {
+     "table": "número ganador",
+     "category": "9",
+     "observed": 8072,
+     "expected": 8108.108,
+     "probability": 0.02702702702702703
+    }
+   ],
+   "digest": "5c41d1c4ecb67a1af5df03aa253950966979d6a14f2f880fadc67c7e8d6b65de",
+   "performance": {
+    "seconds": 10.6,
+    "rounds_per_second": 28294
+   },
+   "ok": true
+  },
+  {
+   "game": "baccarat",
+   "seed": "vogel-h12-2026",
+   "config": {
+    "rounds_requested": 60000,
+    "rounds_meaning": "rondas"
+   },
+   "rounds": 60000,
+   "truncated": false,
+   "failed_rounds": 0,
+   "errors": [],
+   "checks": [
+    {
+     "kind": "exacta",
+     "name": "probabilidades del juego = árbol independiente (8 barajas, fracciones)",
+     "ok": true,
+     "detail": "player=44.62466 % · banker=45.85974 % · tie=9.51560 %"
+    },
+    {
+     "kind": "exacta",
+     "name": "RTP exacto de player = árbol independiente",
+     "ok": true,
+     "detail": "98.76492 %"
+    },
+    {
+     "kind": "exacta",
+     "name": "RTP exacto de banker = árbol independiente",
+     "ok": true,
+     "detail": "98.94209 %"
+    },
+    {
+     "kind": "exacta",
+     "name": "RTP exacto de tie = árbol independiente",
+     "ok": true,
+     "detail": "85.64037 %"
+    },
+    {
+     "kind": "integridad",
+     "name": "tercera carta, ganador y pago = verificador independiente",
+     "ok": true,
+     "detail": "60000 comparaciones, 0 discrepancias"
+    },
+    {
+     "kind": "estadistica",
+     "name": "distribución compatible: ganador",
+     "ok": true,
+     "detail": "chi²=2.32, gl=2, p=0.3130, n=60000"
+    },
+    {
+     "kind": "estadistica",
+     "name": "RTP observado compatible: player",
+     "ok": true,
+     "detail": "z=-0.60 (límite 4.5)"
+    },
+    {
+     "kind": "estadistica",
+     "name": "RTP observado compatible: banker",
+     "ok": true,
+     "detail": "z=0.61 (límite 4.5)"
+    },
+    {
+     "kind": "estadistica",
+     "name": "RTP observado compatible: tie",
+     "ok": true,
+     "detail": "z=1.39 (límite 4.5)"
+    }
+   ],
+   "metrics": {
+    "exact": {
+     "win_probability": {
+      "player": "8712962041376/19524993263685",
+      "banker": "8954111587648/19524993263685",
+      "tie": "619306544887/6508331087895"
+     },
+     "rtp_percent": {
+      "player": 98.764919,
+      "banker": 98.942094,
+      "tie": 85.640371
+     }
+    },
+    "rtp": {
+     "player": {
+      "rounds": 60000,
+      "observed": 0.985333,
+      "ci95": [
+       0.97773,
+       0.992937
+      ],
+      "sd_observed": 0.9502,
+      "theoretical": 0.987649,
+      "deviation": -0.002316,
+      "z": -0.597
+     },
+     "banker": {
+      "rounds": 60000,
+      "observed": 0.991721,
+      "ci95": [
+       0.984308,
+       0.999134
+      ],
+      "sd_observed": 0.9265,
+      "theoretical": 0.989421,
+      "deviation": 0.0023,
+      "z": 0.608
+     },
+     "tie": {
+      "rounds": 60000,
+      "observed": 0.8715,
+      "ci95": [
+       0.850203,
+       0.892797
+      ],
+      "sd_observed": 2.6616,
+      "theoretical": 0.856404,
+      "deviation": 0.015096,
+      "z": 1.389
+     }
+    }
+   },
+   "frequencies": [
+    {
+     "table": "ganador",
+     "category": "banker",
+     "observed": 27535,
+     "expected": 27515.845,
+     "probability": 0.458597422632763
+    },
+    {
+     "table": "ganador",
+     "category": "player",
+     "observed": 26655,
+     "expected": 26774.797,
+     "probability": 0.44624660934359683
+    },
+    {
+     "table": "ganador",
+     "category": "tie",
+     "observed": 5810,
+     "expected": 5709.358,
+     "probability": 0.0951559680236402
+    }
+   ],
+   "digest": "102eb92fc22b1e95d185e98d7748010b021ee298119b084020f994165488199d",
+   "performance": {
+    "seconds": 56.55,
+    "rounds_per_second": 1061
+   },
+   "ok": true
+  },
+  {
+   "game": "blackjack",
+   "seed": "vogel-h12-2026",
+   "config": {
+    "rounds_requested": 60000,
+    "rounds_meaning": "rondas por variante"
+   },
+   "rounds": 120000,
+   "truncated": false,
+   "failed_rounds": 0,
+   "errors": [],
+   "checks": [
+    {
+     "kind": "exacta",
+     "name": "distribución final del crupier (6 barajas, S17) suma 1 para cada carta visible",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "kind": "integridad",
+     "name": "bj6_s17: manos, crupier, apuestas y pago = implementación independiente",
+     "ok": true,
+     "detail": "60000 comparaciones, 0 discrepancias"
+    },
+    {
+     "kind": "integridad",
+     "name": "bj6_s17: las jugadas permitidas coinciden en cada decisión",
+     "ok": true,
+     "detail": "0 diferencias"
+    },
+    {
+     "kind": "estadistica",
+     "name": "frecuencia compatible: bj6_s17: blackjack natural",
+     "ok": true,
+     "detail": "observada 0.046050, exacta 0.047489, z=-1.66"
+    },
+    {
+     "kind": "integridad",
+     "name": "bj6_s17_value_split: manos, crupier, apuestas y pago = implementación independiente",
+     "ok": true,
+     "detail": "60000 comparaciones, 0 discrepancias"
+    },
+    {
+     "kind": "integridad",
+     "name": "bj6_s17_value_split: las jugadas permitidas coinciden en cada decisión",
+     "ok": true,
+     "detail": "0 diferencias"
+    },
+    {
+     "kind": "estadistica",
+     "name": "frecuencia compatible: bj6_s17_value_split: blackjack natural",
+     "ok": true,
+     "detail": "observada 0.047100, exacta 0.047489, z=-0.45"
+    }
+   ],
+   "metrics": {
+    "exact": {
+     "p_player_natural": "192/4043",
+     "dealer_final_by_upcard": {
+      "1": {
+       "17": 0.130017,
+       "18": 0.130822,
+       "19": 0.130594,
+       "20": 0.13091,
+       "21": 0.053504,
+       "BJ": 0.308682,
+       "bust": 0.115473
+      },
+      "2": {
+       "17": 0.139656,
+       "18": 0.134389,
+       "19": 0.13002,
+       "20": 0.124019,
+       "21": 0.118413,
+       "BJ": 0.0,
+       "bust": 0.353504
+      },
+      "3": {
+       "17": 0.134296,
+       "18": 0.130539,
+       "19": 0.125226,
+       "20": 0.120817,
+       "21": 0.114928,
+       "BJ": 0.0,
+       "bust": 0.374194
+      },
+      "4": {
+       "17": 0.130556,
+       "18": 0.124062,
+       "19": 0.121272,
+       "20": 0.116441,
+       "21": 0.111866,
+       "BJ": 0.0,
+       "bust": 0.395805
+      },
+      "5": {
+       "17": 0.121843,
+       "18": 0.122437,
+       "19": 0.117575,
+       "20": 0.111793,
+       "21": 0.107945,
+       "BJ": 0.0,
+       "bust": 0.418406
+      },
+      "6": {
+       "17": 0.165707,
+       "18": 0.106194,
+       "19": 0.106431,
+       "20": 0.101551,
+       "21": 0.097276,
+       "BJ": 0.0,
+       "bust": 0.422842
+      },
+      "7": {
+       "17": 0.369208,
+       "18": 0.137931,
+       "19": 0.078428,
+       "20": 0.078682,
+       "21": 0.073816,
+       "BJ": 0.0,
+       "bust": 0.261936
+      },
+      "8": {
+       "17": 0.12894,
+       "18": 0.359955,
+       "19": 0.128723,
+       "20": 0.069219,
+       "21": 0.06947,
+       "BJ": 0.0,
+       "bust": 0.243693
+      },
+      "9": {
+       "17": 0.12031,
+       "18": 0.117348,
+       "19": 0.351854,
+       "20": 0.120368,
+       "21": 0.060877,
+       "BJ": 0.0,
+       "bust": 0.229242
+      },
+      "10": {
+       "17": 0.111914,
+       "18": 0.111669,
+       "19": 0.111945,
+       "20": 0.340014,
+       "21": 0.034817,
+       "BJ": 0.07717,
+       "bust": 0.212471
+      }
+     },
+     "note": "En Blackjack el RTP depende de las decisiones: no existe un RTP único."
+    },
+    "variants": {
+     "bj6_s17": {
+      "rounds": 60000,
+      "coverage": {
+       "blackjack natural": 2763,
+       "crupier con blackjack": 2851,
+       "cuatro manos": 37,
+       "divisiones": 2815,
+       "divisiones de ases": 304,
+       "divisiones de cartas de valor 10": 613,
+       "dobles": 12590,
+       "oportunidad de dividir": 4606,
+       "pareja de distinto rango y mismo valor": 0
+      },
+      "outcomes": {
+       "blackjack": 2636,
+       "bust": 14469,
+       "lose": 20811,
+       "push": 4119,
+       "win": 20780
+      },
+      "reference_strategy": {
+       "rounds": 30000,
+       "rtp_per_wagered": 0.995071,
+       "edge_per_initial_bet": 0.00555,
+       "ci95_net_per_initial_bet": [
+        -0.018543,
+        0.007443
+       ]
+      }
+     },
+     "bj6_s17_value_split": {
+      "rounds": 60000,
+      "coverage": {
+       "blackjack natural": 2826,
+       "crupier con blackjack": 2897,
+       "cuatro manos": 568,
+       "divisiones": 6131,
+       "divisiones de ases": 295,
+       "divisiones de cartas de valor 10": 3820,
+       "dobles": 13437,
+       "oportunidad de dividir": 10428,
+       "pareja de distinto rango y mismo valor": 5456
+      },
+      "outcomes": {
+       "blackjack": 2686,
+       "bust": 15107,
+       "lose": 21938,
+       "push": 4230,
+       "win": 22170
+      },
+      "reference_strategy": {
+       "rounds": 30000,
+       "rtp_per_wagered": 0.999514,
+       "edge_per_initial_bet": 0.00055,
+       "ci95_net_per_initial_bet": [
+        -0.01357,
+        0.01247
+       ]
+      }
+     }
+    }
+   },
+   "frequencies": [
+    {
+     "table": "resultados bj6_s17",
+     "category": "blackjack",
+     "observed": 2636,
+     "expected": "",
+     "probability": ""
+    },
+    {
+     "table": "resultados bj6_s17",
+     "category": "bust",
+     "observed": 14469,
+     "expected": "",
+     "probability": ""
+    },
+    {
+     "table": "resultados bj6_s17",
+     "category": "lose",
+     "observed": 20811,
+     "expected": "",
+     "probability": ""
+    },
+    {
+     "table": "resultados bj6_s17",
+     "category": "push",
+     "observed": 4119,
+     "expected": "",
+     "probability": ""
+    },
+    {
+     "table": "resultados bj6_s17",
+     "category": "win",
+     "observed": 20780,
+     "expected": "",
+     "probability": ""
+    },
+    {
+     "table": "resultados bj6_s17_value_split",
+     "category": "blackjack",
+     "observed": 2686,
+     "expected": "",
+     "probability": ""
+    },
+    {
+     "table": "resultados bj6_s17_value_split",
+     "category": "bust",
+     "observed": 15107,
+     "expected": "",
+     "probability": ""
+    },
+    {
+     "table": "resultados bj6_s17_value_split",
+     "category": "lose",
+     "observed": 21938,
+     "expected": "",
+     "probability": ""
+    },
+    {
+     "table": "resultados bj6_s17_value_split",
+     "category": "push",
+     "observed": 4230,
+     "expected": "",
+     "probability": ""
+    },
+    {
+     "table": "resultados bj6_s17_value_split",
+     "category": "win",
+     "observed": 22170,
+     "expected": "",
+     "probability": ""
+    }
+   ],
+   "digest": "753bd9274d9fb1422173b573d00011ea90a70a39721de60ba67f670268ea54cb",
+   "performance": {
+    "seconds": 68.44,
+    "rounds_per_second": 1753
+   },
+   "ok": true
+  },
+  {
+   "game": "slots",
+   "seed": "vogel-h12-2026",
+   "config": {
+    "rounds_requested": 300000,
+    "rounds_meaning": "giros"
+   },
+   "rounds": 300000,
+   "truncated": false,
+   "failed_rounds": 0,
+   "errors": [],
+   "checks": [
+    {
+     "kind": "exacta",
+     "name": "RTP analítico por dos caminos = el publicado por el juego",
+     "ok": true,
+     "detail": "96.000386 %"
+    },
+    {
+     "kind": "exacta",
+     "name": "la distribución de bonos suma 1",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "kind": "integridad",
+     "name": "líneas, comodines, bono, giros gratis y pago = verificador independiente",
+     "ok": true,
+     "detail": "300000 comparaciones, 0 discrepancias"
+    },
+    {
+     "kind": "estadistica",
+     "name": "distribución compatible: bonos en pantalla",
+     "ok": true,
+     "detail": "chi²=12.11, gl=5, p=0.0334, n=300000"
+    },
+    {
+     "kind": "estadistica",
+     "name": "frecuencia compatible: rondas con giros gratis",
+     "ok": true,
+     "detail": "observada 0.026710, exacta 0.026612, z=0.33"
+    },
+    {
+     "kind": "estadistica",
+     "name": "RTP observado compatible: giro completo con giros gratis (distribución de cola larga)",
+     "ok": true,
+     "detail": "z=-0.11 (límite 4.5)"
+    }
+   ],
+   "metrics": {
+    "exact": {
+     "rtp_percent": 96.000386,
+     "rtp_fraction": "629148128477/655360000000",
+     "rtp_lines_percent": 66.216318,
+     "rtp_scatter_percent": 7.408125,
+     "rtp_free_percent": 22.375942,
+     "sd_per_bet": 2.7345,
+     "free_spin_trigger_percent": 2.661188
+    },
+    "rtp": {
+     "giro completo con giros gratis (distribución de cola larga)": {
+      "rounds": 300000,
+      "observed": 0.959433,
+      "ci95": [
+       0.949586,
+       0.96928
+      ],
+      "sd_observed": 2.7519,
+      "theoretical": 0.960004,
+      "deviation": -0.000571,
+      "z": -0.114,
+      "sd_theoretical": 2.7345
+     }
+    },
+    "simulated": {
+     "outcomes": {
+      "lose": 121574,
+      "partial": 109397,
+      "push": 9592,
+      "win": 59437
+     },
+     "free_spins_played": 51063,
+     "free_spin_rounds": 8013
+    }
+   },
+   "frequencies": [
+    {
+     "table": "bonos en pantalla",
+     "category": "0",
+     "observed": 132788,
+     "expected": 133111.594,
+     "probability": 0.4437053125
+    },
+    {
+     "table": "bonos en pantalla",
+     "category": "1",
+     "observed": 117460,
+     "expected": 117451.406,
+     "probability": 0.3915046875
+    },
+    {
+     "table": "bonos en pantalla",
+     "category": "2",
+     "observed": 41739,
+     "expected": 41453.438,
+     "probability": 0.138178125
+    },
+    {
+     "table": "bonos en pantalla",
+     "category": "3",
+     "observed": 7313,
+     "expected": 7315.312,
+     "probability": 0.024384375
+    },
+    {
+     "table": "bonos en pantalla",
+     "category": "4",
+     "observed": 663,
+     "expected": 645.469,
+     "probability": 0.0021515625
+    },
+    {
+     "table": "bonos en pantalla",
+     "category": "5",
+     "observed": 37,
+     "expected": 22.781,
+     "probability": 7.59375e-05
+    }
+   ],
+   "digest": "ee6388a33ed81601d121559a9ea749d5bd071126a45813bf57948e461e60de83",
+   "performance": {
+    "seconds": 49.08,
+    "rounds_per_second": 6113
+   },
+   "ok": true
+  },
+  {
+   "game": "plinko",
+   "seed": "vogel-h12-2026",
+   "config": {
+    "rounds_requested": 60000,
+    "rounds_meaning": "bolas por tabla"
+   },
+   "rounds": 540000,
+   "truncated": false,
+   "failed_rounds": 0,
+   "errors": [],
+   "checks": [
+    {
+     "kind": "exacta",
+     "name": "tabla 8:bajo: igual a la independiente, simétrica y RTP exacto",
+     "ok": true,
+     "detail": "RTP 98.9844 %"
+    },
+    {
+     "kind": "integridad",
+     "name": "8:bajo: recorrido mostrado → casilla → pago",
+     "ok": true,
+     "detail": "60000 comparaciones, 0 discrepancias"
+    },
+    {
+     "kind": "estadistica",
+     "name": "distribución compatible: casillas 8:bajo",
+     "ok": true,
+     "detail": "chi²=4.27, gl=8, p=0.8322, n=60000"
+    },
+    {
+     "kind": "estadistica",
+     "name": "RTP observado compatible: 8:bajo",
+     "ok": true,
+     "detail": "z=-0.50 (límite 4.5)"
+    },
+    {
+     "kind": "exacta",
+     "name": "tabla 8:medio: igual a la independiente, simétrica y RTP exacto",
+     "ok": true,
+     "detail": "RTP 98.9844 %"
+    },
+    {
+     "kind": "integridad",
+     "name": "8:medio: recorrido mostrado → casilla → pago",
+     "ok": true,
+     "detail": "60000 comparaciones, 0 discrepancias"
+    },
+    {
+     "kind": "estadistica",
+     "name": "distribución compatible: casillas 8:medio",
+     "ok": true,
+     "detail": "chi²=4.17, gl=8, p=0.8418, n=60000"
+    },
+    {
+     "kind": "estadistica",
+     "name": "RTP observado compatible: 8:medio",
+     "ok": true,
+     "detail": "z=0.57 (límite 4.5)"
+    },
+    {
+     "kind": "exacta",
+     "name": "tabla 8:alto: igual a la independiente, simétrica y RTP exacto",
+     "ok": true,
+     "detail": "RTP 98.9844 %"
+    },
+    {
+     "kind": "integridad",
+     "name": "8:alto: recorrido mostrado → casilla → pago",
+     "ok": true,
+     "detail": "60000 comparaciones, 0 discrepancias"
+    },
+    {
+     "kind": "estadistica",
+     "name": "distribución compatible: casillas 8:alto",
+     "ok": true,
+     "detail": "chi²=6.79, gl=8, p=0.5594, n=60000"
+    },
+    {
+     "kind": "estadistica",
+     "name": "RTP observado compatible: 8:alto",
+     "ok": true,
+     "detail": "z=-0.68 (límite 4.5)"
+    },
+    {
+     "kind": "exacta",
+     "name": "tabla 12:bajo: igual a la independiente, simétrica y RTP exacto",
+     "ok": true,
+     "detail": "RTP 98.9990 %"
+    },
+    {
+     "kind": "integridad",
+     "name": "12:bajo: recorrido mostrado → casilla → pago",
+     "ok": true,
+     "detail": "60000 comparaciones, 0 discrepancias"
+    },
+    {
+     "kind": "estadistica",
+     "name": "distribución compatible: casillas 12:bajo",
+     "ok": true,
+     "detail": "chi²=4.87, gl=12, p=0.9621, n=60000"
+    },
+    {
+     "kind": "estadistica",
+     "name": "RTP observado compatible: 12:bajo",
+     "ok": true,
+     "detail": "z=-0.25 (límite 4.5)"
+    },
+    {
+     "kind": "exacta",
+     "name": "tabla 12:medio: igual a la independiente, simétrica y RTP exacto",
+     "ok": true,
+     "detail": "RTP 98.9990 %"
+    },
+    {
+     "kind": "integridad",
+     "name": "12:medio: recorrido mostrado → casilla → pago",
+     "ok": true,
+     "detail": "60000 comparaciones, 0 discrepancias"
+    },
+    {
+     "kind": "estadistica",
+     "name": "distribución compatible: casillas 12:medio",
+     "ok": true,
+     "detail": "chi²=13.52, gl=12, p=0.3325, n=60000"
+    },
+    {
+     "kind": "estadistica",
+     "name": "RTP observado compatible: 12:medio",
+     "ok": true,
+     "detail": "z=0.47 (límite 4.5)"
+    },
+    {
+     "kind": "exacta",
+     "name": "tabla 12:alto: igual a la independiente, simétrica y RTP exacto",
+     "ok": true,
+     "detail": "RTP 98.9990 %"
+    },
+    {
+     "kind": "integridad",
+     "name": "12:alto: recorrido mostrado → casilla → pago",
+     "ok": true,
+     "detail": "60000 comparaciones, 0 discrepancias"
+    },
+    {
+     "kind": "estadistica",
+     "name": "distribución compatible: casillas 12:alto",
+     "ok": true,
+     "detail": "chi²=10.62, gl=12, p=0.5617, n=60000"
+    },
+    {
+     "kind": "estadistica",
+     "name": "RTP observado compatible: 12:alto",
+     "ok": true,
+     "detail": "z=-0.86 (límite 4.5)"
+    },
+    {
+     "kind": "exacta",
+     "name": "tabla 16:bajo: igual a la independiente, simétrica y RTP exacto",
+     "ok": true,
+     "detail": "RTP 98.9999 %"
+    },
+    {
+     "kind": "integridad",
+     "name": "16:bajo: recorrido mostrado → casilla → pago",
+     "ok": true,
+     "detail": "60000 comparaciones, 0 discrepancias"
+    },
+    {
+     "kind": "estadistica",
+     "name": "distribución compatible: casillas 16:bajo",
+     "ok": true,
+     "detail": "chi²=18.93, gl=14, p=0.1675, n=60000"
+    },
+    {
+     "kind": "estadistica",
+     "name": "RTP observado compatible: 16:bajo",
+     "ok": true,
+     "detail": "z=-1.13 (límite 4.5)"
+    },
+    {
+     "kind": "exacta",
+     "name": "tabla 16:medio: igual a la independiente, simétrica y RTP exacto",
+     "ok": true,
+     "detail": "RTP 98.9999 %"
+    },
+    {
+     "kind": "integridad",
+     "name": "16:medio: recorrido mostrado → casilla → pago",
+     "ok": true,
+     "detail": "60000 comparaciones, 0 discrepancias"
+    },
+    {
+     "kind": "estadistica",
+     "name": "distribución compatible: casillas 16:medio",
+     "ok": true,
+     "detail": "chi²=10.18, gl=14, p=0.7485, n=60000"
+    },
+    {
+     "kind": "estadistica",
+     "name": "RTP observado compatible: 16:medio",
+     "ok": true,
+     "detail": "z=-1.89 (límite 4.5)"
+    },
+    {
+     "kind": "exacta",
+     "name": "tabla 16:alto: igual a la independiente, simétrica y RTP exacto",
+     "ok": true,
+     "detail": "RTP 98.9999 %"
+    },
+    {
+     "kind": "integridad",
+     "name": "16:alto: recorrido mostrado → casilla → pago",
+     "ok": true,
+     "detail": "60000 comparaciones, 0 discrepancias"
+    },
+    {
+     "kind": "estadistica",
+     "name": "distribución compatible: casillas 16:alto",
+     "ok": true,
+     "detail": "chi²=10.40, gl=14, p=0.7326, n=60000"
+    },
+    {
+     "kind": "estadistica",
+     "name": "RTP observado compatible: 16:alto",
+     "ok": true,
+     "detail": "z=-0.76 (límite 4.5)"
+    }
+   ],
+   "metrics": {
+    "rtp": {
+     "8:bajo": {
+      "rounds": 60000,
+      "observed": 0.98844,
+      "ci95": [
+       0.982957,
+       0.993923
+      ],
+      "sd_observed": 0.6852,
+      "theoretical": 0.989844,
+      "deviation": -0.001404,
+      "z": -0.5,
+      "sd_theoretical": 0.6879
+     },
+     "8:medio": {
+      "rounds": 60000,
+      "observed": 0.992997,
+      "ci95": [
+       0.9821,
+       1.003893
+      ],
+      "sd_observed": 1.3618,
+      "theoretical": 0.989844,
+      "deviation": 0.003153,
+      "z": 0.567,
+      "sd_theoretical": 1.3616
+     },
+     "8:alto": {
+      "rounds": 60000,
+      "observed": 0.982387,
+      "ci95": [
+       0.960904,
+       1.003869
+      ],
+      "sd_observed": 2.6848,
+      "theoretical": 0.989844,
+      "deviation": -0.007457,
+      "z": -0.677,
+      "sd_theoretical": 2.6966
+     },
+     "12:bajo": {
+      "rounds": 60000,
+      "observed": 0.989277,
+      "ci95": [
+       0.983801,
+       0.994753
+      ],
+      "sd_observed": 0.6844,
+      "theoretical": 0.98999,
+      "deviation": -0.000714,
+      "z": -0.253,
+      "sd_theoretical": 0.691
+     },
+     "12:medio": {
+      "rounds": 60000,
+      "observed": 0.9928,
+      "ci95": [
+       0.980965,
+       1.004635
+      ],
+      "sd_observed": 1.4791,
+      "theoretical": 0.98999,
+      "deviation": 0.00281,
+      "z": 0.467,
+      "sd_theoretical": 1.4738
+     },
+     "12:alto": {
+      "rounds": 60000,
+      "observed": 0.975188,
+      "ci95": [
+       0.94355,
+       1.006827
+      ],
+      "sd_observed": 3.9541,
+      "theoretical": 0.98999,
+      "deviation": -0.014802,
+      "z": -0.857,
+      "sd_theoretical": 4.2329
+     },
+     "16:bajo": {
+      "rounds": 60000,
+      "observed": 0.986922,
+      "ci95": [
+       0.981676,
+       0.992167
+      ],
+      "sd_observed": 0.6555,
+      "theoretical": 0.989999,
+      "deviation": -0.003078,
+      "z": -1.125,
+      "sd_theoretical": 0.67
+     },
+     "16:medio": {
+      "rounds": 60000,
+      "observed": 0.976432,
+      "ci95": [
+       0.963064,
+       0.989799
+      ],
+      "sd_observed": 1.6706,
+      "theoretical": 0.989999,
+      "deviation": -0.013568,
+      "z": -1.891,
+      "sd_theoretical": 1.7573
+     },
+     "16:alto": {
+      "rounds": 60000,
+      "observed": 0.9692,
+      "ci95": [
+       0.932289,
+       1.006111
+      ],
+      "sd_observed": 4.613,
+      "theoretical": 0.989999,
+      "deviation": -0.020799,
+      "z": -0.758,
+      "sd_theoretical": 6.7213
+     }
+    },
+    "exact": {
+     "8:bajo": {
+      "rtp_percent": 98.984375,
+      "sd": 0.6879,
+      "max_multiplier": 5.6
+     },
+     "8:medio": {
+      "rtp_percent": 98.984375,
+      "sd": 1.3616,
+      "max_multiplier": 13.0
+     },
+     "8:alto": {
+      "rtp_percent": 98.984375,
+      "sd": 2.6966,
+      "max_multiplier": 28.9
+     },
+     "12:bajo": {
+      "rtp_percent": 98.999023,
+      "sd": 0.691,
+      "max_multiplier": 10.2
+     },
+     "12:medio": {
+      "rtp_percent": 98.999023,
+      "sd": 1.4738,
+      "max_multiplier": 35.9
+     },
+     "12:alto": {
+      "rtp_percent": 98.999023,
+      "sd": 4.2329,
+      "max_multiplier": 159.6
+     },
+     "16:bajo": {
+      "rtp_percent": 98.999939,
+      "sd": 0.67,
+      "max_multiplier": 16.8
+     },
+     "16:medio": {
+      "rtp_percent": 98.999939,
+      "sd": 1.7573,
+      "max_multiplier": 111.8
+     },
+     "16:alto": {
+      "rtp_percent": 98.999939,
+      "sd": 6.7213,
+      "max_multiplier": 894.9
+     }
+    }
+   },
+   "frequencies": [
+    {
+     "table": "casillas 8:bajo",
+     "category": "0",
+     "observed": 218,
+     "expected": 234.375,
+     "probability": 0.00390625
+    },
+    {
+     "table": "casillas 8:bajo",
+     "category": "1",
+     "observed": 1863,
+     "expected": 1875.0,
+     "probability": 0.03125
+    },
+    {
+     "table": "casillas 8:bajo",
+     "category": "2",
+     "observed": 6579,
+     "expected": 6562.5,
+     "probability": 0.109375
+    },
+    {
+     "table": "casillas 8:bajo",
+     "category": "3",
+     "observed": 13148,
+     "expected": 13125.0,
+     "probability": 0.21875
+    },
+    {
+     "table": "casillas 8:bajo",
+     "category": "4",
+     "observed": 16323,
+     "expected": 16406.25,
+     "probability": 0.2734375
+    },
+    {
+     "table": "casillas 8:bajo",
+     "category": "5",
+     "observed": 13242,
+     "expected": 13125.0,
+     "probability": 0.21875
+    },
+    {
+     "table": "casillas 8:bajo",
+     "category": "6",
+     "observed": 6538,
+     "expected": 6562.5,
+     "probability": 0.109375
+    },
+    {
+     "table": "casillas 8:bajo",
+     "category": "7",
+     "observed": 1841,
+     "expected": 1875.0,
+     "probability": 0.03125
+    },
+    {
+     "table": "casillas 8:bajo",
+     "category": "8",
+     "observed": 248,
+     "expected": 234.375,
+     "probability": 0.00390625
+    },
+    {
+     "table": "casillas 8:medio",
+     "category": "0",
+     "observed": 228,
+     "expected": 234.375,
+     "probability": 0.00390625
+    },
+    {
+     "table": "casillas 8:medio",
+     "category": "1",
+     "observed": 1916,
+     "expected": 1875.0,
+     "probability": 0.03125
+    },
+    {
+     "table": "casillas 8:medio",
+     "category": "2",
+     "observed": 6555,
+     "expected": 6562.5,
+     "probability": 0.109375
+    },
+    {
+     "table": "casillas 8:medio",
+     "category": "3",
+     "observed": 13193,
+     "expected": 13125.0,
+     "probability": 0.21875
+    },
+    {
+     "table": "casillas 8:medio",
+     "category": "4",
+     "observed": 16346,
+     "expected": 16406.25,
+     "probability": 0.2734375
+    },
+    {
+     "table": "casillas 8:medio",
+     "category": "5",
+     "observed": 12998,
+     "expected": 13125.0,
+     "probability": 0.21875
+    },
+    {
+     "table": "casillas 8:medio",
+     "category": "6",
+     "observed": 6651,
+     "expected": 6562.5,
+     "probability": 0.109375
+    },
+    {
+     "table": "casillas 8:medio",
+     "category": "7",
+     "observed": 1874,
+     "expected": 1875.0,
+     "probability": 0.03125
+    },
+    {
+     "table": "casillas 8:medio",
+     "category": "8",
+     "observed": 239,
+     "expected": 234.375,
+     "probability": 0.00390625
+    },
+    {
+     "table": "casillas 8:alto",
+     "category": "0",
+     "observed": 222,
+     "expected": 234.375,
+     "probability": 0.00390625
+    },
+    {
+     "table": "casillas 8:alto",
+     "category": "1",
+     "observed": 1796,
+     "expected": 1875.0,
+     "probability": 0.03125
+    },
+    {
+     "table": "casillas 8:alto",
+     "category": "2",
+     "observed": 6532,
+     "expected": 6562.5,
+     "probability": 0.109375
+    },
+    {
+     "table": "casillas 8:alto",
+     "category": "3",
+     "observed": 13108,
+     "expected": 13125.0,
+     "probability": 0.21875
+    },
+    {
+     "table": "casillas 8:alto",
+     "category": "4",
+     "observed": 16402,
+     "expected": 16406.25,
+     "probability": 0.2734375
+    },
+    {
+     "table": "casillas 8:alto",
+     "category": "5",
+     "observed": 13288,
+     "expected": 13125.0,
+     "probability": 0.21875
+    },
+    {
+     "table": "casillas 8:alto",
+     "category": "6",
+     "observed": 6523,
+     "expected": 6562.5,
+     "probability": 0.109375
+    },
+    {
+     "table": "casillas 8:alto",
+     "category": "7",
+     "observed": 1886,
+     "expected": 1875.0,
+     "probability": 0.03125
+    },
+    {
+     "table": "casillas 8:alto",
+     "category": "8",
+     "observed": 243,
+     "expected": 234.375,
+     "probability": 0.00390625
+    },
+    {
+     "table": "casillas 12:bajo",
+     "category": "0",
+     "observed": 10,
+     "expected": 14.648,
+     "probability": 0.000244140625
+    },
+    {
+     "table": "casillas 12:bajo",
+     "category": "1",
+     "observed": 182,
+     "expected": 175.781,
+     "probability": 0.0029296875
+    },
+    {
+     "table": "casillas 12:bajo",
+     "category": "10",
+     "observed": 935,
+     "expected": 966.797,
+     "probability": 0.01611328125
+    },
+    {
+     "table": "casillas 12:bajo",
+     "category": "11",
+     "observed": 174,
+     "expected": 175.781,
+     "probability": 0.0029296875
+    },
+    {
+     "table": "casillas 12:bajo",
+     "category": "12",
+     "observed": 12,
+     "expected": 14.648,
+     "probability": 0.000244140625
+    },
+    {
+     "table": "casillas 12:bajo",
+     "category": "2",
+     "observed": 999,
+     "expected": 966.797,
+     "probability": 0.01611328125
+    },
+    {
+     "table": "casillas 12:bajo",
+     "category": "3",
+     "observed": 3210,
+     "expected": 3222.656,
+     "probability": 0.0537109375
+    },
+    {
+     "table": "casillas 12:bajo",
+     "category": "4",
+     "observed": 7272,
+     "expected": 7250.977,
+     "probability": 0.120849609375
+    },
+    {
+     "table": "casillas 12:bajo",
+     "category": "5",
+     "observed": 11632,
+     "expected": 11601.562,
+     "probability": 0.193359375
+    },
+    {
+     "table": "casillas 12:bajo",
+     "category": "6",
+     "observed": 13528,
+     "expected": 13535.156,
+     "probability": 0.2255859375
+    },
+    {
+     "table": "casillas 12:bajo",
+     "category": "7",
+     "observed": 11546,
+     "expected": 11601.562,
+     "probability": 0.193359375
+    },
+    {
+     "table": "casillas 12:bajo",
+     "category": "8",
+     "observed": 7278,
+     "expected": 7250.977,
+     "probability": 0.120849609375
+    },
+    {
+     "table": "casillas 12:bajo",
+     "category": "9",
+     "observed": 3222,
+     "expected": 3222.656,
+     "probability": 0.0537109375
+    },
+    {
+     "table": "casillas 12:medio",
+     "category": "0",
+     "observed": 18,
+     "expected": 14.648,
+     "probability": 0.000244140625
+    },
+    {
+     "table": "casillas 12:medio",
+     "category": "1",
+     "observed": 173,
+     "expected": 175.781,
+     "probability": 0.0029296875
+    },
+    {
+     "table": "casillas 12:medio",
+     "category": "10",
+     "observed": 940,
+     "expected": 966.797,
+     "probability": 0.01611328125
+    },
+    {
+     "table": "casillas 12:medio",
+     "category": "11",
+     "observed": 197,
+     "expected": 175.781,
+     "probability": 0.0029296875
+    },
+    {
+     "table": "casillas 12:medio",
+     "category": "12",
+     "observed": 10,
+     "expected": 14.648,
+     "probability": 0.000244140625
+    },
+    {
+     "table": "casillas 12:medio",
+     "category": "2",
+     "observed": 998,
+     "expected": 966.797,
+     "probability": 0.01611328125
+    },
+    {
+     "table": "casillas 12:medio",
+     "category": "3",
+     "observed": 3257,
+     "expected": 3222.656,
+     "probability": 0.0537109375
+    },
+    {
+     "table": "casillas 12:medio",
+     "category": "4",
+     "observed": 7341,
+     "expected": 7250.977,
+     "probability": 0.120849609375
+    },
+    {
+     "table": "casillas 12:medio",
+     "category": "5",
+     "observed": 11502,
+     "expected": 11601.562,
+     "probability": 0.193359375
+    },
+    {
+     "table": "casillas 12:medio",
+     "category": "6",
+     "observed": 13454,
+     "expected": 13535.156,
+     "probability": 0.2255859375
+    },
+    {
+     "table": "casillas 12:medio",
+     "category": "7",
+     "observed": 11708,
+     "expected": 11601.562,
+     "probability": 0.193359375
+    },
+    {
+     "table": "casillas 12:medio",
+     "category": "8",
+     "observed": 7278,
+     "expected": 7250.977,
+     "probability": 0.120849609375
+    },
+    {
+     "table": "casillas 12:medio",
+     "category": "9",
+     "observed": 3124,
+     "expected": 3222.656,
+     "probability": 0.0537109375
+    },
+    {
+     "table": "casillas 12:alto",
+     "category": "0",
+     "observed": 7,
+     "expected": 14.648,
+     "probability": 0.000244140625
+    },
+    {
+     "table": "casillas 12:alto",
+     "category": "1",
+     "observed": 172,
+     "expected": 175.781,
+     "probability": 0.0029296875
+    },
+    {
+     "table": "casillas 12:alto",
+     "category": "10",
+     "observed": 968,
+     "expected": 966.797,
+     "probability": 0.01611328125
+    },
+    {
+     "table": "casillas 12:alto",
+     "category": "11",
+     "observed": 175,
+     "expected": 175.781,
+     "probability": 0.0029296875
+    },
+    {
+     "table": "casillas 12:alto",
+     "category": "12",
+     "observed": 17,
+     "expected": 14.648,
+     "probability": 0.000244140625
+    },
+    {
+     "table": "casillas 12:alto",
+     "category": "2",
+     "observed": 949,
+     "expected": 966.797,
+     "probability": 0.01611328125
+    },
+    {
+     "table": "casillas 12:alto",
+     "category": "3",
+     "observed": 3262,
+     "expected": 3222.656,
+     "probability": 0.0537109375
+    },
+    {
+     "table": "casillas 12:alto",
+     "category": "4",
+     "observed": 7143,
+     "expected": 7250.977,
+     "probability": 0.120849609375
+    },
+    {
+     "table": "casillas 12:alto",
+     "category": "5",
+     "observed": 11564,
+     "expected": 11601.562,
+     "probability": 0.193359375
+    },
+    {
+     "table": "casillas 12:alto",
+     "category": "6",
+     "observed": 13482,
+     "expected": 13535.156,
+     "probability": 0.2255859375
+    },
+    {
+     "table": "casillas 12:alto",
+     "category": "7",
+     "observed": 11601,
+     "expected": 11601.562,
+     "probability": 0.193359375
+    },
+    {
+     "table": "casillas 12:alto",
+     "category": "8",
+     "observed": 7365,
+     "expected": 7250.977,
+     "probability": 0.120849609375
+    },
+    {
+     "table": "casillas 12:alto",
+     "category": "9",
+     "observed": 3295,
+     "expected": 3222.656,
+     "probability": 0.0537109375
+    },
+    {
+     "table": "casillas 16:bajo",
+     "category": "0",
+     "observed": 0,
+     "expected": 0.916,
+     "probability": 1.52587890625e-05
+    },
+    {
+     "table": "casillas 16:bajo",
+     "category": "1",
+     "observed": 22,
+     "expected": 14.648,
+     "probability": 0.000244140625
+    },
+    {
+     "table": "casillas 16:bajo",
+     "category": "10",
+     "observed": 7276,
+     "expected": 7331.543,
+     "probability": 0.1221923828125
+    },
+    {
+     "table": "casillas 16:bajo",
+     "category": "11",
+     "observed": 4122,
+     "expected": 3999.023,
+     "probability": 0.066650390625
+    },
+    {
+     "table": "casillas 16:bajo",
+     "category": "12",
+     "observed": 1630,
+     "expected": 1666.26,
+     "probability": 0.02777099609375
+    },
+    {
+     "table": "casillas 16:bajo",
+     "category": "13",
+     "observed": 508,
+     "expected": 512.695,
+     "probability": 0.008544921875
+    },
+    {
+     "table": "casillas 16:bajo",
+     "category": "14",
+     "observed": 96,
+     "expected": 109.863,
+     "probability": 0.0018310546875
+    },
+    {
+     "table": "casillas 16:bajo",
+     "category": "15",
+     "observed": 6,
+     "expected": 14.648,
+     "probability": 0.000244140625
+    },
+    {
+     "table": "casillas 16:bajo",
+     "category": "16",
+     "observed": 0,
+     "expected": 0.916,
+     "probability": 1.52587890625e-05
+    },
+    {
+     "table": "casillas 16:bajo",
+     "category": "2",
+     "observed": 100,
+     "expected": 109.863,
+     "probability": 0.0018310546875
+    },
+    {
+     "table": "casillas 16:bajo",
+     "category": "3",
+     "observed": 526,
+     "expected": 512.695,
+     "probability": 0.008544921875
+    },
+    {
+     "table": "casillas 16:bajo",
+     "category": "4",
+     "observed": 1652,
+     "expected": 1666.26,
+     "probability": 0.02777099609375
+    },
+    {
+     "table": "casillas 16:bajo",
+     "category": "5",
+     "observed": 3981,
+     "expected": 3999.023,
+     "probability": 0.066650390625
+    },
+    {
+     "table": "casillas 16:bajo",
+     "category": "6",
+     "observed": 7222,
+     "expected": 7331.543,
+     "probability": 0.1221923828125
+    },
+    {
+     "table": "casillas 16:bajo",
+     "category": "7",
+     "observed": 10583,
+     "expected": 10473.633,
+     "probability": 0.174560546875
+    },
+    {
+     "table": "casillas 16:bajo",
+     "category": "8",
+     "observed": 11720,
+     "expected": 11782.837,
+     "probability": 0.196380615234375
+    },
+    {
+     "table": "casillas 16:bajo",
+     "category": "9",
+     "observed": 10556,
+     "expected": 10473.633,
+     "probability": 0.174560546875
+    },
+    {
+     "table": "casillas 16:medio",
+     "category": "0",
+     "observed": 1,
+     "expected": 0.916,
+     "probability": 1.52587890625e-05
+    },
+    {
+     "table": "casillas 16:medio",
+     "category": "1",
+     "observed": 15,
+     "expected": 14.648,
+     "probability": 0.000244140625
+    },
+    {
+     "table": "casillas 16:medio",
+     "category": "10",
+     "observed": 7407,
+     "expected": 7331.543,
+     "probability": 0.1221923828125
+    },
+    {
+     "table": "casillas 16:medio",
+     "category": "11",
+     "observed": 3978,
+     "expected": 3999.023,
+     "probability": 0.066650390625
+    },
+    {
+     "table": "casillas 16:medio",
+     "category": "12",
+     "observed": 1626,
+     "expected": 1666.26,
+     "probability": 0.02777099609375
+    },
+    {
+     "table": "casillas 16:medio",
+     "category": "13",
+     "observed": 511,
+     "expected": 512.695,
+     "probability": 0.008544921875
+    },
+    {
+     "table": "casillas 16:medio",
+     "category": "14",
+     "observed": 104,
+     "expected": 109.863,
+     "probability": 0.0018310546875
+    },
+    {
+     "table": "casillas 16:medio",
+     "category": "15",
+     "observed": 14,
+     "expected": 14.648,
+     "probability": 0.000244140625
+    },
+    {
+     "table": "casillas 16:medio",
+     "category": "16",
+     "observed": 0,
+     "expected": 0.916,
+     "probability": 1.52587890625e-05
+    },
+    {
+     "table": "casillas 16:medio",
+     "category": "2",
+     "observed": 91,
+     "expected": 109.863,
+     "probability": 0.0018310546875
+    },
+    {
+     "table": "casillas 16:medio",
+     "category": "3",
+     "observed": 477,
+     "expected": 512.695,
+     "probability": 0.008544921875
+    },
+    {
+     "table": "casillas 16:medio",
+     "category": "4",
+     "observed": 1681,
+     "expected": 1666.26,
+     "probability": 0.02777099609375
+    },
+    {
+     "table": "casillas 16:medio",
+     "category": "5",
+     "observed": 3960,
+     "expected": 3999.023,
+     "probability": 0.066650390625
+    },
+    {
+     "table": "casillas 16:medio",
+     "category": "6",
+     "observed": 7342,
+     "expected": 7331.543,
+     "probability": 0.1221923828125
+    },
+    {
+     "table": "casillas 16:medio",
+     "category": "7",
+     "observed": 10598,
+     "expected": 10473.633,
+     "probability": 0.174560546875
+    },
+    {
+     "table": "casillas 16:medio",
+     "category": "8",
+     "observed": 11731,
+     "expected": 11782.837,
+     "probability": 0.196380615234375
+    },
+    {
+     "table": "casillas 16:medio",
+     "category": "9",
+     "observed": 10464,
+     "expected": 10473.633,
+     "probability": 0.174560546875
+    },
+    {
+     "table": "casillas 16:alto",
+     "category": "0",
+     "observed": 0,
+     "expected": 0.916,
+     "probability": 1.52587890625e-05
+    },
+    {
+     "table": "casillas 16:alto",
+     "category": "1",
+     "observed": 15,
+     "expected": 14.648,
+     "probability": 0.000244140625
+    },
+    {
+     "table": "casillas 16:alto",
+     "category": "10",
+     "observed": 7445,
+     "expected": 7331.543,
+     "probability": 0.1221923828125
+    },
+    {
+     "table": "casillas 16:alto",
+     "category": "11",
+     "observed": 3974,
+     "expected": 3999.023,
+     "probability": 0.066650390625
+    },
+    {
+     "table": "casillas 16:alto",
+     "category": "12",
+     "observed": 1692,
+     "expected": 1666.26,
+     "probability": 0.02777099609375
+    },
+    {
+     "table": "casillas 16:alto",
+     "category": "13",
+     "observed": 517,
+     "expected": 512.695,
+     "probability": 0.008544921875
+    },
+    {
+     "table": "casillas 16:alto",
+     "category": "14",
+     "observed": 114,
+     "expected": 109.863,
+     "probability": 0.0018310546875
+    },
+    {
+     "table": "casillas 16:alto",
+     "category": "15",
+     "observed": 15,
+     "expected": 14.648,
+     "probability": 0.000244140625
+    },
+    {
+     "table": "casillas 16:alto",
+     "category": "16",
+     "observed": 0,
+     "expected": 0.916,
+     "probability": 1.52587890625e-05
+    },
+    {
+     "table": "casillas 16:alto",
+     "category": "2",
+     "observed": 113,
+     "expected": 109.863,
+     "probability": 0.0018310546875
+    },
+    {
+     "table": "casillas 16:alto",
+     "category": "3",
+     "observed": 495,
+     "expected": 512.695,
+     "probability": 0.008544921875
+    },
+    {
+     "table": "casillas 16:alto",
+     "category": "4",
+     "observed": 1704,
+     "expected": 1666.26,
+     "probability": 0.02777099609375
+    },
+    {
+     "table": "casillas 16:alto",
+     "category": "5",
+     "observed": 3899,
+     "expected": 3999.023,
+     "probability": 0.066650390625
+    },
+    {
+     "table": "casillas 16:alto",
+     "category": "6",
+     "observed": 7386,
+     "expected": 7331.543,
+     "probability": 0.1221923828125
+    },
+    {
+     "table": "casillas 16:alto",
+     "category": "7",
+     "observed": 10388,
+     "expected": 10473.633,
+     "probability": 0.174560546875
+    },
+    {
+     "table": "casillas 16:alto",
+     "category": "8",
+     "observed": 11656,
+     "expected": 11782.837,
+     "probability": 0.196380615234375
+    },
+    {
+     "table": "casillas 16:alto",
+     "category": "9",
+     "observed": 10587,
+     "expected": 10473.633,
+     "probability": 0.174560546875
+    }
+   ],
+   "digest": "6dc31672084d9d5b23c781a63e5cd506c3797b2b14622a75af5607870568d9d8",
+   "performance": {
+    "seconds": 11.12,
+    "rounds_per_second": 48545
+   },
+   "ok": true
+  },
+  {
+   "game": "mines",
+   "seed": "vogel-h12-2026",
+   "config": {
+    "rounds_requested": 100000,
+    "rounds_meaning": "partidas"
+   },
+   "rounds": 100000,
+   "truncated": false,
+   "failed_rounds": 0,
+   "errors": [],
+   "checks": [
+    {
+     "kind": "exacta",
+     "name": "para 1–24 minas y cada cobro posible: probabilidad, multiplicador, pago y parada",
+     "ok": true,
+     "detail": "247 combinaciones, 0 diferencias"
+    },
+    {
+     "kind": "exacta",
+     "name": "enumeración de todas las colocaciones (1–3 minas) = probabilidad de sobrevivir",
+     "ok": true,
+     "detail": "2625 colocaciones"
+    },
+    {
+     "kind": "integridad",
+     "name": "desenlace y pago de cada partida = verificador independiente",
+     "ok": true,
+     "detail": "100000 comparaciones, 0 discrepancias"
+    },
+    {
+     "kind": "integridad",
+     "name": "ninguna vista de una partida abierta revela minas",
+     "ok": true,
+     "detail": "0 filtraciones"
+    },
+    {
+     "kind": "estadistica",
+     "name": "distribución compatible: posición de las minas",
+     "ok": true,
+     "detail": "chi²=5.37, gl=24, p=1.0000, n=1249631"
+    },
+    {
+     "kind": "estadistica",
+     "name": "RTP observado compatible: cobro tras una meta al azar (1–8 seguras)",
+     "ok": true,
+     "detail": "z=-1.01 (límite 4.5)"
+    }
+   ],
+   "metrics": {
+    "exact": {
+     "rtp_before_rounding_percent": 99.0,
+     "min_rtp_after_rounding_percent": 98.2178
+    },
+    "rtp": {
+     "cobro tras una meta al azar (1–8 seguras)": {
+      "rounds": 100000,
+      "observed": 0.922665,
+      "ci95": [
+       0.852056,
+       0.993274
+      ],
+      "sd_observed": 11.3924,
+      "theoretical": 0.989918,
+      "deviation": -0.067253,
+      "z": -1.008,
+      "sd_theoretical": 21.1025
+     }
+    },
+    "simulated": {
+     "outcomes": {
+      "cashed": 22022,
+      "lost": 77978
+     },
+     "mines_placed": 1249631
+    }
+   },
+   "frequencies": [
+    {
+     "table": "posición de las minas",
+     "category": "0",
+     "observed": 49954,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "1",
+     "observed": 50042,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "10",
+     "observed": 50062,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "11",
+     "observed": 49722,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "12",
+     "observed": 50127,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "13",
+     "observed": 49980,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "14",
+     "observed": 49980,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "15",
+     "observed": 50012,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "16",
+     "observed": 50051,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "17",
+     "observed": 49982,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "18",
+     "observed": 49883,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "19",
+     "observed": 49805,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "2",
+     "observed": 49977,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "20",
+     "observed": 49813,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "21",
+     "observed": 50029,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "22",
+     "observed": 49847,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "23",
+     "observed": 49983,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "24",
+     "observed": 50103,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "3",
+     "observed": 49982,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "4",
+     "observed": 50053,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "5",
+     "observed": 50121,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "6",
+     "observed": 50022,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "7",
+     "observed": 49906,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "8",
+     "observed": 50111,
+     "expected": 49985.24,
+     "probability": 0.04
+    },
+    {
+     "table": "posición de las minas",
+     "category": "9",
+     "observed": 50084,
+     "expected": 49985.24,
+     "probability": 0.04
+    }
+   ],
+   "digest": "b6d4b63d52fad62aa4085c492f3f99f90344f0a5e5845fbfb57c848fe1875fda",
+   "performance": {
+    "seconds": 13.51,
+    "rounds_per_second": 7405
+   },
+   "ok": true
+  },
+  {
+   "game": "crash",
+   "seed": "vogel-h12-2026",
+   "config": {
+    "rounds_requested": 500000,
+    "rounds_meaning": "rondas"
+   },
+   "rounds": 500000,
+   "truncated": false,
+   "failed_rounds": 0,
+   "errors": [],
+   "checks": [
+    {
+     "kind": "exacta",
+     "name": "para CADA multiplicador de 1.00× a 1 000×: número exacto de sorteos que lo alcanzan",
+     "ok": true,
+     "detail": "99901 multiplicadores, 0 diferencias"
+    },
+    {
+     "kind": "integridad",
+     "name": "punto de caída = verificador independiente en los bordes",
+     "ok": true,
+     "detail": "2064 sorteos límite"
+    },
+    {
+     "kind": "exacta",
+     "name": "la curva es creciente, coincide con la independiente y la caída llega en el primer paso que supera X",
+     "ok": true,
+     "detail": "2308 pasos"
+    },
+    {
+     "kind": "exacta",
+     "name": "casos límite de cierre (manual, auto, tope, caída): aceptación y pago iguales a la independiente",
+     "ok": true,
+     "detail": "648 casos"
+    },
+    {
+     "kind": "estadistica",
+     "name": "frecuencia compatible: P(llegar a 1.01×)",
+     "ok": true,
+     "detail": "observada 0.979952, exacta 0.980198, z=-1.25"
+    },
+    {
+     "kind": "estadistica",
+     "name": "frecuencia compatible: P(llegar a 1.50×)",
+     "ok": true,
+     "detail": "observada 0.659124, exacta 0.660000, z=-1.31"
+    },
+    {
+     "kind": "estadistica",
+     "name": "frecuencia compatible: P(llegar a 2.00×)",
+     "ok": true,
+     "detail": "observada 0.494270, exacta 0.495000, z=-1.03"
+    },
+    {
+     "kind": "estadistica",
+     "name": "frecuencia compatible: P(llegar a 5.00×)",
+     "ok": true,
+     "detail": "observada 0.197518, exacta 0.198000, z=-0.86"
+    },
+    {
+     "kind": "estadistica",
+     "name": "frecuencia compatible: P(llegar a 10.00×)",
+     "ok": true,
+     "detail": "observada 0.098510, exacta 0.099000, z=-1.16"
+    },
+    {
+     "kind": "estadistica",
+     "name": "frecuencia compatible: P(llegar a 100.00×)",
+     "ok": true,
+     "detail": "observada 0.010066, exacta 0.009900, z=1.19"
+    }
+   ],
+   "metrics": {
+    "exact": {
+     "rtp_percent_any_target": 99.0,
+     "instant_crash_percent": 1.9802
+    },
+    "rtp_by_target": {
+     "1.01x": {
+      "observed": 0.98975,
+      "theoretical": 0.99
+     },
+     "1.50x": {
+      "observed": 0.98869,
+      "theoretical": 0.99
+     },
+     "2.00x": {
+      "observed": 0.98854,
+      "theoretical": 0.99
+     },
+     "5.00x": {
+      "observed": 0.98759,
+      "theoretical": 0.99
+     },
+     "10.00x": {
+      "observed": 0.9851,
+      "theoretical": 0.99
+     },
+     "100.00x": {
+      "observed": 1.0066,
+      "theoretical": 0.99
+     }
+    }
+   },
+   "frequencies": [],
+   "digest": "17370b3ead54fd591b9675dc537952bcbc29dd9fef321160ecfb5e8363ec86f1",
+   "performance": {
+    "seconds": 6.31,
+    "rounds_per_second": 79291
+   },
+   "ok": true
+  }
+ ]
+}

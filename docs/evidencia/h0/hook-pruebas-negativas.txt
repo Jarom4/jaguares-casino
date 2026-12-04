@@ -1,0 +1,3 @@
+﻿negativa-1 (token falso) exit=1 -> debe ser distinto de 0
+negativa-2 (.env forzado) exit=1 -> debe ser distinto de 0
+negativa-3 (token con formato real dentro de backend/tests, con la excepcion de .gitleaks.toml activa) exit=1 -> debe ser distinto de 0

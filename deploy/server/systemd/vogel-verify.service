@@ -1,0 +1,10 @@
+[Unit]
+Description=Verificación diaria de integridad (ledger, rondas, auditoría, guardas)
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/vogel-casino
+ExecStart=/bin/bash /opt/vogel-casino/server/verify.sh
+Nice=10

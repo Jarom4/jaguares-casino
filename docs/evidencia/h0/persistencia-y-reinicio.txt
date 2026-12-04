@@ -1,0 +1,7 @@
+﻿Prueba de parada, reinicio y persistencia sobre la pila Alpine (2026-11-23 17:08):
+antes: 42
+down exit=0; contenedores del proyecto: 0; volumen: vogel-casino_pgdata
+salud tras reinicio: backend=healthy caddy=healthy frontend=healthy mailpit=healthy postgres=healthy redis=healthy
+despues: 42
+limpieza: 0
+ready tras reinicio: {"status":"ready"}

@@ -1,0 +1,18 @@
+== verify-guards
+Protecciones: OK
+[exit=0]
+== verify-ledger
+Monederos: 4024 · transacciones: 8261 · entradas: 18764
+Aviso: 90 ajuste(s) o reversión(es) anteriores a R1 no tienen firmas (lista cerrada).
+Ledger: OK
+[exit=0]
+== verify-rounds
+Rondas: 2008
+Rondas: OK
+[exit=0]
+== audit-checkpoint
+Punto de control 1 creado con 6340 flujo(s).
+[exit=0]
+== verify-audit
+Puntos de control: OK (1)
+[exit=0]

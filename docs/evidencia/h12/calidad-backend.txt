@@ -1,0 +1,42 @@
+== ruff-check
+$ ruff check .
+All checks passed!
+
+[exit=0]
+== ruff-format
+$ ruff format --check .
+225 files already formatted
+
+[exit=0]
+== mypy
+$ mypy
+Success: no issues found in 117 source files
+
+[exit=0]
+== import-linter
+el motor de juegos no toca las tablas del ledger ni sus huellas (solo la 
+interfaz de la billetera) KEPT
+el nucleo matematico del motor es puro (sin base de datos, billetera ni API) KEPT
+la billetera no depende del motor de juegos KEPT
+
+Contracts: 8 kept, 0 broken.
+
+[exit=0]
+== bandit
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+Files skipped (0):
+
+[exit=0]
+== pip-audit
+En C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\ops\scripts\check-backend.ps1: 24 Carácter: 10
++   $out = & docker run --rm vogel-casino/backend:dev sh -c "$cmd" 2>&1 ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No known vulnerabilities found:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+[exit=0]

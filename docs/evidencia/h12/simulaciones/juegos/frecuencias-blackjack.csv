@@ -1,0 +1,11 @@
+table,category,observed,expected,probability
+resultados bj6_s17,blackjack,2636,,
+resultados bj6_s17,bust,14469,,
+resultados bj6_s17,lose,20811,,
+resultados bj6_s17,push,4119,,
+resultados bj6_s17,win,20780,,
+resultados bj6_s17_value_split,blackjack,2686,,
+resultados bj6_s17_value_split,bust,15107,,
+resultados bj6_s17_value_split,lose,21938,,
+resultados bj6_s17_value_split,push,4230,,
+resultados bj6_s17_value_split,win,22170,,

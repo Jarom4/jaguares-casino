@@ -1,0 +1,54 @@
+Simulacro de caida de PostgreSQL (criterio 15 de H3) - 2026-11-24
+Entorno: PostgreSQL 18.7 y Redis REALES del proyecto (contenedores de desarrollo), base de PRUEBAS vogel_casino_test (la base vogel_casino no se toco), API real en proceso, jugador autenticado (registro + correo en Mailpit + sesion).
+Cada 'PostgreSQL: stop/start confirmado' es una parada ordenada y un reinicio reales del contenedor postgres.
+
+Jugador de prueba autenticado; creditos iniciales: 20000
+== S1 · PostgreSQL caído ANTES de apostar
+        (PostgreSQL: stop confirmado por el orquestador)
+[PASA ] S1 la apuesta con PostgreSQL caído falla de forma SEGURA (5xx genérico, sin datos internos)  ::  http=500
+[PASA ] S1 la consulta de billetera también falla de forma segura  ::  http=500
+        (PostgreSQL: start confirmado por el orquestador)
+[PASA ] S1 nada se creó durante la caída (sin rondas ni asientos)  ::  {'rounds': 0, 'place': 0, 'settle': 0, 'refund': 0, 'open': 0, 'available': 20000, 'reserved': 0, 'surplus': 0, 'next_nonce': -1}
+[PASA ] S1 el reintento tras recuperar PostgreSQL funciona  ::  http=200
+[PASA ] S1 exactamente 1 ronda, 1 reserva y 1 liquidación; créditos exactos  ::  {'rounds': 1, 'place': 1, 'settle': 1, 'refund': 0, 'open': 0, 'available': 20098, 'reserved': 0, 'surplus': 0, 'next_nonce': 1}
+== S2 · PostgreSQL cae A MITAD de la reserva (antes del COMMIT)
+        (PostgreSQL: stop confirmado por el orquestador)
+[PASA ] S2 la apuesta interrumpida falla de forma segura  ::  http=500
+        (PostgreSQL: start confirmado por el orquestador)
+[PASA ] S2 la reserva y la ronda se DESHICIERON (ni créditos reservados ni ronda a medias)  ::  {'rounds': 1, 'place': 1, 'settle': 1, 'refund': 0, 'open': 0, 'available': 20098, 'reserved': 0, 'surplus': 0, 'next_nonce': 1}
+[PASA ] S2 no se consumió ningún número de ronda de la semilla  ::  1
+[PASA ] S2 el reintento con la misma clave crea UNA sola ronda y la liquida  ::  ('SETTLED', 1, 0, True)
+[PASA ] S2 el número de ronda es el siguiente (sin saltos ni repeticiones)  ::  ('SETTLED', 1, 0, True)
+== S3 · PostgreSQL cae A MITAD de la liquidación (tras postear el premio, antes del COMMIT)
+        (PostgreSQL: stop confirmado por el orquestador)
+[PASA ] S3 la liquidación interrumpida falla de forma segura  ::  http=500
+        (PostgreSQL: start confirmado por el orquestador)
+[PASA ] S3 la apuesta (ya confirmada) sigue RESERVADA, sin resultado ni premio, sin liquidar  ::  ('RESERVED', 2, None, False) {'rounds': 3, 'place': 3, 'settle': 2, 'refund': 0, 'open': 1, 'available': 19898, 'reserved': 100, 'surplus': 0, 'next_nonce': 3}
+[PASA ] S3 ningún crédito perdido: disponible + reservado = antes - 0 (solo movido a reserva)  ::  {'rounds': 3, 'place': 3, 'settle': 2, 'refund': 0, 'open': 1, 'available': 19898, 'reserved': 100, 'surplus': 0, 'next_nonce': 3}
+[PASA ] S3 el reintento completa la ronda UNA sola vez (1 liquidación nueva)  ::  ('SETTLED', 2, 198, True)
+[PASA ] S3 el premio se acreditó UNA vez: saldo = antes - apuesta + premio  ::  {'rounds': 3, 'place': 3, 'settle': 3, 'refund': 0, 'open': 0, 'available': 20096, 'reserved': 0, 'surplus': 0, 'next_nonce': 3}
+== S3b · caída a mitad de la liquidación y RECUPERACIÓN por reembolso
+        (PostgreSQL: stop confirmado por el orquestador)
+[PASA ] S3b la liquidación interrumpida falla de forma segura  ::  http=500
+        (PostgreSQL: start confirmado por el orquestador)
+[PASA ] S3b la recuperación reembolsa la ronda abierta (sin resultado: nadie puede «cancelar si pierde»)  ::  {'refunded': 1, 'failed': 0, 'skipped': 0} ('REFUNDED', 3, None, False)
+[PASA ] S3b créditos restituidos íntegramente  ::  {'rounds': 4, 'place': 4, 'settle': 3, 'refund': 1, 'open': 0, 'available': 20096, 'reserved': 0, 'surplus': 0, 'next_nonce': 4}
+[PASA ] S3b reintentar una ronda reembolsada NO la vuelve a ejecutar ni la liquida  ::  200 {'rounds': 4, 'place': 4, 'settle': 3, 'refund': 1, 'open': 0, 'available': 20096, 'reserved': 0, 'surplus': 0, 'next_nonce': 4}
+== S4 · el cliente no recibió la respuesta (reintento tras el COMMIT)
+[PASA ] S4 el reintento devuelve la MISMA ronda y el mismo premio (replayed)
+[PASA ] S4 sin nueva reserva ni liquidación ni cambio de saldo  ::  {'rounds': 5, 'place': 5, 'settle': 4, 'refund': 1, 'open': 0, 'available': 20194, 'reserved': 0, 'surplus': 0, 'next_nonce': 5}
+== S5 · 8 reintentos simultáneos con la misma clave
+[PASA ] S5 una sola ronda, una reserva y una liquidación  ::  [200] {'rounds': 6, 'place': 6, 'settle': 5, 'refund': 1, 'open': 0, 'available': 20292, 'reserved': 0, 'surplus': 0, 'next_nonce': 6}
+== S6 · PostgreSQL caído durante la rotación de la semilla
+        (PostgreSQL: stop confirmado por el orquestador)
+[PASA ] S6 la rotación con PostgreSQL caído falla de forma segura  ::  http=500
+        (PostgreSQL: start confirmado por el orquestador)
+[PASA ] S6 la semilla activa y su compromiso no cambiaron ni se revelaron
+[PASA ] S6 la rotación posterior revela y compromete otra semilla  ::  http=200
+== Verificación final
+[PASA ] FIN ninguna ronda abierta y ningún crédito reservado  ::  {'rounds': 6, 'place': 6, 'settle': 5, 'refund': 1, 'open': 0, 'available': 20292, 'reserved': 0, 'surplus': 0, 'next_nonce': 0}
+[PASA ] FIN cada ronda (6) tiene su reserva y exactamente una liquidacion o un reembolso  ::  {'rounds': 6, 'place': 6, 'settle': 5, 'refund': 1, 'open': 0, 'available': 20292, 'reserved': 0, 'surplus': 0, 'next_nonce': 0}
+[PASA ] FIN verify-ledger OK
+[PASA ] FIN verify-rounds OK (incluye compromiso y reproducción de cada resultado)  ::  rondas=6 []
+[PASA ] FIN auditoría: todas las cadenas y puntos de control OK  ::  cadenas=3
+RESULTADO: 30/30 comprobaciones pasaron en 59s

@@ -1,0 +1,20 @@
+Simulación de contraste con el generador de producción (no define ningún RTP)
+plinko 8 bajo                              observado 0.991291 · exacto 0.989844 · +0.81 errores estándar
+plinko 8 medio                             observado 0.992200 · exacto 0.989844 · +0.67 errores estándar
+plinko 8 alto                              observado 0.985985 · exacto 0.989844 · -0.55 errores estándar
+plinko 12 bajo                             observado 0.990126 · exacto 0.989990 · +0.08 errores estándar
+plinko 12 medio                            observado 0.984041 · exacto 0.989990 · -1.56 errores estándar
+plinko 12 alto                             observado 0.974864 · exacto 0.989990 · -1.38 errores estándar
+plinko 16 bajo                             observado 0.990573 · exacto 0.989999 · +0.33 errores estándar
+plinko 16 medio                            observado 0.985983 · exacto 0.989999 · -0.89 errores estándar
+plinko 16 alto                             observado 0.974083 · exacto 0.989999 · -0.92 errores estándar
+mines 1 minas, cobrar en 5: sobrevivir     observado 0.800380 · exacto 0.800000 · +0.37 errores estándar
+mines 3 minas, cobrar en 3: sobrevivir     observado 0.671153 · exacto 0.669565 · +1.31 errores estándar
+mines 10 minas, cobrar en 2: sobrevivir    observado 0.350607 · exacto 0.350000 · +0.49 errores estándar
+mines 24 minas, cobrar en 1: sobrevivir    observado 0.039900 · exacto 0.040000 · -0.20 errores estándar
+crash llegar a 1.01x                       observado 0.979958 · exacto 0.980198 · -2.44 errores estándar
+crash llegar a 1.50x                       observado 0.660384 · exacto 0.660000 · +1.14 errores estándar
+crash llegar a 2.00x                       observado 0.495459 · exacto 0.495000 · +1.30 errores estándar
+crash llegar a 10.00x                      observado 0.098965 · exacto 0.099000 · -0.17 errores estándar
+crash llegar a 100.00x                     observado 0.009843 · exacto 0.009900 · -0.82 errores estándar
+DENTRO DE LO ESPERADO (peor desviación 2.44)

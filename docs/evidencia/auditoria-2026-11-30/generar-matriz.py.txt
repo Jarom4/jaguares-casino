@@ -1,0 +1,131 @@
+import csv, io, sys, collections
+
+V, P, I, N, D, R, NC, B = ("VALIDADO", "VALIDADO PARCIALMENTE", "IMPLEMENTADO NO VALIDADO", "NO IMPLEMENTADO",
+                           "DEFECTO CONFIRMADO", "RIESGO", "NO COMPROBADO", "BLOQUEADO")
+COLS = ["ID", "Categoría", "Módulo", "Requisito", "Estado", "Evidencia", "Prueba existente", "Prueba necesaria",
+        "Riesgo", "Prioridad", "Acción", "Dependencias", "Criterio de aceptación"]
+H = "evidencia previa H12 (simulación)"
+T = "pytest 2026-11-30"
+E = "@@E2E@@"
+rows = []
+def add(*r):
+    assert len(r) == len(COLS), r
+    rows.append(r)
+
+# Juegos conservados
+add("J-DAD-1","Juegos","Dados","Reglas, pagos y RTP correctos",V,f"36 combinaciones exactas; {H}",f"22 unitarias, {T}","—","—","P3","Conservar","—","Enumeración exacta sin diferencias")
+add("J-DAD-2","Juegos","Dados","Reserva, liquidación, idempotencia y recuperación",V,f"{T}; verify-rounds sobre copia","integración + verify-rounds","Repetir tras R1","R-01","P1","Conservar","R1","Verde tras cambiar el ledger")
+add("J-DAD-3","Juegos","Dados","Interfaz funcional contra el servidor",P,E,"h4, h6","Revisión visual del dueño","—","P3","Conservar","R11","E2E verde y aprobación")
+add("J-BJ-1","Juegos","Blackjack","Reglas declaradas (S17, 3:2, doblar, dividir por valor)",V,f"60 000 rondas contra verificador independiente; {H}",f"unitarias e integración, {T}","—","—","P2","Conservar","—","0 discrepancias")
+add("J-BJ-2","Juegos","Blackjack","Ventaja de la casa y RTP",I,"Solo estrategia de referencia, IC amplio","simulación","Cálculo exacto","R-19","P1","Calcular","—","Cifra exacta verificada")
+add("J-BJ-3","Juegos","Blackjack","Estado, concurrencia, liquidación reanudable",V,T,"58 de integración","Repetir tras R1","R-01","P1","Conservar","R1","Verde")
+add("J-BJ-4","Juegos","Blackjack","Interfaz",P,E,"h5, h7","Revisión visual","—","P3","Conservar","R11","E2E verde y aprobación")
+add("J-RUL-1","Juegos","Ruleta","Europea: selecciones, pagos y RTP 36/37",V,f"5 809 pares exactos; {H}",f"17 unitarias, 12 API, {T}","—","—","P3","Conservar","—","Exacto")
+add("J-RUL-2","Juegos","Ruleta","Resultado CSPRNG, liquidación e idempotencia",V,f"{T}; traza verificable","integración","Repetir tras R1","R-01","P1","Conservar","R1","Verde")
+add("J-RUL-3","Juegos","Ruleta","Interfaz",P,E,"h6","Revisión visual","—","P3","Conservar","R11","E2E y aprobación")
+add("J-BAC-1","Juegos","Baccarat","Tercera carta, comisión, probabilidades exactas",V,f"árbol independiente; {H}",f"18 unitarias, {T}","—","—","P3","Conservar","—","Exacto")
+add("J-BAC-2","Juegos","Baccarat","Liquidación, idempotencia, recuperación",V,T,"10 API","Repetir tras R1","R-01","P1","Conservar","R1","Verde")
+add("J-BAC-3","Juegos","Baccarat","Interfaz",P,E,"h7","Revisión visual","—","P3","Conservar","R11","E2E y aprobación")
+add("J-POK-1","Juegos","Póker","Evaluación de manos y botes",V,f"2 598 960 manos; botes contra verificador; {H}",f"27 de reglas y evaluador, {T}","—","—","P2","Reutilizar","—","0 discrepancias")
+add("J-POK-2","Juegos","Póker","Juego individual contra el sistema SIN bots ni multijugador",N,"servicio dependiente de bots","—","Suite del nuevo juego","R-04","P1","Reconstruir","R0","Criterios de R4")
+add("J-POK-3","Juegos","Póker","Ventaja y RTP definidos",N,"no existen en Hold'em contra bots","—","RTP exacto","R-04","P1","Elegir variante","R0","RTP verificado")
+add("J-POK-4","Juegos","Póker","Modalidad actual estable con varias personas",R,"503 intermitente","test_h12_bots_api","Carga","R-06","P1","Investigar o retirar","R4","10 corridas")
+add("J-CRA-1","Juegos","Crash","Distribución, curva y RTP 99 %",V,f"exacto en 99 901 multiplicadores; {H}",f"test_arcade_math, {T}","—","—","P2","Conservar","—","Exacto")
+add("J-CRA-2","Juegos","Crash","Cobro único, sin cobro tras la caída, recuperación",V,T,"16 API","—","—","P1","Conservar","—","Verde")
+add("J-CRA-3","Juegos","Crash","Ningún cobro a tiempo se pierde con carga o latencia",NC,"solo código","—","Carga y latencia","R-20","P1","Probar","R2","0 cobros a tiempo perdidos")
+add("J-CRA-4","Juegos","Crash","Interfaz coherente con el servidor",P,E,"h10, h10b (parte interceptada)","Revisión visual","R-23","P3","Conservar","R11","E2E y aprobación")
+add("J-COM-1","Juegos","Motor","Resultado solo del CSPRNG del servidor y sin sesgo",V,f"código y {T}","test_rng, fairness","—","R-21","P3","Conservar","—","Pruebas verdes")
+
+# Economía
+add("E-01","Economía","General","Sin depósitos, retiros ni conversión a dinero",V,"inspección de rutas, tablas y dependencias","contratos de import","Repetir con deportes","—","P0","Mantener","R9","Ninguna ruta de pago")
+add("E-02","Economía","Ledger","Doble entrada, suma cero y saldos derivados",V,f"disparadores; {T}; verify-ledger en copia","ledger_db_guards, service","—","—","P0","Conservar","—","Verde")
+add("E-03","Economía","Ledger","Inmutabilidad frente al rol de la app",V,f"privilegios y disparadores leídos en la base; {T}","ledger_roles","—","R-03","P0","Conservar","—","UPDATE/DELETE rechazados")
+add("E-04","Economía","Ledger","La base impide crear créditos sin juego",D,"PoC 1","ninguna","PoC como prueba","R-01","P0","Corregir","R1","PoC 1 falla")
+add("E-05","Economía","Ledger","Detección de manipulación",D,"verificadores OK tras PoC; 0 puntos de control","ledger_verify, audit","Alteración con anclaje","R-03","P0","Corregir","R1","Se detecta")
+add("E-06","Economía","Billetera","El cliente no modifica saldos (API, parámetros, IDOR)",V,f"código; {T}","wallet_api, authorization","Fuzzing","—","P1","Conservar","—","Rechazos")
+add("E-07","Economía","Billetera","Bono 24 h y recarga 12 h / 3 por semana",V,f"también en la base; {T}","wallet_operations, economy","—","—","P1","Conservar","—","Verde")
+add("E-08","Economía","Billetera","Tope, excedente y liberación",V,f"base y {T}","economy, wallet","—","—","P1","Conservar","—","Verde")
+add("E-09","Economía","Ledger","Una reserva se liquida o reembolsa una sola vez",V,f"índices únicos; {T}","ledger_concurrency","—","—","P0","Conservar","—","Verde")
+add("E-10","Economía","Ledger","Concurrencia sin duplicar créditos",P,f"{T}; una prueba de 40 monederos intermitente","wallet/ledger concurrency","Carga estable","R-06","P0","Estabilizar","R2","10 corridas")
+add("E-11","Economía","Reversiones","Inversa exacta, una vez, sin saldo negativo",V,T,"ledger_service","—","—","P1","Conservar","—","Verde")
+add("E-12","Economía","Doble aprobación","Dos personas, por la API",V,f"{T}; E2E","admin_adjustments","—","R-23","P0","Conservar","—","Verde")
+add("E-13","Economía","Doble aprobación","Independiente del rol de la aplicación",D,"PoC 2","ninguna","PoC como prueba","R-02","P0","Corregir","R1","PoC 2 falla")
+add("E-14","Economía","Clasificación","Excluye bots, cuentas inactivas y perfiles privados",V,f"código; {T}","wallet_api","—","—","P3","Conservar","—","Verde")
+
+# Seguridad
+add("S-01","Seguridad","Autenticación","Registro, acceso y recuperación sin enumeración",V,f"código; {T}","registration_login, recovery","Dinámica","—","P1","Conservar","—","Verde")
+add("S-02","Seguridad","Sesiones","Opacas, rotación, caducidad y revocación",V,f"código; {T}","sessions_csrf","—","—","P1","Conservar","—","Verde")
+add("S-03","Seguridad","MFA","TOTP, recuperación y WebAuthn",P,T,"mfa, webauthn (virtual)","Llave física","—","P2","Conservar","R15","Prueba física")
+add("S-04","Seguridad","RBAC","Denegar por defecto en la API",V,T,"authorization","—","—","P1","Conservar","—","Verde")
+add("S-05","Seguridad","RBAC","La base impide escalar privilegios desde la app",D,"privilegios y PoC 2","—","Escalada","R-02","P0","Corregir","R1","Rechazado por la base")
+add("S-06","Seguridad","CSRF/CORS","Origin y token; sin CORS",V,f"código; {T}","sessions_csrf","—","—","P2","Conservar","—","Verde")
+add("S-07","Seguridad","CSP/HTTPS","CSP con nonce y HTTPS",P,f"código; {E}","E2E con certificado ignorado","TLS público","R-13","P2","Revisar en nube","R10","Validado con certificado real")
+add("S-08","Seguridad","Límites","Límite de intentos que falla cerrado",P,T,"ratelimit","Expulsión y reinicio de Redis","R-15","P2","Endurecer","R10","Bloqueos persisten según política")
+add("S-09","Seguridad","Código","Sin inyección, XSS ni SSRF conocidos",P,"Semgrep y bandit 0; revisión parcial","—","Dinámica y fuzzing","—","P2","Probar","R12","Sin hallazgos")
+add("S-10","Seguridad","Dependencias","Sin HIGH/CRITICAL conocidos",V,"Trivy, pip-audit, npm audit 2026-11-30","scan-security","Repetir periódicamente","—","P1","Mantener","—","0 en la fecha")
+add("S-11","Seguridad","Contenedores","Endurecimiento y puertos solo locales",P,"inspección del entorno aislado","verify-h0 (no ejecutado hoy)","verify-h0 aislable","—","P2","Parametrizar verify-h0","R2","105/105 sobre el entorno auditado")
+add("S-12","Seguridad","Secretos","Fuera de Git; sin secretos en historial",V,"gitleaks 2026-11-30","scan-security","—","—","P1","Mantener","—","Sin hallazgos")
+add("S-13","Seguridad","Secretos","Rotación de claves",N,"código","—","Ensayo","R-11","P2","Diseñar","R10","Rotación sin pérdidas")
+add("S-14","Seguridad","Logs","Sin datos sensibles",D,"registros de Caddy","—","Revisión automática","R-14","P2","Redactar","R7","0 coincidencias")
+add("S-15","Seguridad","Privacidad","Borrado, exportación y retención",N,"inspección","purge","Pruebas","R-16","P2","Diseñar","R10","Función probada")
+add("S-16","Seguridad","Proxy","Denegar por defecto fuera del canal local",R,"código","lan_channel","Sin cabecera","R-10","P2","Corregir","R10","Rechazado")
+add("S-17","Seguridad","General","Prueba de penetración y carga",NC,"—","—","Ambas","—","P2","Planificar","R12","Informe sin altos")
+
+# Administración
+for i,(req,st,ev,rk) in enumerate([
+    ("Usuarios: listar y buscar",V,f"paginación: {T}; búsqueda: h8 en {E}","R-14"),("Revocar sesiones",V,T,"—"),("Solicitudes con doble aprobación en la interfaz",P,f"{T}; {E}","R-02"),
+    ("Panel e indicadores",N,"inspección","R-08"),("Suspender y bloquear cuentas",N,"no hay ruta","R-08"),("Gestión de roles",N,"solo CLI","R-08"),
+    ("Activar y desactivar juegos",N,"sin API","R-08"),("Reportes, estadísticas y exportación",N,"inspección","R-08"),("Incidencias y rondas atascadas",N,"solo CLI","R-08"),
+    ("Explorar y verificar auditoría",P,"solo verificar","R-08")],1):
+    add(f"A-{i:02d}","Administración","Admin",req,st,ev,"admin_adjustments, authorization, h8" if st in (V,P) else "—","Pruebas por función",rk,"P2","Conservar" if st==V else "Construir","R7","Criterios de R7")
+
+# Infraestructura
+add("I-01","Observabilidad","Salud","Comprobaciones de salud",V,"healthchecks en el entorno aislado","test_health","—","—","P3","Conservar","—","Sanos")
+add("I-02","Observabilidad","Monitoreo","Métricas, alertas y retención de logs",N,"inspección","—","Alerta de prueba","R-09","P2","Construir","R7","Alerta recibida")
+add("I-03","Observabilidad","Tareas","Puntos de control, purga y respaldo programados",N,"manuales","—","Ejecución programada","R-03","P1","Construir","R1","Ejecución registrada")
+add("I-04","Infraestructura","Respaldo","Respaldo y restauración verificables",P,"copia restaurada idéntica hoy; scripts probados en H12","restore-verify","Cifrado y externo","R-12","P1","Ampliar","R10","Restauración externa")
+add("I-05","Infraestructura","Pruebas","Arranque reproducible desde cero",D,"intento 1 falló","—","Volumen vacío","R-07","P0","Corregir","R2","Un comando en verde")
+add("I-06","Infraestructura","Pruebas","Baterías estables",D,"backend 1 949/1 951; navegador 133/136","pytest, Playwright","10 corridas","R-06","P0","Corregir","R2","Sin fallos")
+add("I-07","Nube","PostgreSQL","TLS, PITR, roles gestionados, migraciones seguras",N,"ssl off, archive off","—","Ensayo","R-12","P2","Diseñar","R10","Criterios de R10")
+add("I-08","Nube","Redis","Seguridad y política para producción",I,"configuración local","ratelimit","Reinicio","R-15","P2","Diseñar","R10","Política probada")
+add("I-09","Nube","Despliegue","Perfil de producción, dominio, TLS, correo, reversa",N,"inspección","—","Ensayo local","R-13","P2","Construir","R10","Despliegue y reversa")
+add("I-10","Nube","Capacidad","Carga y escalado",NC,"—","—","Carga","R-06","P2","Probar","R10","Objetivo definido cumplido")
+
+# Deportes
+add("D-01s","Deportes","Proveedor","Proveedor con eventos reales, cuotas, resultados y términos aceptables",B,"investigación documental","—","Semana de datos reales","R-22","P2","Elegir y validar","decisión y cuenta del dueño","Criterios de R8")
+add("D-02s","Deportes","Estados","Aplazados, cancelados y suspendidos",B,"guía v4 no los documenta","—","Casos reales","R-22","P2","Resolver","R8","Anulación correcta")
+for i,req in enumerate(["Adaptador sin acceso a billetera y clave solo en servidor","Eventos, mercados y capturas de cuotas inmutables","Boletos: cierre por reloj del servidor y cuota vigente","Liquidación y anulación idempotentes, ligadas en la base","Sin eventos inventados; aviso cuando no hay"],3):
+    add(f"D-{i:02d}s","Deportes","Módulo",req,N,"no implementado","—","Lista de la sección J","R-01" if i==6 else "R-22","P2","Construir","R1, R8","Criterios de R9")
+
+# Retiradas
+add("I-11","Infraestructura","Pruebas","La prueba de navegador de administración actúa sobre el usuario elegido",D,"falla en base limpia; en desarrollo pulsaba un usuario sobrante","h1.spec","Base limpia","R-24","P0","Corregir","R2","Pasa en base limpia sobre la víctima")
+for code,name,ev in [("X-01","Slots","113 rondas históricas"),("X-02","Plinko","232 rondas históricas"),("X-03","Mines","255 rondas históricas"),("X-04","Multijugador","135 asientos; 3 mesas abiertas vacías de reservas"),("X-05","Bots","83 sesiones")]:
+    add(code,"Retirada",name,"Sin rutas, procesos ni apuestas activas, con historial verificable",N,f"sigue activo; {ev}","pruebas actuales del módulo","404, sin apuestas, huella igual","R-05","P1","Retirar por plan","R3" + (", R4" if name=="Bots" else ""),"Criterios de R5")
+add("X-06","Retirada","Verificador","Avisar cuando una ronda no se pueda recalcular",D,"PoC 3","—","Registro recortado","R-05","P1","Corregir","R2","600 rondas informadas o recalculadas")
+
+e2e = sys.argv[2]
+rows = [tuple(c.replace(E, e2e) if isinstance(c, str) else c for c in r) for r in rows]
+ids = [r[0] for r in rows]; assert len(ids) == len(set(ids))
+out = sys.argv[1]
+with open(out + "/evidencia/auditoria-2026-11-30/matriz-cumplimiento.csv", "w", encoding="utf-8-sig", newline="") as f:
+    w = csv.writer(f); w.writerow(COLS); w.writerows(rows)
+count = collections.Counter(r[4] for r in rows)
+md = ["# L · Matriz de cumplimiento — auditoría 2026-11-30", "",
+      "Mismo contenido en CSV: `evidencia/auditoria-2026-11-30/matriz-cumplimiento.csv`.", "",
+      "**VALIDADO** significa: hay evidencia apropiada para ese requisito concreto, en el uso local actual. No significa que el módulo completo sea seguro ni que esté listo para producción. «pytest 2026-11-30» es la corrida aislada de 1 949/1 951; las dos pruebas fallidas pasaron al repetirse solas y no sustentan ningún VALIDADO.", "",
+      "| Estado | Requisitos |", "|---|---:|"]
+for s in (V, P, I, N, D, R, NC, B):
+    md.append(f"| {s} | {count.get(s,0)} |")
+md.append(f"| **Total** | **{len(rows)}** |")
+def esc(x): return x.replace("|", "\\|")
+cats = []
+for r in rows:
+    if r[1] not in cats: cats.append(r[1])
+for c in cats:
+    sub = [r for r in rows if r[1] == c]
+    md += ["", f"## {c}", "", "### Estado y evidencia", "", "| ID | Módulo | Requisito | Estado | Evidencia | Prueba existente |", "|---|---|---|---|---|---|"]
+    md += ["| " + " | ".join(esc(x) for x in (r[0], r[2], r[3], r[4], r[5], r[6])) + " |" for r in sub]
+    md += ["", "### Cierre", "", "| ID | Prueba necesaria | Riesgo | Prioridad | Acción | Dependencias | Criterio de aceptación |", "|---|---|---|---|---|---|---|"]
+    md += ["| " + " | ".join(esc(x) for x in (r[0], r[7], r[8], r[9], r[10], r[11], r[12])) + " |" for r in sub]
+open(out + "/31-matriz-cumplimiento.md", "w", encoding="utf-8", newline="\n").write("\n".join(md) + "\n")
+print(len(rows), dict(count))

@@ -1,0 +1,70 @@
+# VOGEL CASINO · Caddy de PRODUCCIÓN. Escucha en 8080/8443 dentro del contenedor (sin privilegios); Docker publica
+# 80 -> 8080 y 443 -> 8443. HTTPS automático con Let's Encrypt (y ZeroSSL de respaldo) para {$DOMAIN}.
+# Para el ensayo local se monta otro tls.caddy con `tls internal` (ver deploy/local/ensayo.ps1).
+{
+	admin off
+	http_port 8080
+	https_port 8443
+	servers {
+		protocols h1 h2
+	}
+}
+
+(security_headers) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		?Content-Security-Policy "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
+		-Server
+		-X-Powered-By
+	}
+}
+
+# Salud local del contenedor (el healthcheck entra por 127.0.0.1:8080 con Host 127.0.0.1).
+http://127.0.0.1:8080 {
+	respond /healthz "ok" 200
+	respond 404
+}
+
+{$DOMAIN} {
+	import /etc/caddy/tls.caddy
+	import security_headers
+	encode zstd gzip
+
+	request_body {
+		max_size 1MB
+	}
+
+	# Solo los métodos que usa la aplicación (TRACE, CONNECT y demás no llegan a ningún servicio).
+	@metodo_no_permitido not method GET HEAD POST PUT PATCH DELETE OPTIONS
+	handle @metodo_no_permitido {
+		respond 405
+	}
+
+	handle /api/* {
+		reverse_proxy backend:8000 {
+			# Caddy sobrescribe X-Forwarded-For con la IP real y marca el canal: lo que mande el cliente se descarta.
+			header_up X-Forwarded-Proto https
+			header_up X-Vogel-Channel public
+		}
+	}
+
+	# Mailpit NO tiene ruta pública en producción.
+	handle /mailpit* {
+		respond 404
+	}
+
+	handle {
+		reverse_proxy frontend:3000 {
+			header_up X-Vogel-Channel public
+		}
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

@@ -1,0 +1,3 @@
+Monederos: 4024 · transacciones: 8261 · entradas: 18764
+Aviso: 90 ajuste(s) o reversión(es) anteriores a R1 no tienen firmas (lista cerrada).
+Ledger: OK

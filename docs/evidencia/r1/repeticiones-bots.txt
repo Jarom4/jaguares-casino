@@ -1,0 +1,8 @@
+intento 1 | 1 passed in 6.38s |  | rechazos integridad: 0
+intento 2 | 1 failed in 6.82s |  | rechazos integridad: 0
+intento 3 | 1 failed in 5.24s | assert 8 > 40 | rechazos integridad: 0
+intento 4 | 1 failed in 5.15s | assert 12 > 40 | rechazos integridad: 0
+intento 5 | 1 passed in 6.19s |  | rechazos integridad: 0
+intento 6 | 1 failed in 4.98s | assert 15 > 40 | rechazos integridad: 0
+intento 7 | 1 passed in 7.54s |  | rechazos integridad: 0
+intento 8 | 1 passed in 6.47s |  | rechazos integridad: 0

@@ -1,0 +1,10 @@
+[Unit]
+Description=Purga diaria de sesiones y tokens caducados
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/vogel-casino
+ExecStart=/usr/bin/docker compose --project-directory /opt/vogel-casino -p vogel-casino --profile tools run --rm maintenance
+Nice=10

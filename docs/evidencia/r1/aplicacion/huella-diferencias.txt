@@ -1,0 +1,15 @@
+== diferencias entre antes y despues de migrar (backend detenido)
+2c2
+< version_migracion 0011_multijugador
+---
+> version_migracion 0012_integridad
+4c4,6
+< alembic_version 1 d2a928582fb71c66b0e035b09f60a52c
+---
+> admin_signatures 0 vacia
+> admin_signing_keys 0 vacia
+> alembic_version 1 ed516437d3bf55629e8569e8a6f215cf
+9a12
+> game_payout_limits 10 4b24eda211735e137e3691394e6bccc9
+14a18
+> integrity_legacy_tx 90 14bc3b129b15d587c57786befbbbfb5c

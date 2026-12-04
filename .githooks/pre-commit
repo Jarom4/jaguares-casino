@@ -1,0 +1,30 @@
+#!/bin/sh
+# Hook de pre-commit de VOGEL CASINO. Se activa con:  git config core.hooksPath .githooks
+# Falla CERRADO: si no puede comprobar que el commit está limpio, lo bloquea.
+set -eu
+
+GITLEAKS_IMAGE="zricethezav/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f"
+
+# 1) Nombres de archivo que nunca deben entrar al repositorio.
+bad=$(git diff --cached --name-only --diff-filter=ACMR \
+  | grep -E '(^|/)\.env($|\.)|(^|/)secrets/[^/]+$|\.(pem|key|p12|pfx|jks|kdbx|token)$|(^|/)id_(rsa|ed25519)' \
+  | grep -Ev '(^|/)\.env\.example$|^secrets/README\.md$' || true)
+if [ -n "$bad" ]; then
+  echo "COMMIT BLOQUEADO: archivos sensibles en el área de preparación:" >&2
+  echo "$bad" >&2
+  exit 1
+fi
+
+# 2) Escaneo de secretos del contenido preparado (gitleaks en contenedor).
+if ! docker info >/dev/null 2>&1; then
+  echo "COMMIT BLOQUEADO: Docker no está disponible, no se puede escanear en busca de secretos." >&2
+  echo "Inicia Docker Desktop y vuelve a intentarlo." >&2
+  exit 1
+fi
+root=$(git rev-parse --show-toplevel)
+MSYS_NO_PATHCONV=1 docker run --rm \
+  -v "$root:/repo" -w /repo \
+  -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo \
+  "$GITLEAKS_IMAGE" git --pre-commit --staged --redact --no-banner --verbose /repo \
+  || { echo "COMMIT BLOQUEADO: gitleaks detectó posibles secretos." >&2; exit 1; }
+echo "pre-commit: sin secretos detectados."

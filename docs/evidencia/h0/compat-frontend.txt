@@ -1,0 +1,33 @@
+﻿v24.22.3
+
+up to date in 53s
+docker : npm notice
+En línea: 1 Carácter: 480
++ ... 85f5'; $o = docker run --rm -v "${PWD}/ops/scripts:/s:ro" $node sh /s ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+RESOLUCION OK: conjunto completo sin conflictos
+compat-test@0.0.0 /tmp/compat
++-- @playwright/test@1.65.1
++-- @tailwindcss/postcss@4.3.5
++-- @tanstack/react-query@5.108.4
++-- @types/node@24.19.2
++-- @types/react-dom@19.3.0
++-- @types/react@19.3.0
++-- eslint@10.15.0
++-- next@16.4.6
++-- postcss@8.5.33
++-- react-dom@19.3.1
++-- react@19.3.1
++-- tailwindcss@4.3.5
++-- typescript@7.0.2
++-- vitest@5.1.1
+`-- zod@4.6.7
+
+

@@ -1,0 +1,87 @@
+
+== verificadores sobre la copia migrada (antes de tocar nada)
+-- verify-guards
+Protecciones: OK
+-- verify-ledger
+Monederos: 4024 · transacciones: 8261 · entradas: 18764
+Aviso: 90 ajuste(s) o reversión(es) anteriores a R1 no tienen firmas (lista cerrada).
+Ledger: OK
+-- verify-rounds
+Rondas: 2008
+Rondas: OK
+
+== dos administradores creados fuera de la aplicacion
+creado r1_admin_uno
+creado r1_admin_dos
+
+== el backend (rol de la aplicacion) NO puede crear un administrador
+rechazado: (raised as a result of Query-invoked autoflush; consider using a session.no_autoflush block if this flush is occurring prematurely)
+
+== claves de firma (privadas cifradas, fuera del backend) y registro de las publicas
+Clave creada: uno.pem
+Clave creada: dos.pem
+Clave creada: anchor.pem
+Clave de firma registrada: 431d8b7c-5fbb-46f1-9b44-69a84f328a4f
+Clave de firma registrada: 09a29c13-3380-4b7d-904a-f284b56d93bc
+el backend monta las claves?: 0
+el backend tiene el secreto de la tesoreria?: NO
+
+== solicitud creada por la aplicacion web (rol vc_app)
+solicitud 8ad5f179-c25a-4112-a010-d161dfb1185e · saldo 10000/0/0
+
+== firma 1 (solicitante)
+Firmada. Falta la firma de la otra persona.
+saldo 10000/0/0
+
+== frase de paso equivocada
+
+saldo 10000/0/0
+
+== firma sin confirmar (no escribe la frase de confirmacion)
+
+saldo 10000/0/0
+
+== firma 2 (otro administrador): ejecuta
+Firmada y EJECUTADA.
+saldo 10250/0/0
+
+== puntos de control y ancla firmada
+Punto de control 1 creado con 6342 flujo(s).
+Ancla creada: anchor-000001.json. Cópiala (y anchor.pub) a un sitio fuera de este equipo.
+Anclas: OK
+-- verify-guards
+Protecciones: OK
+-- verify-ledger
+Monederos: 4024 · transacciones: 8262 · entradas: 18766
+Aviso: 90 ajuste(s) o reversión(es) anteriores a R1 no tienen firmas (lista cerrada).
+Ledger: OK
+-- verify-rounds
+Rondas: 2008
+Rondas: OK
+-- verify-audit
+Puntos de control: OK (1)
+
+== ALTERACION simulada: el superusuario apaga protecciones y mete un premio sin partida y borra auditoria
+con las protecciones puestas, rechazado: integridad: un premio exige una partida (la reserva no pertenece a ninguna ronda)
+insertado con la proteccion apagada
+
+== los verificadores lo detectan (se deja ademas la proteccion apagada)
+-- verify-guards
+MAL [proteccion] ledger_transactions.ledger_settlement_requires_game: el disparador no está activo (estado D)
+Protecciones: 1 hallazgo(s)
+[exit=1]
+-- verify-ledger
+Monederos: 4024 · transacciones: 8264 · entradas: 18772
+MAL [premio_sin_partida] wallet:7b044d07-8e85-4da7-a74f-8b76961b347e/01a22e63-b575-7426-b86f-7183c19f7f27: liquidación sin ronda de juego que la respalde
+Aviso: 90 ajuste(s) o reversión(es) anteriores a R1 no tienen firmas (lista cerrada).
+Ledger: 1 hallazgo(s)
+[exit=1]
+-- verify-audit
+Puntos de control: MAL (flujo admin no coincide con el punto de control 1)
+[exit=1]
+-- verify-anchors
+MAL anchor-000001.json: audit admin#2441 fue BORRADO
+Anclas: 1 hallazgo(s)
+
+-- anchor sobre un estado alterado
+

@@ -1,0 +1,43 @@
+﻿semgrep 1.186.0, reglas: p/python p/owasp-top-ten p/typescript p/react p/secrets, metrics=off
+docker :                
+En línea: 1 Carácter: 475
++ ... c8f1'; $o = docker run --rm -v "${PWD}:/src:ro" -w /src $img semgrep  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (               :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 93 files tracked by git with 602 Code rules:
+                                                                                                                       
+ 
+  Language      Rules   Files          Origin      Rules                                                               
+ 
+ ─────────────────────────────        ───────────────────                                                              
+ 
+  <multilang>      40      93          Community     602                                                               
+ 
+  python          151      61                                                                                          
+ 
+  ts               74      29                                                                                          
+ 
+                                                                                                                       
+ 
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 0 (0 blocking)
+ • Rules run: 265
+ • Targets scanned: 93
+ • Parsed lines: ~100.0%
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 265 rules on 93 files: 0 findings.
+(need more rules? `semgrep login` for additional free Semgrep Registry rules)
+
+

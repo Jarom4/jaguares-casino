@@ -1,0 +1,6 @@
+3,000,000 rondas con el generador de producción (simulación de contraste)
+RTP                        observado 0.960306 · exacto 0.960004 · desviación +0.19 errores estándar
+paga algo                  observado 0.596893 · exacto 0.596485 · desviación +1.44 errores estándar
+paga más que la apuesta    observado 0.198538 · exacto 0.198589 · desviación -0.22 errores estándar
+bono                       observado 0.026496 · exacto 0.026612 · desviación -1.25 errores estándar
+DENTRO DE LO ESPERADO

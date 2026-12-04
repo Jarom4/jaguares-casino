@@ -1,0 +1,30 @@
+# Palabras comunes (español e inglés) para detectar contraseñas hechas con 1 a 3 palabras previsibles.
+# Una palabra por token; sin acentos. NO es un corpus de contraseñas filtradas: es un diccionario pequeño y local.
+casa perro gato amor vida mundo tiempo cielo luna sol estrella mar playa montana rio bosque fuego agua tierra viento
+rojo azul verde negro blanco amarillo naranja morado rosa gris dorado plata cobre grafito cian
+lunes martes miercoles jueves viernes sabado domingo enero febrero marzo abril mayo junio julio agosto septiembre
+octubre noviembre diciembre primavera verano otono invierno hoy ayer manana tarde noche dia semana mes ano
+uno dos tres cuatro cinco seis siete ocho nueve diez cien mil millon cero primero segundo tercero
+mi tu su mis tus sus nuestro nuestra este esta esto ese esa eso aqui alla ahi
+yo tu el ella nosotros ellos ellas usted ustedes
+contrasena clave secreto segura seguro segurisima password pass passwd pwd login user usuario admin administrador
+bienvenido bienvenida hola adios gracias porfavor por favor para con sin sobre entre desde hasta como cuando donde porque
+quiero quiere puedo puede tengo tiene vamos vamo vivo viva viva vivir amar amo amamos besos abrazo abrazos
+familia mama papa hermano hermana hijo hija abuelo abuela tio tia primo prima amigo amiga novio novia esposo esposa
+juan jose luis carlos jorge miguel pedro pablo diego daniel david manuel ricardo roberto fernando sergio alejandro
+maria ana sofia laura carmen lucia paula andrea patricia monica claudia fernanda gabriela daniela valeria camila
+mexico colima espana argentina colombia chile peru cuba venezuela ecuador guatemala madrid barcelona cdmx guadalajara monterrey
+futbol beisbol basquet tenis boxeo carrera juego juegos gane ganar ganador perder suerte fortuna dinero millonario rico
+casino ruleta blackjack poker baccarat dados tragamonedas plinko crash mines jackpot apuesta apuestas ficha fichas carta cartas mesa bote
+rey reina princesa principe dragon tigre leon lobo oso aguila halcon caballo vaca toro gallo pollo conejo raton mariposa pajaro pez tiburon
+rapido veloz fuerte grande pequeno bonito bonita feliz triste loco loca bueno buena malo mala mejor peor nuevo nueva viejo vieja
+corazon alma espiritu angel diablo dios cristo jesus paz esperanza fe libertad verdad justicia amistad
+musica cancion baile fiesta pelicula libro escuela colegio trabajo oficina ciudad pueblo calle carro coche moto bici avion barco tren
+computadora ordenador telefono celular internet correo pantalla teclado raton llave puerta ventana mesa silla cama
+comida pizza tacos pollo carne arroz frijol frijoles tortilla cafe cerveza tequila vino pastel chocolate dulce
+the and for you your love life world time sun moon star sky blue red green black white gold silver
+password secret admin login welcome hello monkey dragon master shadow sunshine princess football baseball soccer hockey
+super man batman spider iron star wars trust killer hunter ranger thunder freedom summer winter spring autumn
+computer internet secure secure safe lucky luck money rich casino poker jackpot roulette slots game games player play winner win
+mypassword mypass letmein iloveyou ilove loveyou forever always never tonight happy sunny rainy
+michael jessica jennifer michelle andrew thomas robert george martin daniel william matthew joshua amanda ashley nicole

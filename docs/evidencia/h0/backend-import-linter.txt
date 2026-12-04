@@ -1,0 +1,39 @@
+﻿$ lint-imports
+
+ÔòöÔòÉÔòÉÔòùÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔûÂÔòöÔòù ÔòöÔòù      ÔòöÔòùÔùÇÔöÇÔöÇÔöÇÔöÉ
+ÔòÜÔòúÔòáÔòØÔùÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÉ  ÔòöÔòØÔòÜÔòùÔòæÔòæÔöÇÔöÇÔöÇÔöÇÔûÂÔòöÔòØÔòÜÔòù   Ôöé
+ ÔòæÔòæ   ÔòöÔòÉÔòÉÔòªÔòÉÔòÉÔòªÔò®ÔòùÔòöÔòØÔòæÔòæ  ÔòöÔòªÔòÉÔò®ÔòùÔòöÔòØÔòöÔòÉÔòªÔòÉÔòÉÔòù
+ ÔòæÔòæÔòöÔòÉÔòÉÔòúÔòöÔòùÔòæÔòöÔòùÔòæÔòöÔòúÔòæ ÔòæÔòæ ÔòöÔò¼ÔòúÔòöÔòùÔòæÔòæ ÔòæÔöéÔòæÔòöÔòÉÔòØ
+ÔòöÔòúÔòáÔòúÔòæÔòæÔòæÔòÜÔòØÔòæÔòÜÔòØÔòæÔòæÔòæÔòÜÔòùÔòæÔòÜÔòÉÔòØÔòæÔòæÔòæÔòæÔòæÔòÜÔòùÔòæÔòÉÔòúÔòæ
+ÔòÜÔòÉÔòÉÔò®Ôò®Ôò®ÔòúÔòöÔòÉÔò®ÔòÉÔòÉÔò®ÔòØÔòÜÔòÉÔòØÔòÜÔòÉÔòÉÔòÉÔò®Ôò®ÔòØÔòÜÔò®ÔòÉÔò®Ôò®ÔòÉÔò®ÔòØ
+  ÔööÔöÇÔöÇÔûÂÔòæÔòæ                    Ôû▓ 
+      ÔòÜÔòØÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÿ
+
+
+---------
+Contracts
+---------
+
+Analyzed 126 files, 361 dependencies.
+-------------------------------------
+
+core no depende de modulos, api ni db KEPT
+los juegos solo dependen del motor central KEPT
+ningun modulo importa los bots KEPT
+la aplicacion web no puede usar la tesoreria (R1: no ejecuta ajustes) KEPT
+la aplicacion web no importa la pasarela de pagos (solo la llama por HTTP; ella 
+guarda la clave de Stripe) KEPT
+la pasarela de pagos no toca base de datos, billetera, usuarios, auditoria ni 
+API KEPT
+la aplicacion web no usa el sincronizador deportivo (Fase 2: solo vc_sports 
+escribe datos deportivos) KEPT
+el sincronizador deportivo no toca billetera, motor, usuarios, auditoria ni API KEPT
+el historial retirado es de solo lectura (sin billetera, auditoria ni API) KEPT
+el motor de juegos no toca las tablas del ledger ni sus huellas (solo la 
+interfaz de la billetera) KEPT
+el nucleo matematico del motor es puro (sin base de datos, billetera ni API) KEPT
+la billetera no depende del motor de juegos KEPT
+
+Contracts: 12 kept, 0 broken.
+
+[exit=0]

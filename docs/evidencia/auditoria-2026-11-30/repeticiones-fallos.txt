@@ -1,0 +1,10 @@
+intento 1 | test_muchos_monederos_en_paralelo_sin_esperas_cruzadas | 1 passed in 7.95s
+intento 1 | test_varias_personas_contra_bots_a_la_vez_y_cobro_unico | 1 passed in 10.70s
+intento 2 | test_muchos_monederos_en_paralelo_sin_esperas_cruzadas | 1 passed in 7.94s
+intento 2 | test_varias_personas_contra_bots_a_la_vez_y_cobro_unico | 1 passed in 10.51s
+intento 3 | test_muchos_monederos_en_paralelo_sin_esperas_cruzadas | 1 passed in 7.83s
+intento 3 | test_varias_personas_contra_bots_a_la_vez_y_cobro_unico | 1 passed in 9.63s
+intento 4 | test_muchos_monederos_en_paralelo_sin_esperas_cruzadas | 1 passed in 7.57s
+intento 4 | test_varias_personas_contra_bots_a_la_vez_y_cobro_unico | 1 passed in 10.14s
+intento 5 | test_muchos_monederos_en_paralelo_sin_esperas_cruzadas | 1 passed in 8.23s
+intento 5 | test_varias_personas_contra_bots_a_la_vez_y_cobro_unico | 1 passed in 9.86s

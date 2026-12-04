@@ -1,0 +1,80 @@
+﻿docker :                
+En C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\ops\scripts\scan-security.ps1: 52 Carácter: 7
++ $sg = docker run --rm -v "${root}:/src:ro" -w /src $semgrep semgrep s ...
++       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (               :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+               
+ÔöîÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÉ
+Ôöé Scan Status Ôöé
+ÔööÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÿ
+  Scanning 243 files with 602 Code rules:
+                                                                                                                       
+ 
+  Language      Rules   Files          Origin      Rules                                                               
+ 
+ ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ        
+ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ                                                              
+ 
+  <multilang>      40     243          Community     602                                                               
+ 
+  python          151     144                                                                                          
+ 
+  ts               74      94                                                                                          
+ 
+                                                                                                                       
+ 
+                   
+                   
+ÔöîÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÉ
+Ôöé 7 Code Findings Ôöé
+ÔööÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÿ
+                                           
+    backend/app/modules/payments/service.py
+   ÔØ»ÔØ»ÔØ▒ python.sqlalchemy.security.audit.avoid-sqlalchemy-text.avoid-sqlalchemy-text
+          ÔØ░ÔØ░ Blocking ÔØ▒ÔØ▒
+          sqlalchemy.text passes the constructed SQL statement to the database mostly unchanged. This means  
+          that the usual SQL injection protections are not applied and this function is vulnerable to SQL    
+          injection if user input can reach here. Use normal SQLAlchemy operators (such as `or_()`, `and_()`,
+          etc.) to construct SQL.                                                                            
+          Details: https://sg.run/yP1O                                                                       
+                                                                                                             
+           51Ôöå _RECENT = text(_SELECT + "WHERE user_id = :u ORDER BY created_at DESC LIMIT :n")
+            Ôï«Ôöå----------------------------------------
+           52Ôöå _MINE = text(_SELECT + "WHERE id = :i AND user_id = :u")
+            Ôï«Ôöå----------------------------------------
+           53Ôöå _ONE = text(_SELECT + "WHERE id = :i")
+                                         
+    backend/app/modules/sports/service.py
+   ÔØ»ÔØ»ÔØ▒ python.sqlalchemy.security.audit.avoid-sqlalchemy-text.avoid-sqlalchemy-text
+          ÔØ░ÔØ░ Blocking ÔØ▒ÔØ▒
+          sqlalchemy.text passes the constructed SQL statement to the database mostly unchanged. This means  
+          that the usual SQL injection protections are not applied and this function is vulnerable to SQL    
+          injection if user input can reach here. Use normal SQLAlchemy operators (such as `or_()`, `and_()`,
+          etc.) to construct SQL.                                                                            
+          Details: https://sg.run/yP1O                                                                       
+                                                                                                             
+          121Ôöå rows = (await db.execute(text(_EVENTS_SQL.format(extra=extra)), params)).all()
+            Ôï«Ôöå----------------------------------------
+          194Ôöå rows = (await db.execute(text(_TICKETS_SQL.format(where="g.user_id = :u")), {"u": user_id,
+               "limit": limit})).all()                                                                   
+            Ôï«Ôöå----------------------------------------
+          199Ôöå r = (await db.execute(text(_TICKETS_SQL.format(where="g.id = :r")), {"r": round_id,
+               "limit": 1})).one()                                                                
+            Ôï«Ôöå----------------------------------------
+          628Ôöå rows = (await db.execute(text(_SLIPS_SQL.format(where=where)), params)).all()
+
+                
+                
+ÔöîÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÉ
+Ôöé Scan Summary Ôöé
+ÔööÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÿ
+Ô£à Scan completed successfully.
+ ÔÇó Findings: 7 (7 blocking)
+ ÔÇó Rules run: 265
+ ÔÇó Targets scanned: 243
+ ÔÇó Parsed lines: ~100.0%
+ ÔÇó No ignore information available
+Ran 265 rules on 243 files: 7 findings.
+

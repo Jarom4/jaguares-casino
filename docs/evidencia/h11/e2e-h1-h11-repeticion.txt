@@ -1,0 +1,43 @@
+﻿
+Running 23 tests using 1 worker
+
+  Ô£ô   1 [chromium] ÔÇ║ tests/h1.spec.ts:10:3 ÔÇ║ H1 ┬À jugador ÔÇ║ la portada es honesta, responsive y sin violaciones de CSP (2.0s)
+  Ô£ô   2 [chromium] ÔÇ║ tests/h1.spec.ts:23:3 ÔÇ║ H1 ┬À jugador ÔÇ║ registro ÔåÆ correo ÔåÆ verificaci├│n (token en el fragmento, se borra de la URL) (3.0s)
+  Ô£ô   3 [chromium] ÔÇ║ tests/h1.spec.ts:55:3 ÔÇ║ H1 ┬À jugador ÔÇ║ alias malicioso rechazado y sin inyecci├│n de HTML (506ms)
+  Ô£ô   4 [chromium] ÔÇ║ tests/h1.spec.ts:66:3 ÔÇ║ H1 ┬À jugador ÔÇ║ inicio de sesi├│n, cookie segura, perfil, sesiones y cierre (3.1s)
+  Ô£ô   5 [chromium] ÔÇ║ tests/h1.spec.ts:108:3 ÔÇ║ H1 ┬À jugador ÔÇ║ recuperaci├│n de acceso por correo (un solo uso) (3.3s)
+  Ô£ô   6 [chromium] ÔÇ║ tests/h1.spec.ts:127:3 ÔÇ║ H1 ┬À jugador ÔÇ║ cambiar la contrase├▒a desde el perfil (1.7s)
+  Ô£ô   7 [chromium] ÔÇ║ tests/h1.spec.ts:136:3 ÔÇ║ H1 ┬À jugador ÔÇ║ un jugador no puede entrar a la administraci├│n (1.7s)
+  Ô£ô   8 [chromium] ÔÇ║ tests/h1.spec.ts:146:3 ÔÇ║ H1 ┬À jugador ÔÇ║ fuerza bruta: tras varios fallos la interfaz informa el bloqueo (3.5s)
+  Ô£ô   9 [chromium] ÔÇ║ tests/h1.spec.ts:162:3 ÔÇ║ H1 ┬À administrador con segundo factor ÔÇ║ alta obligatoria de TOTP, panel, step-up y verificaci├│n de auditor├¡a (8.2m)
+  Ô£ô  10 [chromium] ÔÇ║ tests/h1.spec.ts:266:3 ÔÇ║ H1 ┬À administrador con llave de seguridad (autenticador virtual de Chromium) ÔÇ║ alta obligatoria con llave, acceso con llave, protecci├│n del ├║ltimo factor y revocaci├│n (18.9s)
+  Ô£ô  11 [chromium] ÔÇ║ tests/h1.spec.ts:340:3 ÔÇ║ H1 ┬À jugador con llave de seguridad opcional ÔÇ║ alta voluntaria desde el perfil y acceso con llave (5.8s)
+  Ô£ô  12 [chromium] ÔÇ║ tests/h1.spec.ts:366:3 ÔÇ║ H2 ┬À billetera y clasificaci├│n ÔÇ║ saldo inicial al verificar el correo, bono con cuenta atr├ís, historial y clasificaci├│n (10.7s)
+  Ô£ô  13 [chromium] ÔÇ║ tests/h1.spec.ts:409:3 ÔÇ║ H2 ┬À billetera y clasificaci├│n ÔÇ║ las llamadas de billetera sin sesi├│n se rechazan y la interfaz exige iniciar sesi├│n (521ms)
+  Ô£ô  14 [chromium] ÔÇ║ tests/h1.spec.ts:418:5 ÔÇ║ H2 ┬À billetera y clasificaci├│n ÔÇ║ en tel├®fono ÔÇ║ la billetera no desborda horizontalmente (3.6s)
+  Ô£ô  15 [chromium] ÔÇ║ tests/h1.spec.ts:439:5 ÔÇ║ H1 ┬À m├│vil ÔÇ║ sin desbordamiento horizontal en / (1.0s)
+  Ô£ô  16 [chromium] ÔÇ║ tests/h1.spec.ts:439:5 ÔÇ║ H1 ┬À m├│vil ÔÇ║ sin desbordamiento horizontal en /entrar (711ms)
+  Ô£ô  17 [chromium] ÔÇ║ tests/h1.spec.ts:439:5 ÔÇ║ H1 ┬À m├│vil ÔÇ║ sin desbordamiento horizontal en /registro (642ms)
+  Ô£ô  18 [chromium] ÔÇ║ tests/h1.spec.ts:447:3 ÔÇ║ H1 ┬À m├│vil ÔÇ║ el men├║ m├│vil abre y navega (795ms)
+  Ô£ô  19 [chromium] ÔÇ║ tests/h11.spec.ts:146:3 ÔÇ║ H11 ┬À multijugador real ÔÇ║ el vest├¡bulo es en tiempo real y tres personas juegan una mano completa sin ver cartas ajenas (2.1m)
+  Ô£ô  20 [chromium] ÔÇ║ tests/h11.spec.ts:265:3 ÔÇ║ H11 ┬À multijugador real ÔÇ║ all-in entre dos personas: se resuelve, se reparte el bote y quien se queda sin fichas se levanta solo (18.1s)
+  Ô£ô  21 [chromium] ÔÇ║ tests/h11.spec.ts:303:3 ÔÇ║ H11 ┬À multijugador real ÔÇ║ cerrar el navegador se ve como desconexi├│n y al volver se recupera asiento, cartas y fichas (41.2s)
+  Ô£ô  22 [chromium] ÔÇ║ tests/h11.spec.ts:339:3 ÔÇ║ H11 ┬À multijugador real ÔÇ║ cerrar sesi├│n corta el canal y otro sitio no puede abrirlo (6.7s)
+  Ô£ô  23 [chromium] ÔÇ║ tests/h11.spec.ts:359:3 ÔÇ║ H11 ┬À multijugador real ÔÇ║ vest├¡bulo y mesa llena caben sin cortes en los diez anchos (2.1m)
+
+  Slow test file: [chromium] ÔÇ║ tests/h1.spec.ts (9.2m)
+  Slow test file: [chromium] ÔÇ║ tests/h11.spec.ts (5.3m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  23 passed (14.6m)
+docker : npm notice
+En C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\ops\scripts\e2e.ps1: 52 Carácter: 1
++ docker run --rm --init --ipc=host --network "container:$caddy" `
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice New major version of npm available! 11.20.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+[exit=0]

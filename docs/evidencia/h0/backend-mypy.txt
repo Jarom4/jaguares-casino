@@ -1,0 +1,4 @@
+﻿$ mypy
+Success: no issues found in 127 source files
+
+[exit=0]

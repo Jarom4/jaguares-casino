@@ -1,0 +1,4 @@
+﻿$ ruff format --check .
+82 files already formatted
+
+[exit=0]

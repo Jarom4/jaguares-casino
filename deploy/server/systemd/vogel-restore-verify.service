@@ -1,0 +1,10 @@
+[Unit]
+Description=Ensayo semanal de restauración del último respaldo
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/vogel-casino
+ExecStart=/bin/bash /opt/vogel-casino/server/restore-verify.sh
+Nice=10

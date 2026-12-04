@@ -1,0 +1,12 @@
+{
+  "name": "vogel-casino-e2e",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pruebas extremo a extremo (Playwright) de VOGEL CASINO. Paquete aparte: no entra en la imagen de la aplicación.",
+  "scripts": { "test": "playwright test" },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.19.2",
+    "typescript": "7.0.2"
+  }
+}

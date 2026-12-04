@@ -1,0 +1,2 @@
+# Ensayo local: certificado de la CA interna de Caddy (el navegador avisará; solo para pruebas).
+tls internal

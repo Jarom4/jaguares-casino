@@ -1,0 +1,12 @@
+﻿docker :  Container vogel-casino-postgres-1 Running 
+En línea: 1 Carácter: 509
++ ... fy-h0.txt; (docker compose --profile tools run --rm maintenance 2>&1  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container voge...gres-1 Running :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container vogel-casino-postgres-1 Waiting 
+ Container vogel-casino-postgres-1 Healthy 
+ Container vogel-casino-maintenance-run-37195d5eddbe Creating 
+ Container vogel-casino-maintenance-run-37195d5eddbe Created 
+Purga completada: 0 sesión(es) y 0 token(s) de correo caducados.

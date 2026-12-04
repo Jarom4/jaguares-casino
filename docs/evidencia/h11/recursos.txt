@@ -1,0 +1,9 @@
+# consumo en reposo, con el reloj de mesas activo y sin jugadores (2026-11-25 19:10)
+vogel-casino-backend-1  CPU=7.26%  Memoria=163.8MiB / 384MiB
+vogel-casino-frontend-1  CPU=0.00%  Memoria=149.5MiB / 384MiB
+vogel-casino-caddy-1  CPU=0.01%  Memoria=37.08MiB / 128MiB
+vogel-casino-postgres-1  CPU=2.71%  Memoria=211MiB / 512MiB
+vogel-casino-mailpit-1  CPU=0.01%  Memoria=31.67MiB / 128MiB
+vogel-casino-redis-1  CPU=0.37%  Memoria=20.24MiB / 192MiB
+# conexiones a PostgreSQL de la aplicación
+8

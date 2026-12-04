@@ -1,0 +1,7 @@
+intento 1 | h10.spec.ts:345 | exit=1 |  1 failed  |  TypeError: Cannot read properties of undefined (reading 'close') Error Context: ../results/artefactos/h10-H10-┬À-Crash-cuenta-atr-3f077-eloj-del-navegador-alterado-chromium/error-context.md 
+intento 1 | h10b.spec.ts:388 | exit=1 |  1 failed  |  Error: expect(received).toBe(expected) // Object.is equality Expected: "holding" Received: "landing" 
+intento 2 | h10.spec.ts:345 | exit=0 |  1 passed (59.1s)  | 
+intento 2 | h10b.spec.ts:388 | exit=1 |  1 failed  |  Error: expect(received).toBe(expected) // Object.is equality Expected: "holding" Received: "landing" 
+intento 3 | h10.spec.ts:345 | exit=0 |  1 passed (40.7s)  | 
+intento 3 | h10b.spec.ts:388 | exit=0 |  1 passed (7.2s)  | 
+intento 1 | h1.spec.ts:162 | exit=1 |  1 failed  |  Test timeout of 600000ms exceeded. Error: locator.click: Test timeout of 600000ms exceeded. Error Context: ../results/artefactos/h1-H1-┬À-administrador-con--cbb5b-y-verificaci├│n-de-auditor├

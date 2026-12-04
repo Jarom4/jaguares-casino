@@ -1,0 +1,19 @@
+[PASA ] sha256 del respaldo = manifiesto  459e68b5ab7f41ac
+[PASA ] el archivo se puede leer (pg_restore --list)  
+[PASA ] pg_restore termino sin errores  
+[PASA ] restaurado.users = manifiesto  20
+[PASA ] restaurado.wallets = manifiesto  20
+[PASA ] restaurado.ledger_transactions = manifiesto  24
+[PASA ] restaurado.ledger_entries = manifiesto  48
+[PASA ] restaurado.audit_log = manifiesto  629
+[PASA ] restaurado.audit_checkpoints = manifiesto  0
+[PASA ] restaurado.ledger_sum = manifiesto  0
+[PASA ] restaurado.ledger_digest = manifiesto  548dc9cfbdad0f2ef6f05f7206b9dc09
+[PASA ] restaurado.wallets_digest = manifiesto  511d60b90a1e9ac0bb18cc8ec073829d
+[PASA ] restaurado.audit_digest = manifiesto  44e663d014dbf9f5d94fb17f67e9fe96
+[PASA ] la suma de todas las entradas es 0  
+[PASA ] verify-ledger sobre la copia restaurada  
+[PASA ] verify-audit sobre la copia restaurada  
+[PASA ] prueba negativa: verify-ledger DETECTA un saldo alterado en la copia  
+[PASA ] la base ORIGINAL no cambio durante la restauracion  
+RESTAURACION VERIFICADA: sin movimientos perdidos ni duplicados.

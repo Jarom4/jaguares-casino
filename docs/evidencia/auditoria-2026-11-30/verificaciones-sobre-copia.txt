@@ -1,0 +1,11 @@
+== verify-ledger (copia restaurada de la base de desarrollo)
+Monederos: 4024 · transacciones: 8257 · entradas: 18756
+Ledger: OK
+(lineas OK de cadenas: 0) [exit=0]
+== verify-rounds (copia restaurada de la base de desarrollo)
+Rondas: 2006
+Rondas: OK
+(lineas OK de cadenas: 0) [exit=0]
+== verify-audit (copia restaurada de la base de desarrollo)
+Puntos de control: OK
+(lineas OK de cadenas: 6340) [exit=0]

@@ -1,0 +1,15 @@
+# Dependencias de EJECUCIÓN (H1: usuarios y autenticación). Cada una está justificada en docs/13.
+# El bloqueo con hashes está en requirements.txt (generado en un contenedor Linux/Alpine, ver ops/scripts/lock-deps.sh).
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic-settings
+asyncpg==0.32.0
+redis==8.2.0
+sqlalchemy[asyncio]==2.1.9
+alembic==1.20.1
+argon2-cffi==25.1.0
+pyotp==2.12.1
+cryptography
+email-validator
+webauthn==3.0.1
+segno

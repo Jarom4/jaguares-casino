@@ -1,0 +1,2 @@
+
+RESULTADO: todas las comprobaciones pasaron (105).

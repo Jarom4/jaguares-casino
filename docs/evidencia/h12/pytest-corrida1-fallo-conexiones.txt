@@ -1,0 +1,32 @@
+maker = async_sessionmaker(class_='AsyncSession', bind=<sqlalchemy.ext.asyncio.engine.AsyncEngine object at 0x735b815df890>, autoflush=True, expire_on_commit=False)
+
+    async def test_muchos_monederos_en_paralelo_sin_esperas_cruzadas(maker: async_sessionmaker[AsyncSession]) -> None:
+        users = [await make_user() for _ in range(40)]
+    
+        async def worker(u: uuid.UUID) -> None:
+            for _ in range(5):
+                await execute(adjust(u, 10), maker=maker)
+    
+        results = await together([lambda u=u: worker(u) for u in users])  # type: ignore[misc]
+>       assert not [r for r in results if isinstance(r, Exception)], results[:3]
+E       AssertionError: [None, None, None]
+E       assert not [DBAPIError('(sqlalchemy.dialects.postgresql.asyncpg.Error) remaining connection slots are reserved for roles with the SUPERUSER attribute')]
+
+tests/integration/test_ledger_concurrency.py:236: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+{"ts": "2026-11-29T19:33:51.817+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: DELETE http://mailpit:8025/mailpit/api/v1/messages \"HTTP/1.1 200 OK\""}
+------------------------------ Captured log setup ------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: DELETE http://mailpit:8025/mailpit/api/v1/messages "HTTP/1.1 200 OK"
+=============================== warnings summary ===============================
+../opt/venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /opt/venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_ledger_concurrency.py::test_muchos_monederos_en_paralelo_sin_esperas_cruzadas
+1 failed, 1950 passed, 1 warning in 998.54s (0:16:38)
+
+
+
+[exited with code 0]

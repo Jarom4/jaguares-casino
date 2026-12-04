@@ -1,0 +1,10 @@
+# Configuración de gitleaks de VOGEL CASINO. Se usan TODAS las reglas por defecto; solo hay una excepción, acotada.
+title = "VOGEL CASINO"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Contraseñas FALSAS escritas a propósito como datos de las pruebas automatizadas (no son secretos reales)"
+targetRules = ["generic-api-key"]
+paths = ['''^backend/tests/''', '''^frontend/e2e/tests/''']

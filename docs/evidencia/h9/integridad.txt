@@ -1,0 +1,53 @@
+=== verify-ledger
+Monederos: 1326 · transacciones: 3242 · entradas: 7248
+Ledger: OK
+exit=0
+=== verify-rounds
+Rondas: 896
+MAL [ronda_abierta] round:a157bbc2-d6ad-5a1a-91ab-8c9afdca99a5: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:51d13960-c507-568b-a32e-54173c9a7a2b: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:8ecab3fa-8119-5e03-a18b-60674f2c4624: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:da289707-78e3-5370-9146-cb4fb3f78a94: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:b573725f-e844-5d7c-b318-2ce8a60b6884: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:2b0e5d9b-66b8-5453-9f84-ee8465f28e31: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:28f8f2d1-0a9f-5471-8f5c-f8ffc7741d65: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:d07e29eb-2f43-509b-b8a3-78159639f904: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:0c0f0c56-045a-557d-8066-0dc55d1866f5: ronda en RESERVED con la reserva abierta mas alla del plazo
+Rondas: 9 hallazgo(s)
+exit=1
+=== recover-rounds
+Recuperadas: 0 reembolsadas, 0 fallidas, 0 omitidas, 16 partidas por pasos completadas (nunca se reembolsan).
+exit=0
+=== verify-rounds
+Rondas: 896
+Rondas: OK
+exit=0
+=== verify-ledger
+Monederos: 1326 · transacciones: 3258 · entradas: 7302
+Ledger: OK
+exit=0
+=== verify-audit
+exit=0 · líneas MAL: 0
+Puntos de control: OK
+=== SQL
+                                   comprobacion                                    | valor 
+-----------------------------------------------------------------------------------+-------
+ reservas cerradas dos veces (debe ser 0)                                          |     0
+ billeteras de jugador con saldo negativo (debe ser 0)                             |     0
+ asientos usados por mas de una solicitud (debe ser 0)                             |     0
+ solicitudes decididas por quien las creo, salvo cancelar (debe ser 0)             |     0
+ ejecutadas sin asiento o sin ejecutar con asiento (debe ser 0)                    |     0
+ ajustes o reversiones desde la 0009 sin solicitud ejecutada (debe ser 0)          |     0
+ disparador de pruebas en la base de desarrollo (debe ser 0)                       |     0
+ disparador de doble aprobacion habilitado (debe ser 1)                            |     1
+ mesas de poker liquidadas                                                         |    51
+ solicitudes de ajuste ejecutadas                                                  |    28
+ administradores e2e todavia activos (debe ser 0)                                  |     0
+ slots: pago distinto de (apuesta/20) x unidades (debe ser 0)                      |     0
+ slots: apuesta no multiplo de 20 o fuera de limites (debe ser 0)                  |     0
+ slots: giros gratis guardados distintos de los que dan los bonos (debe ser 0)     |     0
+ slots: ronda liquidada sin exactamente una reserva y una liquidacion (debe ser 0) |     0
+ slots: rondas liquidadas sin traza del generador (debe ser 0)                     |     0
+ slots: rondas liquidadas en la base de desarrollo                                 |    35
+(17 rows)
+

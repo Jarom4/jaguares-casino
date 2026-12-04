@@ -1,0 +1,7 @@
+OK     ruff-check
+OK     ruff-format
+OK     mypy
+OK     import-linter
+OK     bandit
+OK     pip-audit
+Todas las comprobaciones del backend pasaron.

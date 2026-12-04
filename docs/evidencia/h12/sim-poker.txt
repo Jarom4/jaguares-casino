@@ -1,0 +1,1 @@
+OK  poker: 60,000 rondas, 7 comprobaciones, 0 fallan, 378.49 s  huella 6e89aa2a101a6482

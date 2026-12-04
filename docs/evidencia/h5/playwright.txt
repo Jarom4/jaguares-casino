@@ -1,0 +1,49 @@
+
+Running 33 tests using 1 worker
+
+  ✓   1 [chromium] › tests/h1.spec.ts:10:3 › H1 · jugador › la portada es honesta, responsive y sin violaciones de CSP (790ms)
+  ✓   2 [chromium] › tests/h1.spec.ts:23:3 › H1 · jugador › registro → correo → verificación (token en el fragmento, se borra de la URL) (2.0s)
+  ✓   3 [chromium] › tests/h1.spec.ts:55:3 › H1 · jugador › alias malicioso rechazado y sin inyección de HTML (555ms)
+  ✓   4 [chromium] › tests/h1.spec.ts:66:3 › H1 · jugador › inicio de sesión, cookie segura, perfil, sesiones y cierre (2.5s)
+  ✓   5 [chromium] › tests/h1.spec.ts:108:3 › H1 · jugador › recuperación de acceso por correo (un solo uso) (1.7s)
+  ✓   6 [chromium] › tests/h1.spec.ts:127:3 › H1 · jugador › cambiar la contraseña desde el perfil (873ms)
+  ✓   7 [chromium] › tests/h1.spec.ts:136:3 › H1 · jugador › un jugador no puede entrar a la administración (851ms)
+  ✓   8 [chromium] › tests/h1.spec.ts:146:3 › H1 · jugador › fuerza bruta: tras varios fallos la interfaz informa el bloqueo (2.0s)
+  ✓   9 [chromium] › tests/h1.spec.ts:162:3 › H1 · administrador con segundo factor › alta obligatoria de TOTP, panel, step-up y verificación de auditoría (14.5s)
+  ✓  10 [chromium] › tests/h1.spec.ts:263:3 › H1 · administrador con llave de seguridad (autenticador virtual de Chromium) › alta obligatoria con llave, acceso con llave, protección del último factor y revocación (4.8s)
+  ✓  11 [chromium] › tests/h1.spec.ts:337:3 › H1 · jugador con llave de seguridad opcional › alta voluntaria desde el perfil y acceso con llave (2.9s)
+  ✓  12 [chromium] › tests/h1.spec.ts:363:3 › H2 · billetera y clasificación › saldo inicial al verificar el correo, bono con cuenta atrás, historial y clasificación (2.6s)
+  ✓  13 [chromium] › tests/h1.spec.ts:406:3 › H2 · billetera y clasificación › las llamadas de billetera sin sesión se rechazan y la interfaz exige iniciar sesión (260ms)
+  ✓  14 [chromium] › tests/h1.spec.ts:415:5 › H2 · billetera y clasificación › en teléfono › la billetera no desborda horizontalmente (1.7s)
+  ✓  15 [chromium] › tests/h1.spec.ts:436:5 › H1 · móvil › sin desbordamiento horizontal en / (330ms)
+  ✓  16 [chromium] › tests/h1.spec.ts:436:5 › H1 · móvil › sin desbordamiento horizontal en /entrar (273ms)
+  ✓  17 [chromium] › tests/h1.spec.ts:436:5 › H1 · móvil › sin desbordamiento horizontal en /registro (331ms)
+  ✓  18 [chromium] › tests/h1.spec.ts:444:3 › H1 · móvil › el menú móvil abre y navega (450ms)
+  ✓  19 [chromium] › tests/h4.spec.ts:79:3 › H4 · Dados (animaciones activas) › jugar de punta a punta: se agitan sin valor, ruedan al llegar el resultado del servidor y todo coincide (6.3s)
+  ✓  20 [chromium] › tests/h4.spec.ts:159:3 › H4 · Dados (animaciones activas) › el compromiso se ve ANTES de jugar y al revelar la semilla la ronda se verifica de forma independiente (6.3s)
+  ✓  21 [chromium] › tests/h4.spec.ts:197:3 › H4 · Dados (movimiento reducido del sistema) › con movimiento reducido el resultado aparece de inmediato y coincide con el servidor (1.6s)
+  ✓  22 [chromium] › tests/h4.spec.ts:216:3 › H4 · Dados (validaciones, doble clic y seguridad) › selecciones y montos inválidos no se pueden lanzar; el doble clic es UNA sola apuesta (2.4s)
+  ✓  23 [chromium] › tests/h4.spec.ts:254:3 › H4 · Dados (validaciones, doble clic y seguridad) › las reglas se abren con tablas, y el navegador no puede forzar resultados ni pagos (1.3s)
+  ✓  24 [chromium] › tests/h4.spec.ts:300:3 › H4 · Dados (validaciones, doble clic y seguridad) › saldo insuficiente (50 créditos): la interfaz lo impide y el servidor también (1.6s)
+  ✓  25 [chromium] › tests/h4.spec.ts:328:3 › H4 · Dados en teléfono › la mesa cabe en la pantalla, se puede apostar y no hay desbordamiento (4.3s)
+  ✓  26 [chromium] › tests/h5.spec.ts:62:3 › H5 · Blackjack › partida completa: reparto, carta oculta, resultado, saldo e historial (2.2s)
+  ✓  27 [chromium] › tests/h5.spec.ts:98:3 › H5 · Blackjack › todas las decisiones: pedir, doblar y plantarse con apuestas reservadas (3.2s)
+  ✓  28 [chromium] › tests/h5.spec.ts:133:3 › H5 · Blackjack › dividir parejas: hasta varias manos, apuesta adicional y pago por mano (14.2s)
+  ✓  29 [chromium] › tests/h5.spec.ts:168:3 › H5 · Blackjack › recuperación: recargar a media partida conserva la mano sin cobrar dos veces (1.8s)
+  ✓  30 [chromium] › tests/h5.spec.ts:193:3 › H5 · Blackjack › pérdida de conexión: reintento seguro sin duplicar decisiones (2.1s)
+  ✓  31 [chromium] › tests/h5.spec.ts:213:3 › H5 · Blackjack › verificación: revelar la semilla marca la partida como verificable y muestra la prueba (1.9s)
+  ✓  32 [chromium] › tests/h5.spec.ts:227:3 › H5 · Blackjack › reglas y pagos accesibles; navegación y portada (1.4s)
+  ✓  33 [chromium] › tests/h5.spec.ts:240:3 › H5 · Blackjack › móvil y movimiento reducido: la mesa es utilizable sin desbordar (1.5s)
+
+  33 passed (1.6m)
+docker : npm notice
+En C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\ops\scripts\e2e.ps1: 48 Car�cter: 1
++ docker run --rm --init --ipc=host --network "container:$caddy" `
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice New major version of npm available! 11.20.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

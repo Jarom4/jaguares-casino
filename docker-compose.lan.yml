@@ -1,0 +1,25 @@
+# MODO DE RED LOCAL (opcional). NO se carga con `docker compose up`: solo con ops/scripts/lan-start.ps1, que detecta la IP
+# privada, comprueba la red, prepara el certificado y define LAN_IP. Volver a `docker compose up -d` lo apaga.
+# Solo Caddy publica un puerto más, y ÚNICAMENTE en la IP privada indicada (nunca 0.0.0.0, nunca IPv6).
+services:
+  caddy:
+    environment:
+      LAN_IP: ${LAN_IP:?falta LAN_IP, usa ops/scripts/lan-start.ps1}
+    ports:
+      - "${LAN_IP:?falta LAN_IP}:8443:8444"
+    volumes:
+      - ./ops/caddy/lan/lan.caddy:/etc/caddy/extra/lan.caddy:ro
+      - ./secrets/lan/vogel-casino-ca.crt:/srv/ca/vogel-casino-ca.crt:ro # solo la parte pública, para el teléfono
+    secrets:
+      - lan_tls_cert
+      - lan_tls_key
+
+  backend:
+    environment:
+      LAN_ORIGIN: https://${LAN_IP:?falta LAN_IP}:8443
+
+secrets:
+  lan_tls_cert:
+    file: ./secrets/lan/server.crt
+  lan_tls_key:
+    file: ./secrets/lan/server.key

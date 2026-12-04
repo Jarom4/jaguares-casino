@@ -1,0 +1,18 @@
+﻿    + FullyQualifiedErrorId : NativeCommandError
+#10 43.52 added 49 packages in 43s
+#13 [build 5/5] RUN npm run typecheck && npm run build
+#13 1.537 > vogel-casino-frontend@0.0.0 typecheck
+#13 1.537 > tsc --noEmit
+#13 2.101 > next build
+#13 2.784 ▲ Next.js 16.4.6 (Turbopack)
+#13 6.398 ✓ Compiled successfully in 3.4s
+#13 6.403   Running TypeScript ...
+#13 6.418   We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+#13 6.961   Finished TypeScript in 558ms ...
+#13 7.712   Generating static pages using 4 workers (0/3) ...
+#13 8.515 ✓ Generating static pages using 4 workers (3/3) in 804ms
+#13 8.523   Finalizing page optimization ...
+#13 8.769 Route (app)
+#13 8.769 ┌ ○ /
+#13 8.769 └ ○ /_not-found
+#13 8.769 ○  (Static)  prerendered as static content

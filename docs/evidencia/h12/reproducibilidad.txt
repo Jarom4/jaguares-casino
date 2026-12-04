@@ -1,0 +1,11 @@
+# Misma semilla (vogel-h12-2026), dos corridas completas en contenedores distintos
+dice       1a=8394bb594fde19f9  2a=8394bb594fde19f9  IGUAL
+roulette   1a=5c41d1c4ecb67a1a  2a=5c41d1c4ecb67a1a  IGUAL
+baccarat   1a=102eb92fc22b1e95  2a=102eb92fc22b1e95  IGUAL
+blackjack  1a=753bd9274d9fb142  2a=753bd9274d9fb142  IGUAL
+slots      1a=ee6388a33ed81601  2a=ee6388a33ed81601  IGUAL
+plinko     1a=6dc31672084d9d5b  2a=6dc31672084d9d5b  IGUAL
+mines      1a=b6d4b63d52fad62a  2a=b6d4b63d52fad62a  IGUAL
+crash      1a=17370b3ead54fd59  2a=17370b3ead54fd59  IGUAL
+poker      1a=6e89aa2a101a6482  2a=6e89aa2a101a6482  IGUAL
+huellas iguales: 9 de 9

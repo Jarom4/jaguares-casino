@@ -1,0 +1,5 @@
+# Solo cuando hay un proveedor SMTP real (SMTP_HOST distinto de mailpit): el backend necesita salida a Internet para
+# entregar el correo. install.sh / deploy.ps1 añaden este archivo a COMPOSE_FILE en .env automáticamente.
+services:
+  backend:
+    networks: [app, data, mail, egress]

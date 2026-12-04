@@ -1,0 +1,1 @@
+analitico: RTP 629148128477/655360000000 | igual a la constante: True | varianza igual: True | lineas 6780551/10240000 | bono 11853/160000 | gratis 146642976477/655360000000

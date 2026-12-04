@@ -1,0 +1,24 @@
+Rol vc_maintenance listo (privilegios mÇðnimos; los concede la migraciÇün 0002).
+Rol vc_ledger_definer listo (NOLOGIN; privilegios minimos que concede la migracion 0003).
+Base de pruebas vogel_casino_test lista.
+docker :  Container vogel-casino-redis-1 Running 
+En C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\ops\scripts\test-backend.ps1: 22 Car cter: 8
++ $out = docker compose --profile tools run --rm tests @cmd 2>&1 | Out- ...
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container vogel-casino-redis-1 Running :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container vogel-casino-mailpit-1 Running 
+ Container vogel-casino-postgres-1 Running 
+ Container vogel-casino-mailpit-1 Waiting 
+ Container vogel-casino-postgres-1 Waiting 
+ Container vogel-casino-redis-1 Waiting 
+ Container vogel-casino-mailpit-1 Healthy 
+ Container vogel-casino-redis-1 Healthy 
+ Container vogel-casino-postgres-1 Healthy 
+ Container vogel-casino-tests-run-93d7b4d1bc0f Creating 
+ Container vogel-casino-tests-run-93d7b4d1bc0f Created 
+........................................................................ [ 94%]
+....                                                                     [100%]
+76 passed in 48.84s
+

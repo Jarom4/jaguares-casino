@@ -1,0 +1,726 @@
+Rol vc_maintenance listo (privilegios mnimos; los concede la migracin 0002).
+Rol vc_ledger_definer listo (NOLOGIN; privilegios minimos que concede la migracion 0003).
+Base de pruebas vogel_casino_test lista.
+docker :  Container vcaudit-redis-1 Running 
+En C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\ops\scripts\test-backend.ps1: 22 Carcter: 8
++ $out = docker compose --profile tools run --rm tests @cmd 2>&1 | Out- ...
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container vcaudit-redis-1 Running :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container vcaudit-mailpit-1 Running 
+ Container vcaudit-postgres-1 Running 
+ Container vcaudit-mailpit-1 Waiting 
+ Container vcaudit-postgres-1 Waiting 
+ Container vcaudit-redis-1 Waiting 
+ Container vcaudit-redis-1 Healthy 
+ Container vcaudit-mailpit-1 Healthy 
+ Container vcaudit-postgres-1 Healthy 
+ Container vcaudit-tests-run-a20af3094fe1 Creating 
+ Container vcaudit-tests-run-a20af3094fe1 Created 
+........................................................................ [  3%]
+........................................................................ [  7%]
+........................................................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 18%]
+...................................................F.................... [ 22%]
+.......F................................................................ [ 25%]
+........................................................................ [ 29%]
+..............................
+MEDICION_MESAS {"conexiones": 18, "mesas": 3, "jugadas": 72, "segundos": 7.64, "api_ms_mediana": 118.4, "todos_sincronizados_ms_mediana": 120.2, "todos_sincronizados_ms_p95": 217.6, "todos_sincronizados_ms_max": 237.7, "mensajes_enviados": 438, "bytes_por_mensaje_medio": 3929, "mensaje_mas_grande_bytes": 5077}
+.......................................... [ 33%]
+........................................................................ [ 36%]
+........................................................................ [ 40%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+........................................................................ [ 51%]
+........................................................................ [ 55%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+........................................................................ [ 66%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+........................................................................ [ 77%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 88%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 99%]
+.......                                                                  [100%]
+=================================== FAILURES ===================================
+___________ test_varias_personas_contra_bots_a_la_vez_y_cobro_unico ____________
+
+client = <httpx.AsyncClient object at 0x77653177d6d0>
+make_client = <function make_client.<locals>._make at 0x77653019f060>
+
+    async def test_varias_personas_contra_bots_a_la_vez_y_cobro_unico(client: httpx.AsyncClient, make_client) -> None:
+        clients = [make_client() for _ in range(6)]
+        people = [await ready(c) for c in clients]
+    
+        async def session(c: httpx.AsyncClient, p: dict[str, Any], seed: int) -> int:
+            t = (await sit(c, p, 1_000, **EXPERT)).json()
+            t = await play_hands(c, p, t, 5, random.Random(seed))
+            if t["phase"] != "closed":
+                replies = await asyncio.gather(*[post(c, p, f"tables/{t['id']}/leave") for _ in range(5)])
+                assert all(r.status_code == 200 for r in replies), [r.text for r in replies]
+                assert len({r.json()["cash_out"] for r in replies}) == 1
+                t = replies[0].json()
+            return int(t["net"])
+    
+>       nets = await asyncio.gather(*[session(c, p, i) for i, (c, p) in enumerate(zip(clients, people, strict=True))])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/test_h12_bots_api.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+c = <httpx.AsyncClient object at 0x776530765250>
+p = {'email': 'u.7442c5829f@example.com', 'alias': 'jugador3d18a95c', 'csrf': {'X-CSRF-Token': 'a19c7907ff71b663678c9f72d07ef7306785309715abbe4c2106f9b64dde37b4'}, 'uid': UUID('824dee59-a837-44fd-8ca8-65209038c46a')}
+seed = 2
+
+    async def session(c: httpx.AsyncClient, p: dict[str, Any], seed: int) -> int:
+        t = (await sit(c, p, 1_000, **EXPERT)).json()
+        t = await play_hands(c, p, t, 5, random.Random(seed))
+        if t["phase"] != "closed":
+            replies = await asyncio.gather(*[post(c, p, f"tables/{t['id']}/leave") for _ in range(5)])
+>           assert all(r.status_code == 200 for r in replies), [r.text for r in replies]
+E           AssertionError: ['{"error":{"code":"service_busy","message":"El servidor está ocupado. Reintenta con la misma clave en un instante.","...a6d24b08611bafc29a4a2822780b3ab83444683","nonce":0,"seed_revealed":false},"created_at":"2026-11-30T18:10:24.138485Z"}']
+E           assert False
+E            +  where False = all(<generator object test_varias_personas_contra_bots_a_la_vez_y_cobro_unico.<locals>.session.<locals>.<genexpr> at 0x7765319d4d40>)
+
+tests/integration/test_h12_bots_api.py:119: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+{"ts": "2026-11-30T18:10:22.447+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: DELETE http://mailpit:8025/mailpit/api/v1/messages \"HTTP/1.1 200 OK\""}
+------------------------------ Captured log setup ------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: DELETE http://mailpit:8025/mailpit/api/v1/messages "HTTP/1.1 200 OK"
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-11-30T18:10:22.799+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "b03a55b6153a420a9fe735e4a9b1bf24", "event": "http", "path": "/api/v1/auth/register", "status": 202, "duration_ms": 102.8}
+{"ts": "2026-11-30T18:10:22.800+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/auth/register \"HTTP/1.1 202 Accepted\""}
+{"ts": "2026-11-30T18:10:22.818+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://mailpit:8025/mailpit/api/v1/search?query=to%3A%22u.76efeb8e8e%40example.com%22 \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:22.826+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://mailpit:8025/mailpit/api/v1/message/6rVrj5Jkh1AIwajYGDjLds \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:22.883+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "818e430b0dbc4243a5cab9ce8e7ac32f", "event": "http", "path": "/api/v1/auth/verify-email", "status": 200, "duration_ms": 55.8}
+{"ts": "2026-11-30T18:10:22.884+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/auth/verify-email \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:22.933+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "6583274183eb42708b53aca6b6c8b459", "event": "http", "path": "/api/v1/auth/login", "status": 200, "duration_ms": 48.3}
+{"ts": "2026-11-30T18:10:22.933+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/auth/login \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:23.025+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "589e8d1c0e07430f94b296c76af91566", "event": "http", "path": "/api/v1/auth/register", "status": 202, "duration_ms": 56.4}
+{"ts": "2026-11-30T18:10:23.025+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/auth/register \"HTTP/1.1 202 Accepted\""}
+{"ts": "2026-11-30T18:10:23.038+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://mailpit:8025/mailpit/api/v1/search?query=to%3A%22u.deb9af7612%40example.com%22 \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:23.041+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://mailpit:8025/mailpit/api/v1/message/4OYVkA0JisJNYToQelH26o \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:23.069+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "9310c5f967674527a1e0ef9b8240e04f", "event": "http", "path": "/api/v1/auth/verify-email", "status": 200, "duration_ms": 26.5}
+{"ts": "2026-11-30T18:10:23.070+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/auth/verify-email \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:23.114+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "9278b67848094129823ab8223717f8db", "event": "http", "path": "/api/v1/auth/login", "status": 200, "duration_ms": 44.1}
+{"ts": "2026-11-30T18:10:23.115+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/auth/login \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:23.210+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "bd1799984dad42c08bb7373714cc1096", "event": "http", "path": "/api/v1/auth/register", "status": 202, "duration_ms": 56.8}
+{"ts": "2026-11-30T18:10:23.211+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/auth/register \"HTTP/1.1 202 Accepted\""}
+{"ts": "2026-11-30T18:10:23.222+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://mailpit:8025/mailpit/api/v1/search?query=to%3A%22u.7442c5829f%40example.com%22 \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:23.225+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://mailpit:8025/mailpit/api/v1/message/5uJqqUffMGRIQjHYpP0EbB \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:23.250+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "60b8ddb58eb14a9a88ad2f72ad79894a", "event": "http", "path": "/api/v1/auth/verify-email", "status": 200, "duration_ms": 24.0}
+{"ts": "2026-11-30T18:10:23.251+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/auth/verify-email \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:23.297+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "aca3d13ee20844a8a70a57c8567966b4", "event": "http", "path": "/api/v1/auth/login", "status": 200, "duration_ms": 45.7}
+{"ts": "2026-11-30T18:10:23.298+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/auth/login \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:23.389+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "e7d564a9be8141e7b3809f0f932b1b63", "event": "http", "path": "/api/v1/auth/register", "status": 202, "duration_ms": 52.1}
+{"ts": "2026-11-30T18:10:23.390+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/auth/register \"HTTP/1.1 202 Accepted\""}
+{"ts": "2026-11-30T18:10:23.404+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://mailpit:8025/mailpit/api/v1/search?query=to%3A%22u.25e3cec1ee%40example.com%22 \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:23.407+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://mailpit:8025/mailpit/api/v1/message/5ofZ7kEdx2ECoBk2l1bPnj \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:23.437+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "6956eafb8af446bc9baa1d9c9ed0ea34", "event": "http", "path": "/api/v1/auth/verify-email", "status": 200, "duration_ms": 28.3}
+{"ts": "2026-11-30T18:10:23.438+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/auth/verify-email \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:23.490+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "f79adf534e814f3d9e077e6c9b39a902", "event": "http", "path": "/api/v1/auth/login", "status": 200, "duration_ms": 51.3}
+{"ts": "2026-11-30T18:10:23.491+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/auth/login \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:23.589+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "89f456c4a28146ab88bd27226b0c78f6", "event": "http", "path": "/api/v1/auth/register", "status": 202, "duration_ms": 58.8}
+{"ts": "2026-11-30T18:10:23.589+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/auth/register \"HTTP/1.1 202 Accepted\""}
+{"ts": "2026-11-30T18:10:23.601+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://mailpit:8025/mailpit/api/v1/search?query=to%3A%22u.e35d70fe61%40example.com%22 \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:23.604+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://mailpit:8025/mailpit/api/v1/message/2Q03KLQScygaMPNDkpdJVD \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:23.629+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "ede2f81dfd1f4aa9b8246c97dca884bb", "event": "http", "path": "/api/v1/auth/verify-email", "status": 200, "duration_ms": 23.8}
+{"ts": "2026-11-30T18:10:23.629+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/auth/verify-email \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:23.682+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "ab0ada9e3e964a57846c2d94ae5582e0", "event": "http", "path": "/api/v1/auth/login", "status": 200, "duration_ms": 52.2}
+{"ts": "2026-11-30T18:10:23.683+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/auth/login \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:23.826+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "5cbf3b8702a140d8940e5216ad715fa8", "event": "http", "path": "/api/v1/auth/register", "status": 202, "duration_ms": 73.6}
+{"ts": "2026-11-30T18:10:23.826+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/auth/register \"HTTP/1.1 202 Accepted\""}
+{"ts": "2026-11-30T18:10:23.838+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://mailpit:8025/mailpit/api/v1/search?query=to%3A%22u.22659d67f2%40example.com%22 \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:23.841+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://mailpit:8025/mailpit/api/v1/message/37OP7Q7HliI9F6E7982BS9 \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:23.873+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "07f7b66072794dd8a028caeacf0052cc", "event": "http", "path": "/api/v1/auth/verify-email", "status": 200, "duration_ms": 31.2}
+{"ts": "2026-11-30T18:10:23.874+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/auth/verify-email \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:23.933+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "06aa5f18c8364937ab0980364260cb48", "event": "http", "path": "/api/v1/auth/login", "status": 200, "duration_ms": 58.4}
+{"ts": "2026-11-30T18:10:23.934+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/auth/login \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:24.436+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "fe3ed84fd80d4890ab73a6e3d9f4b4c3", "event": "http", "path": "/api/v1/poker/tables", "status": 200, "duration_ms": 493.3}
+{"ts": "2026-11-30T18:10:24.442+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:24.545+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "4c2bb1c3c39146da9c1e4cbcf534b0ac", "event": "http", "path": "/api/v1/poker/tables", "status": 200, "duration_ms": 598.0}
+{"ts": "2026-11-30T18:10:24.547+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "69dd707d1b994ec8aa598932c4abebbd", "event": "http", "path": "/api/v1/poker/tables", "status": 200, "duration_ms": 602.8}
+{"ts": "2026-11-30T18:10:24.550+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "aa27f5d57c3347c59bb7017a3d35d50d", "event": "http", "path": "/api/v1/poker/tables", "status": 200, "duration_ms": 606.7}
+{"ts": "2026-11-30T18:10:24.554+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:24.561+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:24.569+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:24.595+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "80cbd3bf19d9424aa04560b18aef773e", "event": "http", "path": "/api/v1/poker/tables", "status": 200, "duration_ms": 649.9}
+{"ts": "2026-11-30T18:10:24.601+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "ef4873f0323048dfbb989ea21629222d", "event": "http", "path": "/api/v1/poker/tables", "status": 200, "duration_ms": 654.8}
+{"ts": "2026-11-30T18:10:24.611+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:24.622+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:24.872+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "88aaad0b72434c71ba0539ee3ed72fcb", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions", "status": 200, "duration_ms": 429.5}
+{"ts": "2026-11-30T18:10:24.892+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:24.947+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "2734e3439d6d481b9adebdf20f860592", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions", "status": 200, "duration_ms": 383.6}
+{"ts": "2026-11-30T18:10:24.959+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:24.968+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "916bf61d10b04e61aff527f154547af6", "event": "http", "path": "/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions", "status": 200, "duration_ms": 412.1}
+{"ts": "2026-11-30T18:10:24.973+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "c4214d3dd0c247b1ab045f0a61b2e359", "event": "http", "path": "/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions", "status": 200, "duration_ms": 360.1}
+{"ts": "2026-11-30T18:10:24.979+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "26573364956d4a6a90e12e5a2f9f16ec", "event": "http", "path": "/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions", "status": 200, "duration_ms": 407.3}
+{"ts": "2026-11-30T18:10:24.983+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:24.990+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:24.994+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.004+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "3be5dcc490b440608abc3b60c9befae8", "event": "http", "path": "/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions", "status": 200, "duration_ms": 379.5}
+{"ts": "2026-11-30T18:10:25.011+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.082+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "66f51768f60246399beca62d2ec2548f", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/deal", "status": 200, "duration_ms": 189.3}
+{"ts": "2026-11-30T18:10:25.097+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/deal \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.163+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "12c375ab72c84adb8c27a3ff089dc1a7", "event": "http", "path": "/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/deal", "status": 200, "duration_ms": 178.4}
+{"ts": "2026-11-30T18:10:25.169+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "98ef7653514145e79daccd939198fcd9", "event": "http", "path": "/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/deal", "status": 200, "duration_ms": 173.5}
+{"ts": "2026-11-30T18:10:25.175+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/deal \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.177+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/deal \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.195+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "9f0a1b77bb64472aad5b16981a522421", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/deal", "status": 200, "duration_ms": 233.9}
+{"ts": "2026-11-30T18:10:25.204+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/deal \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.213+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "43c4b8d474494a8b99ac99dfa02a0446", "event": "http", "path": "/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions", "status": 200, "duration_ms": 201.4}
+{"ts": "2026-11-30T18:10:25.228+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.231+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "39ea764b561845aeb664a97213ac991d", "event": "http", "path": "/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions", "status": 200, "duration_ms": 239.4}
+{"ts": "2026-11-30T18:10:25.243+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.307+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "e8e12005d2274231847582c511c2436d", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions", "status": 200, "duration_ms": 208.6}
+{"ts": "2026-11-30T18:10:25.316+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.348+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "27bd0c9b09604752a351ee87f67f4782", "event": "http", "path": "/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions", "status": 200, "duration_ms": 163.7}
+{"ts": "2026-11-30T18:10:25.353+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.356+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "6a095a9db5f34df3b515e3d915eea9ed", "event": "http", "path": "/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions", "status": 200, "duration_ms": 180.3}
+{"ts": "2026-11-30T18:10:25.363+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.367+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "39a02e3fe5c44068bb87edf45b9818d7", "event": "http", "path": "/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions", "status": 200, "duration_ms": 138.2}
+{"ts": "2026-11-30T18:10:25.369+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "e98b4f79be5a45ff988374e0e801df3a", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions", "status": 200, "duration_ms": 163.9}
+{"ts": "2026-11-30T18:10:25.373+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.376+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.377+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "2d5d287d7be64898b262cd49cc7e0c8d", "event": "http", "path": "/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions", "status": 200, "duration_ms": 132.8}
+{"ts": "2026-11-30T18:10:25.388+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.489+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "d27c277353864576857d7800dc43c420", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions", "status": 200, "duration_ms": 171.6}
+{"ts": "2026-11-30T18:10:25.492+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "8eab739927ae4ff88ea0ee9b0a943a0e", "event": "http", "path": "/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions", "status": 200, "duration_ms": 137.3}
+{"ts": "2026-11-30T18:10:25.496+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.503+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.515+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "e761649207d14ead99ec34d512f725c2", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/deal", "status": 200, "duration_ms": 137.9}
+{"ts": "2026-11-30T18:10:25.516+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "063ca666a65f49bfbdc94f449410783e", "event": "http", "path": "/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions", "status": 200, "duration_ms": 141.8}
+{"ts": "2026-11-30T18:10:25.520+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/deal \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.523+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.573+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "dcf04bd183f442a980ffda2d44b5580a", "event": "http", "path": "/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions", "status": 200, "duration_ms": 183.6}
+{"ts": "2026-11-30T18:10:25.575+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "c087373734e946ec890d494f2ba104b0", "event": "http", "path": "/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/deal", "status": 200, "duration_ms": 210.5}
+{"ts": "2026-11-30T18:10:25.581+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.587+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/deal \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.662+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "f741d4242c994f8ea8e4a1b52b121268", "event": "http", "path": "/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions", "status": 200, "duration_ms": 157.9}
+{"ts": "2026-11-30T18:10:25.665+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "e3b242f138ba4d1aab2d3a0b8a08d08d", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions", "status": 200, "duration_ms": 168.1}
+{"ts": "2026-11-30T18:10:25.666+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "bea8a6cb937a41b5a1b19d75e5480fb7", "event": "http", "path": "/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/deal", "status": 200, "duration_ms": 141.8}
+{"ts": "2026-11-30T18:10:25.669+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.674+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.676+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/deal \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.738+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "5e8fce32621b49f59f73645353b3110a", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions", "status": 200, "duration_ms": 216.6}
+{"ts": "2026-11-30T18:10:25.745+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.806+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "9623008a799d41999ba5750684be236c", "event": "http", "path": "/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions", "status": 200, "duration_ms": 218.4}
+{"ts": "2026-11-30T18:10:25.810+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "3c1ae42c37474134861a55bac95e411a", "event": "http", "path": "/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions", "status": 200, "duration_ms": 227.0}
+{"ts": "2026-11-30T18:10:25.814+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.819+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.844+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "15c186c1d10945bf91e00c64c9ab7145", "event": "http", "path": "/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/deal", "status": 200, "duration_ms": 173.9}
+{"ts": "2026-11-30T18:10:25.849+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "8ef00700c3064fe4a24fed3c78f3362f", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions", "status": 200, "duration_ms": 174.6}
+{"ts": "2026-11-30T18:10:25.851+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/deal \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.854+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "c140a7a7ba1b46e6a9577b226f83deb7", "event": "http", "path": "/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions", "status": 200, "duration_ms": 177.7}
+{"ts": "2026-11-30T18:10:25.857+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.862+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.892+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "6ccf243524a64f7583e6b7930979da59", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions", "status": 200, "duration_ms": 145.5}
+{"ts": "2026-11-30T18:10:25.899+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.956+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "06f5aea800564d088ad47dbb169648ba", "event": "http", "path": "/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/deal", "status": 200, "duration_ms": 140.9}
+{"ts": "2026-11-30T18:10:25.959+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "f3dc7d1b0d0a44109d0a471034a89a50", "event": "http", "path": "/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/deal", "status": 200, "duration_ms": 139.1}
+{"ts": "2026-11-30T18:10:25.963+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/deal \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.973+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/deal \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:25.993+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "9206459c29274b44a04f5afec3f515b4", "event": "http", "path": "/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions", "status": 200, "duration_ms": 140.5}
+{"ts": "2026-11-30T18:10:26.004+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "16410aecd89b45d68685bc2024a600fe", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/deal", "status": 200, "duration_ms": 146.6}
+{"ts": "2026-11-30T18:10:26.010+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.014+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "30c4bc465ff140329f6c37adacdf402e", "event": "http", "path": "/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/deal", "status": 200, "duration_ms": 151.0}
+{"ts": "2026-11-30T18:10:26.018+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/deal \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.029+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/deal \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.089+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "ec776e7d3f86412589a6f891f7d052be", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions", "status": 200, "duration_ms": 188.6}
+{"ts": "2026-11-30T18:10:26.117+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.210+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "90b7a65479214f14a74ee71542f3ba54", "event": "http", "path": "/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions", "status": 200, "duration_ms": 235.9}
+{"ts": "2026-11-30T18:10:26.220+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.224+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "5a0acf69b4d7417a8608c5675f1b9cc9", "event": "http", "path": "/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions", "status": 200, "duration_ms": 259.7}
+{"ts": "2026-11-30T18:10:26.231+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.234+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "2ade68ffa87e4f6f8992041981aa58b3", "event": "http", "path": "/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions", "status": 200, "duration_ms": 223.1}
+{"ts": "2026-11-30T18:10:26.240+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.256+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "6bc29a6b6d19498394263e76d602754b", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions", "status": 200, "duration_ms": 235.7}
+{"ts": "2026-11-30T18:10:26.263+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.264+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "89549f39efa54eda99f0182b812c72a3", "event": "http", "path": "/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions", "status": 200, "duration_ms": 233.1}
+{"ts": "2026-11-30T18:10:26.277+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.408+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "31b547537f4a45ba8cf1566accfcbe23", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions", "status": 200, "duration_ms": 289.7}
+{"ts": "2026-11-30T18:10:26.423+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.438+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "8876bda0cec74870aac18adb3f07fe0b", "event": "http", "path": "/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions", "status": 200, "duration_ms": 216.2}
+{"ts": "2026-11-30T18:10:26.446+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.447+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "46ad1860713c425dad471a951cfb6031", "event": "http", "path": "/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions", "status": 200, "duration_ms": 205.3}
+{"ts": "2026-11-30T18:10:26.453+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.455+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "bcdc3de4b23549638474c0b0f5dc4f9e", "event": "http", "path": "/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/deal", "status": 200, "duration_ms": 223.0}
+{"ts": "2026-11-30T18:10:26.462+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/deal \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.468+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "9a3e423193094e09b35777cbb6f74f04", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions", "status": 200, "duration_ms": 204.1}
+{"ts": "2026-11-30T18:10:26.472+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "1280513e28a3438a89e419fcf855c574", "event": "http", "path": "/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions", "status": 200, "duration_ms": 193.4}
+{"ts": "2026-11-30T18:10:26.474+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.480+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.569+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "7a256c958668447d81c0a350c86c28df", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/deal", "status": 200, "duration_ms": 145.0}
+{"ts": "2026-11-30T18:10:26.579+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/deal \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.590+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "f90f3550958b48daa13c4c0e7180276a", "event": "http", "path": "/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions", "status": 200, "duration_ms": 136.0}
+{"ts": "2026-11-30T18:10:26.591+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "300f951226ad40f99242f670d0e508c7", "event": "http", "path": "/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions", "status": 200, "duration_ms": 144.7}
+{"ts": "2026-11-30T18:10:26.600+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.601+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "5c96ce4acbac495cae9e36bbbc1d56f6", "event": "http", "path": "/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions", "status": 200, "duration_ms": 138.2}
+{"ts": "2026-11-30T18:10:26.602+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.611+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.622+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "d9dfc9c4ae5d4208be7c3c5cf226e21d", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions", "status": 200, "duration_ms": 146.6}
+{"ts": "2026-11-30T18:10:26.632+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.675+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "f349bda92128406498e57e179f11e704", "event": "http", "path": "/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions", "status": 200, "duration_ms": 193.8}
+{"ts": "2026-11-30T18:10:26.684+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.746+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "8a59c86b61b94eada54a3ff777948f0a", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions", "status": 200, "duration_ms": 166.1}
+{"ts": "2026-11-30T18:10:26.752+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "a6f9a2958251457b9182457da385eb83", "event": "http", "path": "/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions", "status": 200, "duration_ms": 150.5}
+{"ts": "2026-11-30T18:10:26.756+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.760+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "6271d2c72aba44d58144c59b4ba9a9d1", "event": "http", "path": "/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions", "status": 200, "duration_ms": 156.5}
+{"ts": "2026-11-30T18:10:26.761+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.764+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "3415ab035b564e56be7942438e60ef22", "event": "http", "path": "/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions", "status": 200, "duration_ms": 151.2}
+{"ts": "2026-11-30T18:10:26.765+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.772+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.805+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "fcfe0a15e6b4457ea009f069bda30cf1", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions", "status": 200, "duration_ms": 172.0}
+{"ts": "2026-11-30T18:10:26.812+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.912+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "7684657cefea4a3aac14059bf2c30dd5", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions", "status": 200, "duration_ms": 155.7}
+{"ts": "2026-11-30T18:10:26.914+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "f138758daea54530aac9348e561d04f8", "event": "http", "path": "/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions", "status": 200, "duration_ms": 228.4}
+{"ts": "2026-11-30T18:10:26.923+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.925+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.929+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "3c63fd09041b4052aad5013b8d3c6e63", "event": "http", "path": "/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions", "status": 200, "duration_ms": 166.8}
+{"ts": "2026-11-30T18:10:26.929+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "8188e180655f4aa084d2800f455c0e79", "event": "http", "path": "/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/deal", "status": 200, "duration_ms": 163.0}
+{"ts": "2026-11-30T18:10:26.931+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "0826250764624c9d90915dc4c082d60e", "event": "http", "path": "/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions", "status": 200, "duration_ms": 157.5}
+{"ts": "2026-11-30T18:10:26.935+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.939+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.943+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/deal \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:26.967+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "473b36bf415f45b1adb57456039a0085", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/deal", "status": 200, "duration_ms": 153.4}
+{"ts": "2026-11-30T18:10:26.973+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/deal \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.075+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "1976055d0cb34427b3cffa74ae808a2e", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions", "status": 200, "duration_ms": 151.4}
+{"ts": "2026-11-30T18:10:27.077+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "ea1b99db10674c7aa967bb9d9a456d8f", "event": "http", "path": "/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/deal", "status": 200, "duration_ms": 150.8}
+{"ts": "2026-11-30T18:10:27.082+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.085+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/deal \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.089+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "d609699947834720b01642ca719cd006", "event": "http", "path": "/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions", "status": 200, "duration_ms": 152.8}
+{"ts": "2026-11-30T18:10:27.096+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.100+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "78dd8c9d90d94004a934f7e6f8e1db50", "event": "http", "path": "/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions", "status": 200, "duration_ms": 155.7}
+{"ts": "2026-11-30T18:10:27.107+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.142+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "c80deee133c04565a07a6dd5ef245fcd", "event": "http", "path": "/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions", "status": 200, "duration_ms": 201.7}
+{"ts": "2026-11-30T18:10:27.148+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.322+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "26e8bd19c6fc4011a545838dbdf6b61c", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions", "status": 200, "duration_ms": 347.4}
+{"ts": "2026-11-30T18:10:27.336+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.375+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "f7064168c7094592be09eab38f7780c5", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions", "status": 200, "duration_ms": 292.3}
+{"ts": "2026-11-30T18:10:27.382+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.398+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "0e0910091fb4474fac846492f481fad1", "event": "http", "path": "/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/deal", "status": 200, "duration_ms": 301.0}
+{"ts": "2026-11-30T18:10:27.402+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "27ba88a043464f19bc06406a0406bcb6", "event": "http", "path": "/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions", "status": 200, "duration_ms": 316.1}
+{"ts": "2026-11-30T18:10:27.406+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/deal \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.412+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.529+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "439596ff57c04687903c7f36384a28ff", "event": "http", "path": "/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions", "status": 200, "duration_ms": 420.9}
+{"ts": "2026-11-30T18:10:27.531+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.647+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "280b910ef35a4274bec9c45fe6962120", "event": "http", "path": "/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/leave", "status": 200, "duration_ms": 493.8}
+{"ts": "2026-11-30T18:10:27.657+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/leave \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.672+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "8cc11948ac7d4ed496f2813d10408757", "event": "http", "path": "/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/leave", "status": 200, "duration_ms": 521.2}
+{"ts": "2026-11-30T18:10:27.674+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "ac8c4b7917974130ad08c22aac2fa249", "event": "http", "path": "/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/leave", "status": 200, "duration_ms": 523.9}
+{"ts": "2026-11-30T18:10:27.678+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "b501b381e85543939176be536a13fc66", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions", "status": 200, "duration_ms": 340.8}
+{"ts": "2026-11-30T18:10:27.683+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/leave \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.684+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "b535620ec74f4c8abd5f01462d30a10b", "event": "http", "path": "/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/leave", "status": 200, "duration_ms": 532.9}
+{"ts": "2026-11-30T18:10:27.685+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/leave \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.686+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "405896b6b3c542c4beba24a3c23334b5", "event": "http", "path": "/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/leave", "status": 200, "duration_ms": 532.5}
+{"ts": "2026-11-30T18:10:27.687+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.694+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/leave \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.695+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/leave \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.704+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "9d592a75a3d147788a3b99da48539087", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/deal", "status": 200, "duration_ms": 320.8}
+{"ts": "2026-11-30T18:10:27.710+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/deal \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.745+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "65a27677508c4fb59e5380c12c2b8ea5", "event": "http", "path": "/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/deal", "status": 200, "duration_ms": 331.8}
+{"ts": "2026-11-30T18:10:27.752+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/deal \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.802+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "21f5b94ffb3e467cbbe817318b4a52da", "event": "http", "path": "/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions", "status": 200, "duration_ms": 269.2}
+{"ts": "2026-11-30T18:10:27.806+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.833+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "21b487ba8f8a43c58ff5b8436577d252", "event": "http", "path": "/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions", "status": 200, "duration_ms": 426.1}
+{"ts": "2026-11-30T18:10:27.838+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "5f9ca8affb5a42369726714650f8969e", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions", "status": 200, "duration_ms": 126.9}
+{"ts": "2026-11-30T18:10:27.839+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.843+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.846+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "f5b81f4153304970a490c5f13623964a", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/deal", "status": 200, "duration_ms": 157.4}
+{"ts": "2026-11-30T18:10:27.854+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/deal \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.869+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "0599986f40f7460bad0b910cccc2f73a", "event": "http", "path": "/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions", "status": 200, "duration_ms": 116.2}
+{"ts": "2026-11-30T18:10:27.874+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.902+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "42dfc95bd5044a0199738a28f4a18e87", "event": "http", "path": "/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/deal", "status": 200, "duration_ms": 95.1}
+{"ts": "2026-11-30T18:10:27.906+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/deal \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.942+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "6e5aedf9bca44ac5bc67d6f089b4f075", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions", "status": 200, "duration_ms": 98.2}
+{"ts": "2026-11-30T18:10:27.947+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.950+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "4549637b5f364cd38ec00a2b9802bb19", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions", "status": 200, "duration_ms": 95.1}
+{"ts": "2026-11-30T18:10:27.954+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:27.969+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "aab5599bc9fc4601a36977d22dbb2cb3", "event": "http", "path": "/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions", "status": 200, "duration_ms": 93.5}
+{"ts": "2026-11-30T18:10:27.986+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:28.045+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "370c455ad3c34b478b97894bad599f96", "event": "http", "path": "/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions", "status": 200, "duration_ms": 138.3}
+{"ts": "2026-11-30T18:10:28.050+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:28.055+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "db4d22025f4b42268628c59964452256", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions", "status": 200, "duration_ms": 106.8}
+{"ts": "2026-11-30T18:10:28.061+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:28.069+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "ab786d16b81b4740a6a2e445ee14a7d6", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions", "status": 200, "duration_ms": 113.9}
+{"ts": "2026-11-30T18:10:28.074+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:28.087+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "705ee19652a04957b4d05c822be60e38", "event": "http", "path": "/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions", "status": 200, "duration_ms": 100.0}
+{"ts": "2026-11-30T18:10:28.092+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:28.183+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "33b210f6f7d541b18e99bbd95caa60c0", "event": "http", "path": "/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions", "status": 200, "duration_ms": 131.4}
+{"ts": "2026-11-30T18:10:28.187+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:28.189+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "2a093ace95774307b6a962267005e14a", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions", "status": 200, "duration_ms": 127.4}
+{"ts": "2026-11-30T18:10:28.194+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:28.199+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "e5b31fd0fd38415a9805ef37322c51d4", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions", "status": 200, "duration_ms": 124.4}
+{"ts": "2026-11-30T18:10:28.203+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:28.217+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "9fffbebda30a4b6580b0dcbfd9f71c53", "event": "http", "path": "/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions", "status": 200, "duration_ms": 124.7}
+{"ts": "2026-11-30T18:10:28.221+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:28.317+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "f9f8d0fa2d654d5b8297daf0f46c477c", "event": "http", "path": "/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions", "status": 200, "duration_ms": 129.5}
+{"ts": "2026-11-30T18:10:28.321+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:28.338+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "c9035984e8574faeb3096d23d70639f4", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions", "status": 200, "duration_ms": 134.4}
+{"ts": "2026-11-30T18:10:28.344+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:28.354+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "7326ecf6351f4abdb53aaf8716ed35c8", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions", "status": 200, "duration_ms": 158.5}
+{"ts": "2026-11-30T18:10:28.368+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:28.447+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "b6c09dd4c29748e292d337613774d805", "event": "http", "path": "/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions", "status": 200, "duration_ms": 224.8}
+{"ts": "2026-11-30T18:10:28.476+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:33.492+00:00", "level": "WARNING", "logger": "vogel.errors", "msg": "base_de_datos_ocupada", "request_id": "aca95f08275148ba96186beffad7f6f4"}
+{"ts": "2026-11-30T18:10:33.493+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "aca95f08275148ba96186beffad7f6f4", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/leave", "status": 503, "duration_ms": 5122.3}
+{"ts": "2026-11-30T18:10:33.493+00:00", "level": "WARNING", "logger": "vogel.errors", "msg": "base_de_datos_ocupada", "request_id": "4091e5d266594b7787e4976156422adc"}
+{"ts": "2026-11-30T18:10:33.494+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "4091e5d266594b7787e4976156422adc", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/leave", "status": 503, "duration_ms": 5115.8}
+{"ts": "2026-11-30T18:10:33.495+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/leave \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-11-30T18:10:33.495+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/leave \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-11-30T18:10:33.549+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "6e06679557a940ba9942c82984463452", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/leave", "status": 200, "duration_ms": 5201.5}
+{"ts": "2026-11-30T18:10:33.551+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/leave \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:33.564+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "85c6a97fbda945829e18834d38ff5c2d", "event": "http", "path": "/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions", "status": 200, "duration_ms": 5244.1}
+{"ts": "2026-11-30T18:10:33.568+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "63e2a2a9078e4031ac3b2f2103457315", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/leave", "status": 200, "duration_ms": 5188.9}
+{"ts": "2026-11-30T18:10:33.570+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:33.573+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "a568a89802ad41148f7ba2a184f48477", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/leave", "status": 200, "duration_ms": 5224.6}
+{"ts": "2026-11-30T18:10:33.575+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/leave \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:33.581+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/leave \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:33.593+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "9686953134554297b76a9368124c2428", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/leave", "status": 200, "duration_ms": 5244.8}
+{"ts": "2026-11-30T18:10:33.594+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "cb4ee797a0a94d8db6d5487d24266acb", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/leave", "status": 200, "duration_ms": 5250.7}
+{"ts": "2026-11-30T18:10:33.601+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/leave \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:33.602+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/leave \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:33.605+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "f7423173137f47a383718b6b0ceb6bdc", "event": "http", "path": "/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/leave", "status": 200, "duration_ms": 5260.9}
+{"ts": "2026-11-30T18:10:33.613+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/leave \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:33.616+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "81e6780d33624c9b88f130ca577c4055", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/leave", "status": 200, "duration_ms": 5236.7}
+{"ts": "2026-11-30T18:10:33.619+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "07aee316ed23498182f45ebbb5016393", "event": "http", "path": "/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/leave", "status": 200, "duration_ms": 5247.4}
+{"ts": "2026-11-30T18:10:33.620+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/leave \"HTTP/1.1 200 OK\""}
+{"ts": "2026-11-30T18:10:33.622+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/leave \"HTTP/1.1 200 OK\""}
+------------------------------ Captured log call -------------------------------
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/auth/register "HTTP/1.1 202 Accepted"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://mailpit:8025/mailpit/api/v1/search?query=to%3A%22u.76efeb8e8e%40example.com%22 "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://mailpit:8025/mailpit/api/v1/message/6rVrj5Jkh1AIwajYGDjLds "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/auth/verify-email "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/auth/login "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/auth/register "HTTP/1.1 202 Accepted"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://mailpit:8025/mailpit/api/v1/search?query=to%3A%22u.deb9af7612%40example.com%22 "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://mailpit:8025/mailpit/api/v1/message/4OYVkA0JisJNYToQelH26o "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/auth/verify-email "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/auth/login "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/auth/register "HTTP/1.1 202 Accepted"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://mailpit:8025/mailpit/api/v1/search?query=to%3A%22u.7442c5829f%40example.com%22 "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://mailpit:8025/mailpit/api/v1/message/5uJqqUffMGRIQjHYpP0EbB "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/auth/verify-email "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/auth/login "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/auth/register "HTTP/1.1 202 Accepted"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://mailpit:8025/mailpit/api/v1/search?query=to%3A%22u.25e3cec1ee%40example.com%22 "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://mailpit:8025/mailpit/api/v1/message/5ofZ7kEdx2ECoBk2l1bPnj "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/auth/verify-email "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/auth/login "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/auth/register "HTTP/1.1 202 Accepted"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://mailpit:8025/mailpit/api/v1/search?query=to%3A%22u.e35d70fe61%40example.com%22 "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://mailpit:8025/mailpit/api/v1/message/2Q03KLQScygaMPNDkpdJVD "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/auth/verify-email "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/auth/login "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/auth/register "HTTP/1.1 202 Accepted"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://mailpit:8025/mailpit/api/v1/search?query=to%3A%22u.22659d67f2%40example.com%22 "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://mailpit:8025/mailpit/api/v1/message/37OP7Q7HliI9F6E7982BS9 "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/auth/verify-email "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/auth/login "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/deal "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/deal "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/deal "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/deal "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/deal "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/deal "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/deal "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/deal "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/deal "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/deal "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/deal "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/deal "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/deal "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/deal "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/deal "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/deal "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/deal "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/deal "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/leave "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/leave "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/leave "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/leave "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/d98397f8-586d-5732-bd37-427e52af1366/leave "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/deal "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/deal "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/409e27aa-6541-5b4b-bff4-7170affb0eaa/actions "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/deal "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/deal "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/53b3453f-447b-5ffd-bc6d-53f308191393/actions "HTTP/1.1 200 OK"
+WARNING  vogel.errors:errors.py:78 base_de_datos_ocupada
+INFO     vogel.http:main.py:102 http
+WARNING  vogel.errors:errors.py:78 base_de_datos_ocupada
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/leave "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/leave "HTTP/1.1 503 Service Unavailable"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/leave "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/69581ef9-03c0-5a59-8ec6-d436025a4c01/actions "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/leave "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/leave "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/leave "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/leave "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/3a995bb3-96c2-56d7-9a40-9a8d2a7cd532/leave "HTTP/1.1 200 OK"
+INFO     vogel.http:main.py:102 http
+INFO     vogel.http:main.py:102 http
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/leave "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/poker/tables/c724aef8-0eb0-5b87-b2e6-9c122b40e9b7/leave "HTTP/1.1 200 OK"
+____________ test_muchos_monederos_en_paralelo_sin_esperas_cruzadas ____________
+
+maker = async_sessionmaker(class_='AsyncSession', bind=<sqlalchemy.ext.asyncio.engine.AsyncEngine object at 0x776532b170d0>, autoflush=True, expire_on_commit=False)
+
+    async def test_muchos_monederos_en_paralelo_sin_esperas_cruzadas(maker: async_sessionmaker[AsyncSession]) -> None:
+        users = [await make_user() for _ in range(40)]
+    
+        async def worker(u: uuid.UUID) -> None:
+            for _ in range(5):
+                await execute(adjust(u, 10), maker=maker)
+    
+        results = await together([lambda u=u: worker(u) for u in users])  # type: ignore[misc]
+>       assert not [r for r in results if isinstance(r, Exception)], results[:3]
+E       AssertionError: [DBAPIError('(sqlalchemy.dialects.postgresql.asyncpg.Error) remaining connection slots are reserved for roles with the SUPERUSER attribute'), None, None]
+E       assert not [DBAPIError('(sqlalchemy.dialects.postgresql.asyncpg.Error) remaining connection slots are reserved for roles with the...my.dialects.postgresql.asyncpg.Error) remaining connection slots are reserved for roles with the SUPERUSER attribute')]
+
+tests/integration/test_ledger_concurrency.py:236: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+{"ts": "2026-11-30T18:11:10.524+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: DELETE http://mailpit:8025/mailpit/api/v1/messages \"HTTP/1.1 200 OK\""}
+------------------------------ Captured log setup ------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: DELETE http://mailpit:8025/mailpit/api/v1/messages "HTTP/1.1 200 OK"
+=============================== warnings summary ===============================
+../opt/venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /opt/venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_h12_bots_api.py::test_varias_personas_contra_bots_a_la_vez_y_cobro_unico
+FAILED tests/integration/test_ledger_concurrency.py::test_muchos_monederos_en_paralelo_sin_esperas_cruzadas
+2 failed, 1949 passed, 1 warning in 1342.48s (0:22:22)
+
+

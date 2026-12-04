@@ -1,0 +1,3 @@
+RTP enumeracion == analitico == publicado: True 629148128477/655360000000
+varianza igual: True
+distribucion de bonos igual: True

@@ -1,0 +1,4 @@
+== anchor y verify-anchors con la imagen final (base aislada)
+Clave creada: anchor.pem
+Ancla creada: anchor-000001.json. Cópiala (y anchor.pub) a un sitio fuera de este equipo.
+Anclas: OK

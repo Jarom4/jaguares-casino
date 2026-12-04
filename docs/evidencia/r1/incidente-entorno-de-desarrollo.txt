@@ -1,0 +1,64 @@
+Comprobaciones de SOLO LECTURA sobre el proyecto de desarrollo tras la corrida de las 21:00 UTC que apunto a el por error
+== bases del cluster de desarrollo
+postgres
+vogel_casino
+vogel_casino_drill
+vogel_casino_test
+== version de esquema
+vogel_casino: 0011_multijugador
+vogel_casino_test: 0012_integridad
+== privilegios del rol vc_treasurer sobre tablas de TU base (vogel_casino)
+0
+== disparadores o tablas de R1 en TU base
+0
+== usuarios de pruebas del backend en TU base (correos @prueba.invalid o IP de prueba)
+0
+== cuentas o movimientos en TU base creados durante la corrida (21:00-21:06 UTC)
+usuarios 0
+movimientos 4
+auditoria 11
+== tablas de TU base frente a la huella final de la auditoria (antes de volver a encender el casino)
+< audit_log 25445 bd4621493c0e215576ca9e0f0689959e
+> audit_log 25456 21b966a0759c7c194bd3c21f6402c747
+< fairness_seeds 770 c6917848ff8884874e303f2b205956ef
+> fairness_seeds 770 d848295af5e1314113907fe42a7da8a8
+< game_round_actions 1199 c87bd8578533eb2b636aeaba6ecfa693
+< game_round_events 10030 a1cf0965add4cf5165afeacacfa24743
+> game_round_actions 1201 acdcddac7acc468e0130039007f55fe0
+> game_round_events 10040 46677f8705d4a4f3d0d72ea3252bdfa6
+< game_rounds 2006 aebc2a8d1eb826e638c30450c3fa8be6
+> game_rounds 2008 85605e964ba626ed099edfb17d66deeb
+< ledger_entries 18756 238d45d909dea10484b52fc3837320e6
+< ledger_transactions 8257 79feed41ff1f25fa096bbdfbfcacb5b5
+> ledger_entries 18764 769c226efba712d307726fbbad8143d2
+> ledger_transactions 8261 77c62b841660d6f20aed35d3bbcc4488
+< mp_tables 40 422d30127091b7837192cf879a6f5d1d
+> mp_tables 40 4f8f17f229b6b108ca5bd5b86730d9b1
+< sessions 1669 df9b9cc75db48d0d9431cd5ea340d2dd
+> sessions 1670 6d4beaead7d888b161fbb350688007f7
+< users 4171 f96967a3a5c54c60854f115ecd9ebee3
+< wallets 4024 cc69ecce8bc64e0b4d00b080cc5dc1c3
+> users 4171 54d9323a84e51ff40d8f67224a8d98cd
+> wallets 4024 39fd7c56c960ba69a9f265b5c0bd0066
+== verificadores de TU casino (imagen anterior a R1)
+Ledger: OK
+Rondas: OK
+BEGIN
+== movimientos nuevos desde la auditoria
+11-30 21:05:56 | bet_place | player | cuenta de prueba | crash
+11-30 21:06:12 | bet_settle | system | cuenta de prueba | crash
+11-30 21:06:13 | bet_place | player | cuenta de prueba | crash
+11-30 21:06:36 | bet_settle | system | cuenta de prueba | crash
+== auditoria nueva desde la auditoria
+11-30 21:05:47 | auth.login | user | 
+11-30 21:05:56 | wallet.bet_place | player | 
+11-30 21:05:56 | game.round_reserved | player | crash
+11-30 21:06:12 | game.round_action | system | 
+11-30 21:06:12 | wallet.bet_settle | system | 
+11-30 21:06:12 | game.round_settled | system | crash
+11-30 21:06:13 | wallet.bet_place | player | 
+11-30 21:06:13 | game.round_reserved | player | crash
+11-30 21:06:36 | game.round_action | system | 
+11-30 21:06:36 | wallet.bet_settle | system | 
+11-30 21:06:36 | game.round_settled | system | crash
+COMMIT

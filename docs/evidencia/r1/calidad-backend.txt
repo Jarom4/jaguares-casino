@@ -1,0 +1,51 @@
+== ruff-check
+$ ruff check .
+All checks passed!
+
+[exit=0]
+== ruff-format
+$ ruff format --check .
+234 files already formatted
+
+[exit=0]
+== mypy
+$ mypy
+Success: no issues found in 122 source files
+
+[exit=0]
+== import-linter
+los juegos solo dependen del motor central KEPT
+ningun modulo importa los bots KEPT
+la aplicacion web no puede usar la tesoreria (R1: no ejecuta ajustes) KEPT
+las mesas entre personas no usan bots KEPT
+la logica de los bots es pura (sin base de datos, billetera, motor ni reglas de 
+la mano) KEPT
+el motor de juegos no toca las tablas del ledger ni sus huellas (solo la 
+interfaz de la billetera) KEPT
+el nucleo matematico del motor es puro (sin base de datos, billetera ni API) KEPT
+la billetera no depende del motor de juegos KEPT
+
+Contracts: 9 kept, 0 broken.
+
+[exit=0]
+== bandit
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+Files skipped (0):
+
+[exit=0]
+== pip-audit
+$ pip-audit --require-hashes -r requirements.txt --disable-pip
+docker.exe : No known vulnerabilities found
+ 
+
+[exit=0]

@@ -1,0 +1,46 @@
+/ -> 200 ssl=0 bytes=31205 <!DOCTYPE html><html lang="es" class="MOAP6q_variable _0bjUv
+/entrar -> 200 ssl=0 bytes=17394 <!DOCTYPE html><html lang="es" class="MOAP6q_variable _0bjUv
+/juegos/ruleta -> 307 ssl=0 bytes=8874 <!DOCTYPE html><html id="__next_error__"><head><meta charSet
+/api/health -> 200 ssl=0 bytes=15 {"status":"ok"}
+/mailpit/ -> 404 ssl=0 bytes=32 No disponible desde la red local
+/mailpit -> 404 ssl=0 bytes=32 No disponible desde la red local
+/mailpit/api/v1/messages -> 404 ssl=0 bytes=32 No disponible desde la red local
+/MAILPIT/ -> 404 ssl=0 bytes=32 No disponible desde la red local
+/admin -> 404 ssl=0 bytes=32 No disponible desde la red local
+/api/v1/admin/users -> 404 ssl=0 bytes=32 No disponible desde la red local
+/API/V1/ADMIN/users -> 404 ssl=0 bytes=32 No disponible desde la red local
+/api/v1//admin/users -> 404 ssl=0 bytes=32 No disponible desde la red local
+/api/v1/%61dmin/users -> 404 ssl=0 bytes=32 No disponible desde la red local
+/api/v1/x/../admin/users -> 404 ssl=0 bytes=32 No disponible desde la red local
+/openapi.json -> 404 ssl=0 bytes=32 No disponible desde la red local
+/api/openapi.json -> 404 ssl=0 bytes=32 No disponible desde la red local
+/docs -> 404 ssl=0 bytes=32 No disponible desde la red local
+/healthz -> 404 ssl=0 bytes=32 No disponible desde la red local
+/ws -> 404 ssl=0 bytes=32 No disponible desde la red local
+--- sin la CA (debe fallar):
+rc=60 (60 = certificado no confiable)
+--- puertos internos en la IP de la LAN:
+8080 rc=7 (7 = cerrado)
+8000 rc=7 (7 = cerrado)
+3000 rc=7 (7 = cerrado)
+5432 rc=7 (7 = cerrado)
+6379 rc=7 (7 = cerrado)
+8025 rc=7 (7 = cerrado)
+1025 rc=7 (7 = cerrado)
+2019 rc=7 (7 = cerrado)
+8444 rc=7 (7 = cerrado)
+--- cabeceras:
+content-security-policy: default-src 'self'; script-src 'self' 'nonce-YzgyNzFmNGUtYjZhZS00ODBmLTkyODEtMmQ1NWIwMzllOThj' 'strict-dynamic'; style-src 'self' 'nonce-YzgyNzFm
+referrer-policy: strict-origin-when-cross-origin
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+--- Host falso sobre el puerto LAN:
+localhost:8443 -> 200 bytes=0
+localhost -> 200 bytes=0
+127.0.0.1 -> 200 bytes=0
+--- origen en mutaciones:
+https://localhost:8443 -> 403 ssl=0 {"error":{"code":"csrf_origin","message":"Solicitud rechazada por seguridad (origen no permitido).",
+https://evil.example -> 403 ssl=0 {"error":{"code":"csrf_origin","message":"Solicitud rechazada por seguridad (origen no permitido).",
+https://192.168.100.4:8443 -> 422 ssl=0 {"error":{"code":"invalid_request","message":"Los datos enviados no son válidos.","request_id":"ee1
+--- TLS antiguo:
+TLS1.1 rechazado

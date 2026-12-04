@@ -1,0 +1,80 @@
+== verify-ledger
+Monederos: 4024 · transacciones: 8242 · entradas: 18702
+Ledger: OK
+[exit=0]
+== verify-rounds
+Rondas: 2006
+MAL [ronda_abierta] round:33423127-c43d-5888-81fd-c45203e3e643: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:45f9f244-2b91-5ea0-bbad-d8ea1522aa2e: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:2f02d71d-0c99-5113-8abd-c57c7c3a3ff1: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:eedd872f-b494-5094-885e-721aa68f96af: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:16663e8b-3f8c-55c5-9349-3f42a36c3635: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:10924b66-743c-5cb2-8702-69e9521ed50a: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:7f4b00e0-022c-54a4-b13e-98fffdcd1b7c: ronda en RESERVED con la reserva abierta mas alla del plazo
+MAL [ronda_abierta] round:dbf7f9c9-80c5-5b84-bf02-3b06536b7a97: ronda en RESERVED con la reserva abierta mas alla del plazo
+Rondas: 8 hallazgo(s)
+[exit=1]
+== recover-rounds
+Recuperadas: 0 reembolsadas, 0 fallidas, 0 omitidas, 15 partidas por pasos completadas (nunca se reembolsan).
+[exit=0]
+== verify-rounds
+Rondas: 2006
+Rondas: OK
+[exit=0]
+== verify-audit
+(resumido: 6340 líneas «OK  <cadena>: n evento(s)»; ninguna línea de auditoría distinta de OK)
+Puntos de control: OK
+[exit=0]
+== docs/evidencia/h10/integridad.sql
+                                      comprobacion                                      | valor 
+----------------------------------------------------------------------------------------+-------
+ reservas cerradas dos veces (debe ser 0)                                               |     0
+ billeteras de jugador con saldo negativo (debe ser 0)                                  |     0
+ asientos usados por mas de una solicitud (debe ser 0)                                  |     0
+ solicitudes decididas por quien las creo, salvo cancelar (debe ser 0)                  |     0
+ ejecutadas sin asiento o sin ejecutar con asiento (debe ser 0)                         |     0
+ ajustes o reversiones desde la 0009 sin solicitud ejecutada (debe ser 0)               |     0
+ disparador de pruebas en la base de desarrollo (debe ser 0)                            |     0
+ disparador de doble aprobacion habilitado (debe ser 1)                                 |     1
+ mesas de poker liquidadas                                                              |    83
+ solicitudes de ajuste ejecutadas                                                       |    73
+ administradores e2e todavia activos (debe ser 0)                                       |     0
+ slots: pago distinto de (apuesta/20) x unidades (debe ser 0)                           |     0
+ slots: apuesta no multiplo de 20 o fuera de limites (debe ser 0)                       |     0
+ slots: giros gratis guardados distintos de los que dan los bonos (debe ser 0)          |     0
+ slots: ronda liquidada sin exactamente una reserva y una liquidacion (debe ser 0)      |     0
+ slots: rondas liquidadas sin traza del generador (debe ser 0)                          |     0
+ slots: rondas liquidadas en la base de desarrollo                                      |   113
+ plinko: pago distinto de apuesta x tabla o casilla distinta del recorrido (debe ser 0) |     0
+ mines: pago cobrado distinto de la formula recalculada en SQL (debe ser 0)             |     0
+ mines: mina pagada o abandono sin devolver (debe ser 0)                                |     0
+ crash: cobro por encima de la caida o pago distinto de apuesta x cobro (debe ser 0)    |     0
+ crash: ronda liquidada sin exactamente un cierre (debe ser 0)                          |     0
+ H10: ronda liquidada sin exactamente una reserva y una liquidacion (debe ser 0)        |     0
+ H10: ronda liquidada sin traza del generador (debe ser 0)                              |     0
+ plinko liquidadas en desarrollo                                                        |   232
+ mines liquidadas en desarrollo                                                         |   255
+ crash liquidadas en desarrollo                                                         |    79
+(27 rows)
+
+[exit=0]
+== docs/evidencia/h11/integridad-mesas.sql
+                           comprobacion                           | valor 
+------------------------------------------------------------------+-------
+ mesas: fichas distintas de lo comprado (debe ser 0)              |     0
+ mesas cerradas con resultado neto distinto de cero (debe ser 0)  |     0
+ asientos cerrados sin liquidacion por sus fichas (debe ser 0)    |     0
+ asientos sin exactamente una reserva (debe ser 0)                |     0
+ asientos cerrados sin exactamente una liquidacion (debe ser 0)   |     0
+ reembolsos de mesas (debe ser 0)                                 |     0
+ jugadores en dos asientos a la vez (debe ser 0)                  |     0
+ asientos ocupados dos veces (debe ser 0)                         |     0
+ manos terminadas con cartas privadas guardadas (debe ser 0)      |     0
+ eventos de auditoria de mesas con cartas o semillas (debe ser 0) |     0
+ asientos ocupados al terminar las pruebas                        |     0
+ mesas jugadas y cerradas                                         |    37
+ manos jugadas en desarrollo                                      |    46
+ mesas en recuperacion (debe ser 0)                               |     0
+(14 rows)
+
+[exit=0]

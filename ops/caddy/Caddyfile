@@ -1,0 +1,89 @@
+# Caddy de desarrollo. Escucha en puertos sin privilegios (8080 / 8443); Compose los publica
+# solo en 127.0.0.1. HTTPS con una CA interna de Caddy (el navegador mostrará aviso; es solo local).
+# La CSP estricta con nonce se implementa con el frontend (H1-10 / H4); aquí van las cabeceras base.
+{
+	admin off
+	auto_https disable_redirects
+	# Un teléfono que entra por IP no envía SNI: se le entrega el certificado de la IP de la LAN (solo en modo LAN).
+	default_sni {$LAN_IP:localhost}
+	skip_install_trust
+	# Raíz FIJA de la CA local (secrets/caddy_local_root.*), instalada una vez en Windows. Sin esto Caddy crea una
+	# raíz nueva en cada arranque y el navegador vuelve a mostrar «certificado no confiable».
+	pki {
+		ca local {
+			root {
+				cert /run/secrets/caddy_local_root_cert
+				key /run/secrets/caddy_local_root_key
+			}
+		}
+	}
+}
+
+(security_headers) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		# "?" = solo si el servicio de origen no envió ya una CSP (Next.js envía la suya con nonce por petición;
+		# la API envía una restrictiva). Esta es la red de seguridad para respuestas sin CSP.
+		?Content-Security-Policy "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
+		-Server
+		-X-Powered-By
+	}
+}
+
+# Redirección y comprobación de salud (solo HTTP, solo local).
+http://:8080 {
+	handle /healthz {
+		respond "ok" 200
+	}
+	handle {
+		redir https://localhost:8443{uri} permanent
+	}
+}
+
+https://localhost:8443 {
+	tls internal
+	import security_headers
+	encode zstd gzip
+
+	request_body {
+		max_size 1MB
+	}
+
+	# Solo los métodos que usa la aplicación (TRACE, CONNECT y demás no llegan a ningún servicio).
+	@metodo_no_permitido not method GET HEAD POST PUT PATCH DELETE OPTIONS
+	handle @metodo_no_permitido {
+		respond 405
+	}
+
+	handle /api/* {
+		reverse_proxy backend:8000 {
+			header_up X-Forwarded-Proto https
+			header_up X-Vogel-Channel local
+		}
+	}
+
+	# Interfaz de correo de PRUEBAS (Mailpit), solo desarrollo: exige usuario y contraseña (basic auth,
+	# hash bcrypt en un secreto). No debe existir esta ruta en producción.
+	handle /mailpit* {
+		basic_auth {
+			dev {file./run/secrets/mailpit_ui_hash}
+		}
+		reverse_proxy mailpit:8025
+	}
+
+	handle {
+		reverse_proxy frontend:3000
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}
+
+# Modo de red local (opcional, apagado por defecto): docker-compose.lan.yml monta aquí el sitio de la LAN.
+import /etc/caddy/extra/*.caddy

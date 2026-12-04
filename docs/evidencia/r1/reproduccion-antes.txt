@@ -1,0 +1,15 @@
+E       Failed: DID NOT RAISE Exception
+E           Failed: DID NOT RAISE Exception
+E       Failed: DID NOT RAISE Exception
+E       Failed: DID NOT RAISE Exception
+E       Failed: DID NOT RAISE Exception
+E       Failed: DID NOT RAISE Exception
+E       Failed: DID NOT RAISE Exception
+FAILED tests/integration/test_r1_ataques.py::test_ataque_no_se_puede_pagar_un_premio_sin_ninguna_partida
+FAILED tests/integration/test_r1_ataques.py::test_ataque_ni_siquiera_un_premio_de_cero_o_igual_a_lo_reservado_sin_partida
+FAILED tests/integration/test_r1_ataques.py::test_ataque_la_aplicacion_no_puede_crear_administradores
+FAILED tests/integration/test_r1_ataques.py::test_ataque_la_aplicacion_no_puede_ampliar_permisos[INSERT INTO roles (name, description) VALUES ('superjugador', 'x')]
+FAILED tests/integration/test_r1_ataques.py::test_ataque_la_aplicacion_no_puede_ampliar_permisos[INSERT INTO permissions (name, description) VALUES ('admin.todo', 'x')]
+FAILED tests/integration/test_r1_ataques.py::test_ataque_la_aplicacion_no_puede_ampliar_permisos[INSERT INTO role_permissions (role, permission) VALUES ('player', 'admin.adjustments.approve')]
+FAILED tests/integration/test_r1_ataques.py::test_ataque_la_aplicacion_no_puede_ejecutar_un_ajuste_ni_con_administradores_reales
+7 failed in 5.03s

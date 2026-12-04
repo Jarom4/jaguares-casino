@@ -1,0 +1,5 @@
+Origen: 8257 transacciones, 4024 monederos, 25445 eventos de auditoria
+RESPALDO OK: C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\backups\vogel-casino-20261129-154312.dump
+  sha256 310d17ab99c0d65f5b2ba03dd08efd9182f0c1eaaa7411c9e82c8718c8774613
+  manifiesto vogel-casino-20261129-154312.manifest.json (conteos y huellas del ledger, monederos y auditoria)
+C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\backups\vogel-casino-20261129-154312.dump

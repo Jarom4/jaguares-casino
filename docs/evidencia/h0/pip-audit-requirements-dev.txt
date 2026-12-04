@@ -1,0 +1,8 @@
+﻿docker : No known vulnerabilities found
+En C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\ops\scripts\scan-security.ps1: 37 Carácter: 8
++   $r = docker run --rm -v "${root}/backend:/b:ro" -w /b vogel-casino/ ...
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No known vulnerabilities found:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+

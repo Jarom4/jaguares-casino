@@ -1,0 +1,3 @@
+| `verify-h0` (infraestructura) | 105 de 105 comprobaciones |
+| `verify-ledger` · `verify-rounds` (exige y reproduce el compromiso de cada ronda) · `verify-audit` · `recover-rounds` (base de desarrollo, tras las pruebas E2E) | OK · OK (11 rondas) · OK · 0 pendientes |
+| Respaldo y restauración (con prueba negativa) | RESTAURACIÓN VERIFICADA |

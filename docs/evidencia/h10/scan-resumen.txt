@@ -1,0 +1,13 @@
+﻿TRIVY imagen vogel-casino/backend:h0 :: HIGH+CRITICAL=0 (CRITICAL=0) con correccion disponible=0 sin correccion=0
+TRIVY imagen vogel-casino/frontend:h0 :: HIGH+CRITICAL=0 (CRITICAL=0) con correccion disponible=0 sin correccion=0
+TRIVY imagen vogel-casino/postgres:h0 :: HIGH+CRITICAL=0 (CRITICAL=0) con correccion disponible=0 sin correccion=0
+TRIVY imagen redis:8.12.0-alpine :: HIGH+CRITICAL=0 (CRITICAL=0) con correccion disponible=0 sin correccion=0
+TRIVY imagen vogel-casino/caddy:h0 :: HIGH+CRITICAL=0 (CRITICAL=0) con correccion disponible=0 sin correccion=0
+TRIVY imagen axllent/mailpit:v1.34.0 :: HIGH+CRITICAL=0 (CRITICAL=0) con correccion disponible=0 sin correccion=0
+TRIVY config :: sin fallos HIGH/CRITICAL reportados
+PIP-AUDIT requirements.txt :: docker : No known vulnerabilities found
+PIP-AUDIT requirements-dev.txt :: docker : No known vulnerabilities found
+PIP-AUDIT requirements-compat.txt :: docker : No known vulnerabilities found
+NPM-AUDIT frontend :: found 0 vulnerabilities
+SEMGREP cÃ³digo propio :: Ran 265 rules on 205 files: 0 findings.
+GITLEAKS historial :: [90m4:19PM[0m [32mINF[0m [1mno leaks found[0m

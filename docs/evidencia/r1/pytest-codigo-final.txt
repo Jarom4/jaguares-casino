@@ -1,0 +1,2 @@
+FAILED tests/integration/test_h12_bots_api.py::test_los_bots_solo_reciben_su_vista_y_tendencias_publicas
+1 failed, 327 passed in 367.07s (0:06:07)
