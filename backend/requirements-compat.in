@@ -18,7 +18,7 @@ prometheus-client
 pytest==9.2.0
 pytest-asyncio==1.5.0
 httpx==0.28.1
-hypothesis==6.170.17
+hypothesis==6.170.27
 schemathesis==4.34.0
 ruff==0.17.6
 mypy==2.4.1
