@@ -154,7 +154,9 @@ async def start_purchase(user_id: uuid.UUID, amount_mxn: int, meta: wallet.OpMet
             gateway.mp_create_preference, purchase_id=str(purchase_id), amount_mxn=amount_mxn, chips=chips,
             back_url=back, notification_url=notify, auto_return=https,
         )  # fmt: skip
-        url = str(pref.get("sandbox_init_point" if test_mode() else "init_point") or "")
+        # Con credenciales de un usuario vendedor de PRUEBA, Mercado Pago pide el init_point normal (y pagar con el
+        # comprador de prueba); el sandbox_init_point da «algo anduvo mal». Los pagos siguen siendo de prueba.
+        url = str(pref.get("init_point") or "")
         if not url:
             raise gateway.GatewayError("mp_bad_response")
     except gateway.GatewayError:

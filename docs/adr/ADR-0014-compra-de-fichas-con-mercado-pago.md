@@ -22,7 +22,7 @@ lo comprueba.
   (pendiente/acreditada/rechazada/devuelta), id del pago de Mercado Pago **único**, fechas.
 * La preferencia lleva `external_reference` = id de la compra y `back_urls` a `/billetera?compra=<id>`.
   `notification_url` y `auto_return` solo si la URL pública es https (y no es localhost, porque Mercado Pago no puede
-  avisar ahí). En modo prueba se usa `sandbox_init_point`.
+  avisar ahí). Se usa siempre `init_point`: con credenciales de un vendedor de prueba, `sandbox_init_point` falla («algo anduvo mal»). En modo prueba se paga con el comprador de prueba en una ventana de incógnito.
 * **El navegador nunca dice cuánto se pagó ni si se aprobó.** Solo pide «revisa mi compra X». El servidor busca el pago
   en la API (`/v1/payments/search?external_reference=` o `/v1/payments/{id}`) y acredita solo si `status = approved`,
   `currency_id = MXN`, monto exacto del paquete y `external_reference` = esa compra.

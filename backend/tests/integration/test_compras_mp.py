@@ -118,7 +118,7 @@ async def test_pago_aprobado_acredita_una_sola_vez(client: httpx.AsyncClient, mp
     r = await buy(client, p, 100)
     assert r.status_code == 200, r.text
     cid = r.json()["purchase_id"]
-    assert r.json()["checkout_url"].startswith("https://sandbox.mercadopago.com.mx/")  # modo prueba
+    assert r.json()["checkout_url"].startswith("https://www.mercadopago.com.mx/")  # init_point (vendedor de prueba)
     pref = mp.prefs[cid]
     assert pref["amount_mxn"] == 100 and pref["chips"] == 2000
     assert pref["back_url"] == f"https://localhost:8443/billetera?compra={cid}"
