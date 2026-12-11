@@ -136,10 +136,10 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="temple-footer mt-auto border-t border-cyan-500/25">
-      <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-frost-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-2 text-[11px] text-frost-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p>
-          Jaguares usa <strong className="font-medium text-frost-300">créditos exclusivamente virtuales</strong>: no hay
-          depósitos, retiros ni dinero real.
+          Jaguares usa <strong className="font-medium text-frost-300">créditos exclusivamente virtuales</strong>: las
+          fichas se compran con Mercado Pago y no se cambian por dinero (no hay retiros ni premios en efectivo).
         </p>
         <p>
           Proyecto privado · Solo para mayores de 18 años (declaración, no verificación de edad) · Juega con

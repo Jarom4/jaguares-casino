@@ -400,6 +400,29 @@ async def test_sincronizador_con_respuestas_del_proveedor(
     del p
 
 
+async def test_tras_un_error_del_proveedor_no_reintenta_cada_minuto(
+    monkeypatch: pytest.MonkeyPatch, client: httpx.AsyncClient
+) -> None:
+    await ready(client)
+    calls: list[str] = []
+
+    def fake(path: str, params: dict[str, str], key: str) -> sports_sync.Reply:
+        calls.append(path)
+        if path == "/v4/sports":
+            return sports_sync.Reply(200, [], 0, 0, 500)
+        return sports_sync.Reply(401, None, None, None, None, "HTTP 401")  # clave mala o sin créditos
+
+    monkeypatch.setattr(sports_sync, "read_key", lambda: "clavedepruebaABC123")
+    monkeypatch.setattr(sports_sync, "http_get", fake)
+    monkeypatch.setattr(
+        sports_sync, "get_sessionmaker", lambda: async_sessionmaker(sports_engine(), expire_on_commit=False)
+    )
+    await sports_sync.tick()
+    n = len(calls)
+    await sports_sync.tick()
+    assert n > 1 and len(calls) == n  # espera el intervalo normal antes de volver a pedir
+
+
 async def _admin(client: httpx.AsyncClient) -> httpx.AsyncClient:
     await admin_with_mfa(client)  # el nuevo inicio de sesión reemplaza la sesión del jugador
     return client

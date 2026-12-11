@@ -123,6 +123,7 @@ async def test_el_catalogo_exige_sesion_y_lista_blackjack_publicado(client: http
         "crash",
         "futbol_1x2",  # Fase 2: se publica; el catálogo de /games no lo lista (tiene su propia página)
         "futbol_boleto",
+        "futbol_boleto",  # versiones 1.0.0 y 1.1.0
     ]
     item = next(i for i in (await client.get(G)).json() if i["game_id"] == "blackjack")
     assert (item["variant_id"], item["min_bet"], item["max_bet"], item["instant"]) == (

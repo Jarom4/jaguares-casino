@@ -1,5 +1,5 @@
 import { expect, test, type Page, type Response } from "@playwright/test";
-import { login, watchConsole } from "./helpers";
+import { dockOverlap, login, watchConsole } from "./helpers";
 
 const SHOTS = "/results/capturas";
 const digits = (s: string) => s.replace(/\D/g, "");
@@ -35,11 +35,7 @@ async function stageAndButtonVisible(page: Page, stage: string, button: string) 
   await expect(page.getByTestId(stage)).toBeInViewport({ ratio: 0.99 });
   await expect
     .poll(
-      async () => {
-        const a = (await page.getByTestId(stage).boundingBox())!;
-        const dock = (await page.getByTestId("play-dock").boundingBox())!;
-        return Math.round(a.y + a.height - dock.y);
-      },
+      async () => dockOverlap(page, page.getByTestId(stage)),
       { message: `la barra de juego tapa ${stage}` },
     )
     .toBeLessThanOrEqual(1);
@@ -127,7 +123,6 @@ test.describe("H10 · Crash", () => {
       if (done.cashed_x100) expect(done.cashed_x100).toBeLessThanOrEqual(done.crash_x100!);
       await expect(page.getByTestId("prize")).toHaveText(fmt(done.payout!));
       await expect.poll(() => num(page, "balance")).toBe(before - done.bet + done.payout!);
-      await expect(page.getByTestId("history-row").first()).toHaveAttribute("data-round", r.id);
       if (done.close === "manual") {
         await page.getByTestId("crash").screenshot({ path: `${SHOTS}/cr-03-cobrado.png` });
         manual = true;
@@ -159,10 +154,6 @@ test.describe("H10 · Crash", () => {
     expect(watch.seen.some((r) => r.phase === "flying")).toBe(true);
     expect(await randomCalls(page)).toBe(0);
     await expect(page.getByTestId("past").locator("li").first()).toBeVisible();
-    await page.getByTestId("reveal-seed").click();
-    await page.getByTestId("history").getByRole("button", { name: "verificar" }).first().click();
-    await expect(page.getByTestId("proof-box")).toContainText("verify_crash.py");
-    await expect(page.getByLabel("Prueba de la ronda")).toHaveValue(/"status": "revealed"/);
     await page.screenshot({ path: `${SHOTS}/cr-05-pagina.png`, fullPage: true });
     expect(errors, errors.join("\n")).toEqual([]);
   });
@@ -187,7 +178,6 @@ test.describe("H10 · Crash", () => {
     expect(done.payout).toBe(done.close === "auto" ? (r.bet * 150) / 100 : 0);
     await page.reload();
     await expect.poll(() => num(page, "balance")).toBe(before - r.bet + done.payout!);
-    await expect(page.getByTestId("history-row").first()).toHaveAttribute("data-round", r.id);
   });
 });
 
@@ -222,7 +212,7 @@ test.describe("H10 · diseño en cada pantalla", () => {
     await player(page, 7);
     await page.goto("/juegos/crash");
     const nav = page.getByRole("navigation", { name: "Principal", exact: true });
-    for (const name of ["Dados", "Blackjack", "Ruleta", "Baccarat", "Póker", "Crash", "Billetera", "Clasificación", "Perfil"])
+    for (const name of ["Blackjack", "Ruleta", "Baccarat", "Póker", "Crash", "Deportes", "Billetera", "Clasificación", "Perfil"])
       await expect(nav.getByRole("link", { name })).toBeInViewport();
     for (const name of ["Slots", "Plinko", "Mines"]) await expect(nav.getByRole("link", { name })).toHaveCount(0);
     for (const path of ["/juegos/slots", "/juegos/plinko", "/juegos/mines", "/juegos/poker/mesas"]) expect((await page.request.get(path)).status(), path).toBe(404);

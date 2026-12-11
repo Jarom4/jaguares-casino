@@ -1,3 +1,4 @@
+import { fxRand } from "@/lib/fxRandom";
 /**
  * Sonidos del casino sintetizados en el navegador (Web Audio, sin archivos): fichas, cartas, ruleta, dados, monedas y
  * el murmullo del salón. El audio solo arranca después de que la persona toca la pantalla (regla de los navegadores)
@@ -92,7 +93,7 @@ export function unlockSound() {
   amb.connect(master);
   const noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
   const d = noise.getChannelData(0);
-  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  for (let i = 0; i < d.length; i++) d[i] = fxRand() * 2 - 1;
   S = { ctx, master, sfx, amb, noise, ambOn: false };
   startAmbience();
   emit();
@@ -131,7 +132,7 @@ function noiseBurst(t: number, dur: number, f: number, q: number, gain: number, 
   const { ctx } = S;
   const src = ctx.createBufferSource();
   src.buffer = S.noise;
-  src.playbackRate.value = 0.8 + Math.random() * 0.4;
+  src.playbackRate.value = 0.8 + fxRand() * 0.4;
   const bp = ctx.createBiquadFilter();
   bp.type = type;
   bp.frequency.setValueAtTime(f, t);
@@ -142,7 +143,7 @@ function noiseBurst(t: number, dur: number, f: number, q: number, gain: number, 
   g.gain.exponentialRampToValueAtTime(gain, t + Math.min(0.008, dur / 4));
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   src.connect(bp).connect(g).connect(S.sfx);
-  src.start(t, Math.random() * 1.5, dur + 0.05);
+  src.start(t, fxRand() * 1.5, dur + 0.05);
 }
 
 function tone(t: number, freq: number, dur: number, gain: number, type: OscillatorType = "sine", freqEnd?: number, dest?: AudioNode) {
@@ -168,9 +169,9 @@ const now = (delay = 0) => (S ? S.ctx.currentTime + delay : 0);
 export function sChip(count = 1, delay = 0) {
   if (!S) return;
   for (let i = 0; i < count; i++) {
-    const t = now(delay + i * (0.045 + Math.random() * 0.03));
-    noiseBurst(t, 0.05, 3200 + Math.random() * 1500, 5, 0.5);
-    tone(t, 2300 + Math.random() * 600, 0.05, 0.08, "triangle");
+    const t = now(delay + i * (0.045 + fxRand() * 0.03));
+    noiseBurst(t, 0.05, 3200 + fxRand() * 1500, 5, 0.5);
+    tone(t, 2300 + fxRand() * 600, 0.05, 0.08, "triangle");
     noiseBurst(t + 0.012, 0.035, 5200, 8, 0.18);
   }
 }
@@ -230,8 +231,8 @@ export function sWheel(dur = 4) {
 export function sDiceRoll() {
   if (!S) return;
   for (let i = 0; i < 6; i++) {
-    const t = now(i * 0.05 + Math.random() * 0.02);
-    noiseBurst(t, 0.03, 1800 + Math.random() * 800, 4, 0.25);
+    const t = now(i * 0.05 + fxRand() * 0.02);
+    noiseBurst(t, 0.03, 1800 + fxRand() * 800, 4, 0.25);
   }
 }
 export function sDiceLand() {
@@ -246,8 +247,8 @@ export function sDiceLand() {
 export function sCoins(n = 14, delay = 0) {
   if (!S) return;
   for (let i = 0; i < n; i++) {
-    const t = now(delay + i * 0.05 + Math.random() * 0.04);
-    const f = 2600 + Math.random() * 2200;
+    const t = now(delay + i * 0.05 + fxRand() * 0.04);
+    const f = 2600 + fxRand() * 2200;
     tone(t, f, 0.18, 0.05, "sine");
     tone(t, f * 2.76, 0.1, 0.02, "sine");
     noiseBurst(t, 0.03, 6000, 6, 0.1);
@@ -316,13 +317,13 @@ function startAmbience() {
   ambStop.push(() => { alive = false; });
   const scheduleChime = () => {
     if (!S || !alive) return;
-    const wait = 3500 + Math.random() * 6000;
+    const wait = 3500 + fxRand() * 6000;
     window.setTimeout(() => {
       if (!S || !alive) return;
       if (!document.hidden) {
         const t = S.ctx.currentTime;
-        if (Math.random() < 0.5) {
-          const base = [784, 988, 1175, 1319][Math.floor(Math.random() * 4)];
+        if (fxRand() < 0.5) {
+          const base = [784, 988, 1175, 1319][Math.floor(fxRand() * 4)];
           for (let i = 0; i < 3; i++) tone(t + i * 0.09, base * (1 + i * 0.25), 0.4, 0.012, "sine", undefined, S.amb);
         } else {
           for (let i = 0; i < 4; i++) {
@@ -338,7 +339,7 @@ function startAmbience() {
             gg.gain.exponentialRampToValueAtTime(0.05, tt + 0.005);
             gg.gain.exponentialRampToValueAtTime(0.0001, tt + 0.05);
             src2.connect(f).connect(gg).connect(S.amb);
-            src2.start(tt, Math.random(), 0.08);
+            src2.start(tt, fxRand(), 0.08);
           }
         }
       }
@@ -364,8 +365,8 @@ export function sDieKnock(strength = 1) {
   if (!S) return;
   const t = now();
   const s = Math.max(0.05, Math.min(1, strength));
-  noiseBurst(t, 0.035, 2600 + Math.random() * 900, 5, 0.55 * s);
-  tone(t, 820 + Math.random() * 200, 0.05, 0.12 * s, "triangle", 520);
+  noiseBurst(t, 0.035, 2600 + fxRand() * 900, 5, 0.55 * s);
+  tone(t, 820 + fxRand() * 200, 0.05, 0.12 * s, "triangle", 520);
   tone(t, 130, 0.09, 0.3 * s, "sine", 70);
 }
 
@@ -377,7 +378,7 @@ function ambLoop(type: BiquadFilterType, freq: number, q: number, gain: number):
   const src = ctx.createBufferSource();
   src.buffer = S.noise;
   src.loop = true;
-  src.playbackRate.value = 0.9 + Math.random() * 0.2;
+  src.playbackRate.value = 0.9 + fxRand() * 0.2;
   const f = ctx.createBiquadFilter();
   f.type = type;
   f.frequency.value = freq;
@@ -385,7 +386,7 @@ function ambLoop(type: BiquadFilterType, freq: number, q: number, gain: number):
   const g = ctx.createGain();
   g.gain.value = gain;
   src.connect(f).connect(g).connect(S.amb);
-  src.start(0, Math.random() * 1.5);
+  src.start(0, fxRand() * 1.5);
   ambStop.push(() => src.stop(), () => g.disconnect());
   return { g, f };
 }
@@ -434,11 +435,11 @@ function startJungle() {
       if (!S || !alive) return;
       if (!document.hidden) {
         const t = S.ctx.currentTime;
-        const n = 1 + Math.floor(Math.random() * 3);
-        for (let i = 0; i < n; i++) ambTick(t + i * (0.02 + Math.random() * 0.05), 2200 + Math.random() * 3000, 0.018 + Math.random() * 0.03);
+        const n = 1 + Math.floor(fxRand() * 3);
+        for (let i = 0; i < n; i++) ambTick(t + i * (0.02 + fxRand() * 0.05), 2200 + fxRand() * 3000, 0.018 + fxRand() * 0.03);
       }
       crackle();
-    }, 90 + Math.random() * 420);
+    }, 90 + fxRand() * 420);
   };
   crackle();
   const owl = () => {
@@ -451,7 +452,7 @@ function startJungle() {
         tone(t + 0.46, 405, 0.5, 0.032, "sine", 360, S.amb);
       }
       owl();
-    }, 9000 + Math.random() * 12000);
+    }, 9000 + fxRand() * 12000);
   };
   owl();
 }
@@ -468,9 +469,9 @@ function ambTick(t: number, freq: number, gain: number) {
   const g = S.ctx.createGain();
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(gain, t + 0.003);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.03 + Math.random() * 0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.03 + fxRand() * 0.03);
   src.connect(f).connect(g).connect(S.amb);
-  src.start(t, Math.random() * 1.5, 0.08);
+  src.start(t, fxRand() * 1.5, 0.08);
 }
 
 /** Tambor ceremonial: golpe grave de cuero; `strength` de 0 a 1. */
@@ -503,9 +504,9 @@ export function sTorchIgnite(strength = 1, pitch = 1) {
   g.gain.exponentialRampToValueAtTime(0.32 * s, t + 0.12);
   g.gain.exponentialRampToValueAtTime(0.0001, t + 0.75);
   src.connect(f).connect(g).connect(S.sfx);
-  src.start(t, Math.random() * 1.2, 0.85);
+  src.start(t, fxRand() * 1.2, 0.85);
   tone(t, 62, 0.3, 0.22 * s, "sine", 40);
-  for (let i = 0; i < 4; i++) noiseBurst(t + 0.15 + Math.random() * 0.4, 0.03, 2500 + Math.random() * 2500, 3, 0.06 * s);
+  for (let i = 0; i < 4; i++) noiseBurst(t + 0.15 + fxRand() * 0.4, 0.03, 2500 + fxRand() * 2500, 3, 0.06 * s);
 }
 
 /** El santuario se ilumina: retumbo hondo y un acorde cálido que crece despacio, con un brillo de campanas. */

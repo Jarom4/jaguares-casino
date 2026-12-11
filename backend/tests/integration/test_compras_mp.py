@@ -6,7 +6,6 @@ import asyncio
 import hashlib
 import hmac
 import itertools
-import uuid
 from typing import Any
 
 import httpx
@@ -69,11 +68,21 @@ class FakeMP:
     def mp_search(self, ref: str) -> list[dict[str, Any]]:
         return [dict(p) for p in self.payments.values() if p["external_reference"] == ref]
 
+    refunds: list[str]
+    refund_fails = False
+
+    def mp_refund(self, *, payment_id: str, purchase_id: str) -> dict[str, Any]:
+        if self.refund_fails:
+            raise gateway.GatewayError("mp_rejected", 502)
+        self.refunds = [*getattr(self, "refunds", []), payment_id]
+        self.payments[payment_id]["status"] = "refunded"  # devolución total
+        return {"status": "approved"}
+
 
 @pytest.fixture
 def mp(monkeypatch: pytest.MonkeyPatch) -> FakeMP:
     fake = FakeMP()
-    for name in ("health", "mp_create_preference", "mp_get_payment", "mp_search"):
+    for name in ("health", "mp_create_preference", "mp_get_payment", "mp_search", "mp_refund"):
         monkeypatch.setattr(gateway, name, getattr(fake, name))
     return fake
 
@@ -238,8 +247,13 @@ async def test_aviso_falso_no_acredita(client: httpx.AsyncClient, mp: FakeMP) ->
         assert r.status_code == 200 and r.json()["result"] == "ignored", fake_id
     # un aviso con cuerpo inventado («approved», monto) no sirve: solo cuenta lo que diga la API
     async with mp_client() as c:
-        r = await c.post(W, json={"type": "payment", "data": {"id": "999999999", "status": "approved",
-                                                              "external_reference": cid, "transaction_amount": 100}})
+        r = await c.post(
+            W,
+            json={
+                "type": "payment",
+                "data": {"id": "999999999", "status": "approved", "external_reference": cid, "transaction_amount": 100},
+            },
+        )
     assert r.json()["result"] == "ignored"
     assert await status_of(cid) == "pendiente" and (await balances(uid))[0] == START
 
@@ -269,7 +283,9 @@ async def test_maximo_diario(client: httpx.AsyncClient, mp: FakeMP) -> None:
     assert (await client.get(C)).json()["used_today_mxn"] == 500
 
 
-async def test_limite_de_intentos_por_hora(client: httpx.AsyncClient, mp: FakeMP, monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_limite_de_intentos_por_hora(
+    client: httpx.AsyncClient, mp: FakeMP, monkeypatch: pytest.MonkeyPatch
+) -> None:
     monkeypatch.setattr(get_settings(), "max_diario_mxn", 100_000)
     p = await player(client)
     codes = [(await buy(client, p, 50)).status_code for _ in range(11)]
@@ -354,3 +370,66 @@ async def test_la_base_rechaza_fichas_sin_compra_acreditada(client: httpx.AsyncC
             await db.execute(text("UPDATE chip_purchases SET status = 'devuelta' WHERE id = :i"), {"i": cid})
             await db.commit()
     assert (await balances(uid))[0] == START
+
+
+# ------------------------------------------------------------------------------------------------ devolver mi depósito
+async def refund(client: httpx.AsyncClient, p: dict[str, Any], purchase_id: str) -> httpx.Response:
+    return await client.post(f"{C}/{purchase_id}/devolver", headers=p["csrf"])
+
+
+async def test_devolver_regresa_el_pago_completo_y_retira_las_fichas(client: httpx.AsyncClient, mp: FakeMP) -> None:
+    p = await player(client)
+    uid = await user_id_of(p["email"])
+    cid = (await buy(client, p, 100)).json()["purchase_id"]
+    pid = mp.pay(cid)
+    await check(client, p, cid)
+    assert (await balances(uid))[0] == START + 2000
+    r = await refund(client, p, cid)
+    assert r.status_code == 200, r.text
+    assert r.json()["status"] == "devuelta" and r.json()["chips_removed"] == 2000
+    assert mp.refunds == [pid]  # se devolvió ESE pago, completo
+    assert (await balances(uid))[0] == START
+    for _ in range(2):  # repetir no vuelve a pedir la devolución ni retira de más
+        assert (await refund(client, p, cid)).json()["status"] == "devuelta"
+    assert mp.refunds == [pid] and (await balances(uid))[0] == START
+
+
+async def test_devolver_tras_perder_regresa_el_dinero_y_retira_lo_que_queda(
+    client: httpx.AsyncClient, mp: FakeMP
+) -> None:
+    p = await player(client)
+    uid = await user_id_of(p["email"])
+    cid = (await buy(client, p, 100)).json()["purchase_id"]
+    mp.pay(cid)
+    await check(client, p, cid)
+    await spend(uid, START + 1500)  # perdió casi todo jugando
+    r = await refund(client, p, cid)
+    assert r.json()["status"] == "devuelta" and r.json()["chips_removed"] == 500
+    assert (await balances(uid))[0] == 0
+
+
+async def test_solo_se_devuelve_una_compra_propia_y_acreditada(
+    client: httpx.AsyncClient, make_client: Any, mp: FakeMP
+) -> None:
+    p = await player(client)
+    cid = (await buy(client, p, 100)).json()["purchase_id"]
+    r = await refund(client, p, cid)  # pendiente: no hay pago que devolver
+    assert r.status_code == 409 and r.json()["error"]["code"] == "purchase_not_refundable"
+    mp.pay(cid)
+    await check(client, p, cid)
+    async with make_client() as other:
+        q = await player(other)
+        assert (await refund(other, q, cid)).status_code == 404
+    assert getattr(mp, "refunds", []) == [] and await status_of(cid) == "acreditada"
+
+
+async def test_si_mercado_pago_falla_no_se_retiran_fichas(client: httpx.AsyncClient, mp: FakeMP) -> None:
+    p = await player(client)
+    uid = await user_id_of(p["email"])
+    cid = (await buy(client, p, 100)).json()["purchase_id"]
+    mp.pay(cid)
+    await check(client, p, cid)
+    mp.refund_fails = True
+    r = await refund(client, p, cid)
+    assert r.status_code == 503 and r.json()["error"]["code"] == "payments_unavailable"
+    assert await status_of(cid) == "acreditada" and (await balances(uid))[0] == START + 2000

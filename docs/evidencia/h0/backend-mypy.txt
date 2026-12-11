@@ -1,4 +1,5 @@
 ﻿$ mypy
-Success: no issues found in 127 source files
+app/modules/sports/apifootball.py:136: error: Argument 1 to "float" has incompatible type "Any | None"; expected "str | Buffer | SupportsFloat | SupportsIndex"  [arg-type]
+Found 1 error in 1 file (checked 130 source files)
 
-[exit=0]
+[exit=1]

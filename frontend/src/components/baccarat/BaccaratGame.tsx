@@ -312,7 +312,7 @@ export function BaccaratGame() {
   const status = phase === "betting" ? "Hagan sus apuestas" : phase === "sending" ? "No va más…" : phase === "dealing" ? "Repartiendo" : "Ronda terminada";
 
   return (
-    <div className="space-y-6">
+    <div className="game-split space-y-6">
       <section ref={stageRef} aria-label="Mesa de Baccarat" className="bj-table relative scroll-mt-20 overflow-hidden rounded-3xl border border-ink-700/80 p-3 shadow-panel sm:p-6">
         <div className="bg-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
         <div className="relative flex flex-wrap items-center justify-between gap-3 px-1">

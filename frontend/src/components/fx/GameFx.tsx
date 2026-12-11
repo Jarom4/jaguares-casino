@@ -13,6 +13,7 @@
  */
 import { useEffect, useRef } from "react";
 import { sCardFlip, sCardSlide, sCardSnap, sChip, sClick, sDiceRoll, sLose, sPush, sWheel, sWin } from "@/lib/sound";
+import { fxRand } from "@/lib/fxRandom";
 
 type Kind = "coin" | "chip" | "confetti" | "spark" | "ring" | "text" | "fly";
 type P = {
@@ -23,8 +24,8 @@ type P = {
 
 const CHIP_COLORS = ["#a3182c", "#0e93ac", "#3b8f57", "#7a49c4", "#c0702f", "#262b34"];
 const CONFETTI = ["#f0d696", "#d6b266", "#fff6d8", "#a3182c", "#3fe0a5", "#e0a74b"];
-const rnd = (a: number, b: number) => a + Math.random() * (b - a);
-const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+const rnd = (a: number, b: number) => a + fxRand() * (b - a);
+const pick = <T,>(a: T[]) => a[Math.floor(fxRand() * a.length)];
 
 function coinSprite(): HTMLCanvasElement {
   const c = document.createElement("canvas");
@@ -177,7 +178,7 @@ export function GameFx() {
     const fountain = (x: number, y: number, scale: number) => {
       const n = Math.round(46 * scale);
       for (let i = 0; i < n; i++) {
-        const isCoin = Math.random() < 0.55;
+        const isCoin = fxRand() < 0.55;
         const a = rnd(-Math.PI * 0.9, -Math.PI * 0.1);
         const s = rnd(420, 900) * Math.min(1.25, 0.85 + scale * 0.15);
         add({
@@ -203,7 +204,7 @@ export function GameFx() {
         for (let i = 0; i < 60; i++) {
           const a = side < 0 ? rnd(-1.35, -0.75) : rnd(-Math.PI + 0.75, -Math.PI + 1.35);
           const s = rnd(700, 1250);
-          const c = Math.random() < 0.4;
+          const c = fxRand() < 0.4;
           add({
             k: c ? "coin" : "confetti", x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, g: c ? 1300 : 600, drag: c ? 0.2 : 1.4,
             life: rnd(2.4, 3.6), size: c ? rnd(22, 32) : rnd(8, 13), rot: rnd(0, 6), vr: rnd(-8, 8), flip: rnd(0, 6),

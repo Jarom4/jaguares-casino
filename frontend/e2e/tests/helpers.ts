@@ -1,6 +1,6 @@
 import { createHmac, randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { expect, type APIRequestContext, type Page } from "@playwright/test";
+import { expect, type APIRequestContext, type Locator, type Page } from "@playwright/test";
 
 export const PASSWORD = "mi gato come pescado los jueves por la tarde";
 export const NEW_PASSWORD = "otra frase larga y muy distinta 2026!";
@@ -86,8 +86,20 @@ export async function registerAndVerify(
 }
 
 export async function login(page: Page, email: string, password = PASSWORD) {
+  // el aviso «Esto es una demo» de la portada ya se vio (se muestra una vez por sesión y tapa la página)
+  await page.addInitScript(() => sessionStorage.setItem("vc_aviso_demo_visto", "1"));
   await page.goto("/entrar");
-  await page.getByLabel("Correo electrónico").fill(email);
+  await page.getByLabel("Usuario o correo").fill(email);
   await page.getByLabel("Contraseña", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Entrar", exact: true }).click();
+}
+
+/** Píxeles en que la barra de juego se encima sobre `target` (0 = no lo tapa). La barra puede ir debajo de la mesa
+ *  (teléfono) o a un lado (escritorio, todo en una pantalla): lo que importa es que no se encimen. */
+export async function dockOverlap(page: Page, target: Locator): Promise<number> {
+  const a = (await target.boundingBox())!;
+  const d = (await page.getByTestId("play-dock").boundingBox())!;
+  const w = Math.min(a.x + a.width, d.x + d.width) - Math.max(a.x, d.x);
+  const h = Math.min(a.y + a.height, d.y + d.height) - Math.max(a.y, d.y);
+  return w > 1 && h > 0 ? Math.round(h) : 0;
 }

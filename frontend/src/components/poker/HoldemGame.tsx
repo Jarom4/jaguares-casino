@@ -85,7 +85,10 @@ export function HoldemGame() {
       : wallet && amount * 3 > wallet.available
         ? `Para repartir necesitas ${credits(amount * 3)} disponibles (ante más lo que cuesta igualar).`
         : null;
-  const canDeal = !busy && !inPlay && !dealing && (!finished || resultShown) && !amountError && !!item && !!wallet && !offline;
+  const canPlay = !busy && !inPlay && !dealing && (!finished || resultShown) && !!item && !!wallet && !offline;
+  const canDeal = canPlay && !amountError;
+  const [lastBet, setLastBet] = useState<number | null>(null); // «Repetir apuesta»: la última que el servidor aceptó
+  const canRepeat = canPlay && lastBet !== null && !!wallet && lastBet * 3 <= wallet.available;
 
   const loadWallet = useCallback(async () => {
     try {
@@ -209,8 +212,8 @@ export function HoldemGame() {
   });
   const fresh = (k: string) => !seen.current.has(k);
 
-  async function deal() {
-    if (busyRef.current || !canDeal) return;
+  async function deal(bet: number = amount) {
+    if (busyRef.current || !(bet === amount ? canDeal : canRepeat)) return;
     busyRef.current = true;
     setBusy("deal");
     setError(null);
@@ -219,14 +222,15 @@ export function HoldemGame() {
     // solo si la mesa no está a la vista (evita el salto en cada apuesta)
     const sr = stageRef.current?.getBoundingClientRect();
     if (sr && (sr.top < -sr.height * 0.25 || sr.top > window.innerHeight * 0.5)) stageRef.current?.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
-    if (!dealKey.current || dealKey.current.bet !== amount) dealKey.current = { key: crypto.randomUUID(), bet: amount };
+    if (!dealKey.current || dealKey.current.bet !== bet) dealKey.current = { key: crypto.randomUUID(), bet };
     try {
       const r = await api<HoldemRound>(`/api/v1/games/${GAME}/hands`, {
         method: "POST",
         csrf,
         idempotencyKey: dealKey.current.key,
-        body: { variant_id: item?.variant_id, bet: amount },
+        body: { variant_id: item?.variant_id, bet },
       });
+      setLastBet(bet);
       dealKey.current = null;
       setRevealed(false);
       setResultShown(false);
@@ -333,7 +337,7 @@ export function HoldemGame() {
     );
 
   return (
-    <div className="space-y-6">
+    <div className="game-split space-y-6">
       {/* ------------------------------------------------------------------ mesa */}
       <section ref={stageRef} aria-label="Mesa de Póker" className="bj-table holdem relative scroll-mt-20 overflow-hidden rounded-3xl border border-ink-700/80 p-4 shadow-panel sm:p-8">
         <div className="bg-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
@@ -521,6 +525,11 @@ export function HoldemGame() {
         <Button data-testid="deal" onClick={() => void deal()} disabled={!canDeal} loading={busy === "deal"} variant="copper" className={cx("min-h-14 w-full text-base", inPlay && "!hidden")}>
           {busy === "deal" ? "Repartiendo…" : round && !inPlay ? `Nueva mano · ante ${Number.isFinite(amount) ? credits(amount) : "—"}` : `Repartir · ante ${Number.isFinite(amount) ? credits(amount) : "—"}`}
         </Button>
+        {lastBet !== null && !inPlay && (
+          <Button data-testid="repeat" variant="ghost" className="min-h-11 w-full text-sm" disabled={!canRepeat} onClick={() => { setAmountText(String(lastBet)); void deal(lastBet); }}>
+            Repetir apuesta · {credits(lastBet)}
+          </Button>
+        )}
       </div>
 
       <div className="mx-auto w-full max-w-3xl">

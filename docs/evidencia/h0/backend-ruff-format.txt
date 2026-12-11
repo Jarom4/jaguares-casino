@@ -1,4 +1,38 @@
 ﻿$ ruff format --check .
-250 files already formatted
+unformatted: File would be reformatted
+   --> app/core/config.py:148:43
+    |
+147 |     sports_odds_interval_minutes: int = 720  # /odds: 1 petici├│n por p├ígina de 10 partidos y liga
+    -     sports_scores_interval_minutes: int = 180  # resultados de hasta 20 partidos por petici├│n; solo con boletos pendientes
+148 +     sports_scores_interval_minutes: int = (
+149 +         180  # resultados de hasta 20 partidos por petici├│n; solo con boletos pendientes
+150 +     )
+151 |     sports_reserve_credits: int = 15  # por debajo de estas peticiones restantes en el d├¡a solo se piden resultados
+    |
 
-[exit=0]
+unformatted: File would be reformatted
+   --> app/modules/sports/apifootball.py:119:21
+    |
+118 |         if bet.get("name") == H2H_BET:
+    -             outs = [{"name": names[v["value"]], "price": float(v["odd"])} for v in values if _ok(v) and v["value"] in names]
+119 +             outs = [
+120 +                 {"name": names[v["value"]], "price": float(v["odd"])} for v in values if _ok(v) and v["value"] in names
+121 +             ]
+122 |             out.append({"key": "h2h", "outcomes": outs})
+    |
+
+unformatted: File would be reformatted
+   --> tests/integration/test_sports.py:386:21
+    |
+385 |         if path == "/odds":
+    -             item = {"fixture": {"id": fid}, "bookmakers": [book(8, "1.95", "3.60", "4.20"), book(6, "2.10", "3.40", "4.50")]}
+386 +             item = {
+387 +                 "fixture": {"id": fid},
+388 +                 "bookmakers": [book(8, "1.95", "3.60", "4.20"), book(6, "2.10", "3.40", "4.50")],
+389 +             }
+390 |             return sports_sync.Reply(200, {"errors": [], "paging": {"current": 1, "total": 1},
+    |
+
+3 files would be reformatted, 253 files already formatted
+
+[exit=1]

@@ -17,8 +17,8 @@ from app.api.v1.admin_panel import router as admin_panel_router
 from app.api.v1.arcade import router as arcade_router
 from app.api.v1.auth import router as auth_router
 from app.api.v1.games import router as games_router
-from app.api.v1.pagos import router as pagos_router
 from app.api.v1.me import router as me_router
+from app.api.v1.pagos import router as pagos_router
 from app.api.v1.sports import router as sports_router
 from app.api.v1.wallet import router as wallet_router
 from app.core.config import get_settings

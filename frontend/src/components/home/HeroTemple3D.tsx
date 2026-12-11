@@ -25,6 +25,7 @@ import piedra from "@/assets/templo/piedra.webp";
 import friso from "@/assets/templo/friso.webp";
 import { flameTexture, glowTexture } from "@/components/fx/Temple3D";
 import { sTempleDrum, sTempleReveal, sTorchIgnite } from "@/lib/sound";
+import { fxRand } from "@/lib/fxRandom";
 
 const smooth = (a: number, b: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
@@ -186,8 +187,8 @@ export function HeroTemple3D() {
     const NS = 900;
     const sp = new Float32Array(NS * 3);
     for (let i = 0; i < NS; i++) {
-      const th = Math.random() * Math.PI * 2;
-      const ph = Math.random() * 0.48 * Math.PI; // solo arriba del horizonte
+      const th = fxRand() * Math.PI * 2;
+      const ph = fxRand() * 0.48 * Math.PI; // solo arriba del horizonte
       sp[i * 3] = 180 * Math.cos(ph) * Math.sin(th);
       sp[i * 3 + 1] = 20 + 160 * Math.sin(ph);
       sp[i * 3 + 2] = -180 * Math.cos(ph) * Math.cos(th);
@@ -380,10 +381,10 @@ export function HeroTemple3D() {
       disposables.push(mat);
       const m = new THREE.Mesh(rayGeo, mat);
       m.position.set(0, 1.7, 4.1);
-      m.scale.set(0.9 + Math.random() * 1.1, 11 + Math.random() * 6, 1);
-      m.rotation.set(-Math.PI / 2 + 0.55 + (Math.random() - 0.5) * 0.35, 0, ((i - 3) / 3) * 0.55);
+      m.scale.set(0.9 + fxRand() * 1.1, 11 + fxRand() * 6, 1);
+      m.rotation.set(-Math.PI / 2 + 0.55 + (fxRand() - 0.5) * 0.35, 0, ((i - 3) / 3) * 0.55);
       shrine.add(m);
-      rays.push({ m, mat, seed: Math.random() * 10 });
+      rays.push({ m, mat, seed: fxRand() * 10 });
     }
     // haz de luz que sale de la puerta hacia el cielo
     const beamGeo = new THREE.CylinderGeometry(0.6, 3.2, 60, 24, 1, true);
@@ -427,7 +428,7 @@ export function HeroTemple3D() {
         fire.position.set(x, y + 1.1, z);
         halo.position.set(x, y + 1, z);
         scene.add(fire, halo);
-        const tc: Torch = { fire, halo, bx: x, at: 0.9 + i * 0.22, seed: Math.random() * 100, size };
+        const tc: Torch = { fire, halo, bx: x, at: 0.9 + i * 0.22, seed: fxRand() * 100, size };
         addCore(tc);
         torches.push(tc);
       }
@@ -443,7 +444,7 @@ export function HeroTemple3D() {
       fire.position.set(side * 10, 3.6, BASE / 2 + 8);
       halo.position.set(side * 10, 3.4, BASE / 2 + 8);
       scene.add(fire, halo);
-      const tc: Torch = { fire, halo, bx: side * 10, at: 0.55, seed: Math.random() * 100, size: 3.6 };
+      const tc: Torch = { fire, halo, bx: side * 10, at: 0.55, seed: fxRand() * 100, size: 3.6 };
       addCore(tc);
       torches.push(tc);
     }
@@ -453,11 +454,11 @@ export function HeroTemple3D() {
     const pos = new Float32Array(N * 3);
     const vel = new Float32Array(N);
     const resetEmber = (i: number, anywhere: boolean) => {
-      const t = torches[(Math.random() * torches.length) | 0];
-      pos[i * 3] = t.fire.position.x + (Math.random() - 0.5) * 1.2;
-      pos[i * 3 + 1] = anywhere ? t.fire.position.y + Math.random() * 14 : t.fire.position.y;
-      pos[i * 3 + 2] = t.fire.position.z + (Math.random() - 0.5) * 1.2;
-      vel[i] = 0.9 + Math.random() * 1.8;
+      const t = torches[(fxRand() * torches.length) | 0];
+      pos[i * 3] = t.fire.position.x + (fxRand() - 0.5) * 1.2;
+      pos[i * 3 + 1] = anywhere ? t.fire.position.y + fxRand() * 14 : t.fire.position.y;
+      pos[i * 3 + 2] = t.fire.position.z + (fxRand() - 0.5) * 1.2;
+      vel[i] = 0.9 + fxRand() * 1.8;
     };
     for (let i = 0; i < N; i++) resetEmber(i, true);
     const emberGeo = new THREE.BufferGeometry();
@@ -476,7 +477,7 @@ export function HeroTemple3D() {
       disposables.push(mat);
       const s = new THREE.Sprite(mat);
       scene.add(s);
-      mists.push({ s, mat, u: i / 18, side: (Math.random() - 0.5) * 2, speed: 0.045 + Math.random() * 0.03 });
+      mists.push({ s, mat, u: i / 18, side: (fxRand() - 0.5) * 2, speed: 0.045 + fxRand() * 0.03 });
     }
 
     // ---------------------------------------------------------------- noche en la selva
@@ -654,7 +655,7 @@ export function HeroTemple3D() {
         m.u += dt * m.speed;
         if (m.u > 1) {
           m.u -= 1;
-          m.side = (Math.random() - 0.5) * 2;
+          m.side = (fxRand() - 0.5) * 2;
         }
         m.s.position.lerpVectors(mistFrom, mistTo, m.u);
         m.s.position.x += m.side * (1 + m.u * 4) + Math.sin(t * 0.7 + m.side * 5) * 0.4;

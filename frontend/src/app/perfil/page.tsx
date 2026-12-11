@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FitToScreen } from "@/components/fx/FitToScreen";
 import Link from "next/link";
 import { PasswordForm } from "@/components/forms/PasswordForm";
 import { ProfileForm } from "@/components/forms/ProfileForm";
@@ -18,7 +19,8 @@ export default async function ProfilePage() {
   const initial = (me.alias.trim()[0] ?? "J").toUpperCase();
 
   return (
-    <div className="space-y-10">
+    <FitToScreen>
+    <div className="space-y-10 lg:space-y-5">
       {/* ------------------------------------------------------------------ tarjeta de socio */}
       <section className="member-card animate-rise" aria-label="Tarjeta de socio">
         <div className="member-sheen" aria-hidden="true" />
@@ -147,5 +149,6 @@ export default async function ProfilePage() {
 
       <p className="text-center text-xs text-frost-500">Juega con moderación: los créditos son exclusivamente virtuales y no tienen valor real.</p>
     </div>
+    </FitToScreen>
   );
 }

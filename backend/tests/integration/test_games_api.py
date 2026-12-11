@@ -122,6 +122,7 @@ async def test_el_catalogo_de_produccion_esta_vacio_y_no_lista_herramientas_de_p
         "crash",
         "futbol_1x2",
         "futbol_boleto",
+        "futbol_boleto",  # versiones 1.0.0 y 1.1.0
     ]  # los juegos reales
     p = await player(client)
     r = await client.get(G)

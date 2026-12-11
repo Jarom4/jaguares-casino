@@ -79,7 +79,9 @@ def _error(exc: Exception) -> NoReturn:
     if isinstance(exc, gateway.GatewayError):
         if exc.code == "not_configured":
             raise AppError(503, "purchases_disabled", "La compra de fichas no está activada.") from exc
-        raise AppError(503, "payments_unavailable", "No se pudo hablar con Mercado Pago. Intenta en un momento.") from exc
+        raise AppError(
+            503, "payments_unavailable", "No se pudo hablar con Mercado Pago. Intenta en un momento."
+        ) from exc
     if isinstance(exc, WalletNotFound):
         raise AppError(404, "wallet_not_found", "No encontramos tu billetera.") from exc
     raise exc
@@ -129,6 +131,18 @@ async def check_purchase(
         _error(exc)
 
 
+@router.post("/compras/{purchase_id}/devolver", response_model=PurchaseOut)
+async def refund_purchase(
+    purchase_id: uuid.UUID, ctx: Ctx = Depends(get_ctx), auth: Auth = Depends(mutating_auth)
+) -> PurchaseOut:
+    """Devuelve el pago completo en Mercado Pago y retira las fichas de esa compra."""
+    await ratelimit.hit(f"pagos:devolver:{auth.user.id}", limit=10, window_seconds=3600)
+    try:
+        return _out(await mp.refund_purchase(auth.user.id, purchase_id, _meta(auth, ctx)))
+    except Exception as exc:  # noqa: BLE001
+        _error(exc)
+
+
 @router.post(WEBHOOK_PATH.removeprefix("/api/pagos"))
 async def webhook(request: Request, ctx: Ctx = Depends(get_ctx)) -> dict[str, Any]:
     await ratelimit.hit(f"pagos:webhook:{ctx.ip}", limit=120, window_seconds=60)
@@ -138,7 +152,8 @@ async def webhook(request: Request, ctx: Ctx = Depends(get_ctx)) -> dict[str, An
     except ValueError:
         body = {}
     body = body if isinstance(body, dict) else {}
-    data = body.get("data") if isinstance(body.get("data"), dict) else {}
+    raw_data = body.get("data")
+    data: dict[str, Any] = raw_data if isinstance(raw_data, dict) else {}
     kind = q.get("type") or q.get("topic") or str(body.get("type") or body.get("topic") or "")
     data_id = q.get("data.id") or q.get("id") or str(data.get("id") or "")
 

@@ -12,7 +12,7 @@ export default async function RegisterPage() {
   return (
     <AuthShell
       title="Crea tu cuenta"
-      subtitle="Créditos virtuales. Sin dinero real."
+      subtitle="Créditos virtuales. No se cambian por dinero."
       footer={
         me ? undefined : (
         <>

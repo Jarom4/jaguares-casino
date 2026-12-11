@@ -21,6 +21,7 @@ import * as THREE from "three";
 import { splitChips } from "@/components/cards/Chips";
 import { markGameBusy } from "@/lib/fx3d";
 import { sChip } from "@/lib/sound";
+import { fxRand } from "@/lib/fxRandom";
 
 // ------------------------------------------------------------------ texturas dibujadas con canvas
 const CW = 256;
@@ -243,7 +244,7 @@ function feltCanvas(): HTMLCanvasElement {
   const g = c.getContext("2d")!;
   const img = g.createImageData(512, 512);
   for (let i = 0; i < img.data.length; i += 4) {
-    const n = Math.random();
+    const n = fxRand();
     const f = 0.9 + n * 0.16;
     img.data[i] = 14 * f;
     img.data[i + 1] = 92 * f;
@@ -254,8 +255,8 @@ function feltCanvas(): HTMLCanvasElement {
   // fibras
   g.globalAlpha = 0.05;
   for (let i = 0; i < 2500; i++) {
-    g.strokeStyle = Math.random() < 0.5 ? "#fff" : "#000";
-    const x = Math.random() * 512, y = Math.random() * 512, a = Math.random() * Math.PI;
+    g.strokeStyle = fxRand() < 0.5 ? "#fff" : "#000";
+    const x = fxRand() * 512, y = fxRand() * 512, a = fxRand() * Math.PI;
     g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 6, y + Math.sin(a) * 6); g.stroke();
   }
   return c;
@@ -479,7 +480,7 @@ export function Table3D({ kind = "blackjack" }: { kind?: "blackjack" | "baccarat
       group.add(f, b);
       scene.add(group);
       const side = el.getAttribute("data-sideways") === "true";
-      return { el, group, face, back, code, up, anim: null, target: new THREE.Vector3(), scale: 1, tilt: (Math.random() - 0.5) * 0.06 + (side ? Math.PI / 2 : 0), side };
+      return { el, group, face, back, code, up, anim: null, target: new THREE.Vector3(), scale: 1, tilt: (fxRand() - 0.5) * 0.06 + (side ? Math.PI / 2 : 0), side };
     };
     const ease = (u: number) => 1 - (1 - u) ** 3;
 
@@ -513,7 +514,7 @@ export function Table3D({ kind = "blackjack" }: { kind?: "blackjack" | "baccarat
         if (!geo) { geo = new THREE.CylinderGeometry(0.5, 0.5, h, 40); chipGeoCache.set(1, geo); }
         const m = new THREE.Mesh(geo, chipMat(d));
         m.position.y = h / 2 + i * h;
-        m.rotation.y = Math.random() * Math.PI * 2;
+        m.rotation.y = fxRand() * Math.PI * 2;
         m.castShadow = m.receiveShadow = true;
         m.userData.i = i;
         group.add(m);

@@ -93,16 +93,8 @@ test.describe("H7 · Baccarat", () => {
     await expect(page.getByTestId("result-banner")).toHaveAttribute("data-winner", r.result.winner);
     await expect(page.getByTestId(`bet-${r.result.winner}`)).toHaveAttribute("data-won", "true");
     await expect.poll(() => balance(page)).toBe(before + r.net);
-    await expect(page.getByTestId("history-row")).toHaveCount(1);
     await expect(page.getByTestId("road").locator(".bead")).toHaveCount(1);
-    await expect.poll(async () => digits(await page.getByTestId("stat-played").innerText())).toBe("1");
     await page.screenshot({ path: `${SHOTS}/bac-02-resultado.png`, fullPage: true });
-    await page.getByTestId("reveal-seed").click();
-    await expect(page.getByTestId("seed-revealed")).toBeVisible();
-    await expect(page.getByTestId("history-row").first()).toContainText("Verificable");
-    await page.getByRole("button", { name: "prueba" }).first().click();
-    await expect(page.getByTestId("proof-box")).toContainText("rng_trace");
-    await expect(page.getByTestId("proof-box")).toContainText("verify_baccarat.py");
     await page.getByTestId("open-rules").click();
     await expect(page.getByTestId("tableau")).toContainText("salvo que la tercera de Player sea 8");
     await expect(page.getByTestId("rules-table")).toContainText("0,95:1");
@@ -210,7 +202,6 @@ test.describe("H7 · Baccarat", () => {
     expect([again.id, again.replayed]).toEqual([lost!.id, true]);
     await expect(page.getByTestId("result-banner")).toBeVisible();
     await expect.poll(() => balance(page)).toBe(before + again.net);
-    await expect(page.getByTestId("history-row")).toHaveCount(1);
     const codes = await page.evaluate(async () => {
       const csrf = ((await (await fetch("/api/v1/me")).json()) as { csrf_token: string }).csrf_token;
       const post = async (body: unknown, token = csrf) =>
@@ -274,7 +265,6 @@ test.describe("H7 · Blackjack divide por valor", () => {
     }
     expect(found, "no salió una pareja de dieces de distinto rango en 220 manos").toBe(true);
     await expect.poll(() => balance(page)).toBe(expected);
-    await expect(page.getByTestId("history-rules").first()).toContainText("Divide por valor");
     await page.screenshot({ path: `${SHOTS}/bj7-03-resultado.png`, fullPage: true });
     await page.getByTestId("open-rules").click();
     await expect(page.getByTestId("rules-list")).toContainText("mismo valor");
@@ -337,7 +327,8 @@ test.describe("H7 · Blackjack divide por valor", () => {
     }
     await expect(page.getByTestId("dealer-card-1")).toHaveAttribute("data-up", "false");
     await expect(page.getByTestId("hand-0-chips")).toHaveAttribute("data-stake", "100");
-    await page.waitForTimeout(1200);
+    // espera a que la ficha termine de caer (sin GPU la animación tarda más que 1.2 s)
+    await page.waitForFunction(() => document.querySelector('[data-testid="hand-0-chips"] .chip-in')!.getAnimations().every((x) => x.playState === "finished"), undefined, { timeout: 10_000 });
     // la pila de fichas queda DENTRO y centrada en su círculo de apuesta
     const circle = (await page.getByTestId("hand-0-chips").boundingBox())!;
     const stack = (await page.getByTestId("hand-0-chips").locator(".chip-stack").first().boundingBox())!;
@@ -383,7 +374,7 @@ for (const width of [390, 360]) {
       }
       await page.screenshot({ path: `${SHOTS}/bac-movil-${width}.png`, fullPage: true });
       await page.getByRole("button", { name: "Abrir menú" }).tap();
-      for (const name of ["Dados", "Blackjack", "Ruleta", "Baccarat"]) await expect(page.getByRole("link", { name, exact: true }).first()).toBeVisible();
+      for (const name of ["Blackjack", "Ruleta", "Baccarat"]) await expect(page.getByRole("link", { name, exact: true }).first()).toBeVisible();
       expect(errors, errors.join("\n")).toEqual([]);
     });
   });

@@ -14,7 +14,7 @@
 Contracts
 ---------
 
-Analyzed 126 files, 361 dependencies.
+Analyzed 129 files, 380 dependencies.
 -------------------------------------
 
 core no depende de modulos, api ni db KEPT

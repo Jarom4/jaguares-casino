@@ -1,85 +1,20 @@
-﻿docker :  Container vogel-casino-postgres-1 Running 
+﻿docker :  Container vogel-casino-redis-1 Running 
 At C:\Users\Jarom\OneDrive\Desktop\Claude\casino\vogel-casino\ops\scripts\test-backend.ps1:28 char:8
 + $out = docker compose --profile tools run --rm tests @cmd 2>&1 | Out- ...
 +        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ( Container voge...gres-1 Running :String) [], RemoteException
+    + CategoryInfo          : NotSpecified: ( Container vogel-casino-redis-1 Running :String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
+ Container vogel-casino-postgres-1 Running 
  Container vogel-casino-mailpit-1 Running 
- Container vogel-casino-redis-1 Running 
+ Container vogel-casino-redis-1 Waiting 
  Container vogel-casino-mailpit-1 Waiting 
  Container vogel-casino-postgres-1 Waiting 
- Container vogel-casino-redis-1 Waiting 
  Container vogel-casino-redis-1 Healthy 
  Container vogel-casino-mailpit-1 Healthy 
  Container vogel-casino-postgres-1 Healthy 
- Container vogel-casino-tests-run-927161bce975 Creating 
- Container vogel-casino-tests-run-927161bce975 Created 
-F                                                                        [100%]
-=================================== FAILURES ===================================
-__________ test_el_catalogo_exige_sesion_y_lista_blackjack_publicado ___________
+ Container vogel-casino-tests-run-18f847a9a8e9 Creating 
+ Container vogel-casino-tests-run-18f847a9a8e9 Created 
+.....................................                                    [100%]
 
-client = <httpx.AsyncClient object at 0x7d8607b98a50>
-
-    async def test_el_catalogo_exige_sesion_y_lista_blackjack_publicado(client: httpx.AsyncClient) -> None:
-        assert (await client.get(G)).status_code == 401
-        p = await player(client)
-        assert (await client.get(G)).json() == []
-        r = await deal(client, p)
-        assert r.status_code == 404 and r.json()["error"]["code"] == "game_unavailable"  # sin publicar: falla cerrado
->       assert await publish_builtin_games() == [
-            "dados",
-            "blackjack",
-            "ruleta",
-            "baccarat",
-            "casino_holdem",
-            "crash",
-            "futbol_1x2",  # Fase 2: se publica; el catálogo de /games no lo lista (tiene su propia página)
-            "futbol_boleto",
-        ]
-E       AssertionError: assert ['dados', 'bl... 'crash', ...] == ['dados', 'bl... 'crash', ...]
-E         
-E         Left contains one more item: 'futbol_boleto'
-E         Use -v to get more diff
-
-tests/integration/test_blackjack_api.py:117: AssertionError
----------------------------- Captured stdout setup -----------------------------
-{"ts": "2026-12-04T18:51:20.382+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: DELETE http://mailpit:8025/mailpit/api/v1/messages \"HTTP/1.1 200 OK\""}
------------------------------- Captured log setup ------------------------------
-INFO     httpx:_client.py:1740 HTTP Request: DELETE http://mailpit:8025/mailpit/api/v1/messages "HTTP/1.1 200 OK"
------------------------------ Captured stdout call -----------------------------
-{"ts": "2026-12-04T18:51:20.777+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "e062ae75c68f45bea333699e4be2055e", "event": "http", "path": "/api/v1/games", "status": 401, "duration_ms": 96.7}
-{"ts": "2026-12-04T18:51:20.778+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://localhost:8443/api/v1/games \"HTTP/1.1 401 Unauthorized\""}
-{"ts": "2026-12-04T18:51:21.058+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "63452799595743f0b1e1e38791a141dc", "event": "http", "path": "/api/v1/auth/register", "status": 202, "duration_ms": 278.5}
-{"ts": "2026-12-04T18:51:21.059+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/auth/register \"HTTP/1.1 202 Accepted\""}
-{"ts": "2026-12-04T18:51:21.083+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://mailpit:8025/mailpit/api/v1/search?query=to%3A%22u.6aa9f989b0%40example.com%22 \"HTTP/1.1 200 OK\""}
-{"ts": "2026-12-04T18:51:21.088+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://mailpit:8025/mailpit/api/v1/message/6dbU31LmGgbx9LNnrSVzUR \"HTTP/1.1 200 OK\""}
-{"ts": "2026-12-04T18:51:21.188+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "90d69cf2094e4b63bea8ee1fea881873", "event": "http", "path": "/api/v1/auth/verify-email", "status": 200, "duration_ms": 96.9}
-{"ts": "2026-12-04T18:51:21.189+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/auth/verify-email \"HTTP/1.1 200 OK\""}
-{"ts": "2026-12-04T18:51:21.293+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "7ef48aa54b7c407e87be082c7e79c934", "event": "http", "path": "/api/v1/auth/login", "status": 200, "duration_ms": 103.1}
-{"ts": "2026-12-04T18:51:21.294+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/auth/login \"HTTP/1.1 200 OK\""}
-{"ts": "2026-12-04T18:51:21.423+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "bb825504ec9d4e0597b2f1e5a135315d", "event": "http", "path": "/api/v1/games", "status": 200, "duration_ms": 126.7}
-{"ts": "2026-12-04T18:51:21.424+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://localhost:8443/api/v1/games \"HTTP/1.1 200 OK\""}
-{"ts": "2026-12-04T18:51:21.501+00:00", "level": "INFO", "logger": "vogel.http", "msg": "http", "request_id": "80470ec49eef4b5eabed241da4051e51", "event": "http", "path": "/api/v1/games/blackjack/hands", "status": 404, "duration_ms": 75.5}
-{"ts": "2026-12-04T18:51:21.503+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST https://localhost:8443/api/v1/games/blackjack/hands \"HTTP/1.1 404 Not Found\""}
------------------------------- Captured log call -------------------------------
-INFO     vogel.http:main.py:100 http
-INFO     httpx:_client.py:1740 HTTP Request: GET https://localhost:8443/api/v1/games "HTTP/1.1 401 Unauthorized"
-INFO     vogel.http:main.py:100 http
-INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/auth/register "HTTP/1.1 202 Accepted"
-INFO     httpx:_client.py:1740 HTTP Request: GET http://mailpit:8025/mailpit/api/v1/search?query=to%3A%22u.6aa9f989b0%40example.com%22 "HTTP/1.1 200 OK"
-INFO     httpx:_client.py:1740 HTTP Request: GET http://mailpit:8025/mailpit/api/v1/message/6dbU31LmGgbx9LNnrSVzUR "HTTP/1.1 200 OK"
-INFO     vogel.http:main.py:100 http
-INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/auth/verify-email "HTTP/1.1 200 OK"
-INFO     vogel.http:main.py:100 http
-INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/auth/login "HTTP/1.1 200 OK"
-INFO     vogel.http:main.py:100 http
-INFO     httpx:_client.py:1740 HTTP Request: GET https://localhost:8443/api/v1/games "HTTP/1.1 200 OK"
-INFO     vogel.http:main.py:100 http
-INFO     httpx:_client.py:1740 HTTP Request: POST https://localhost:8443/api/v1/games/blackjack/hands "HTTP/1.1 404 Not Found"
-=========================== short test summary info ============================
-FAILED tests/integration/test_blackjack_api.py::test_el_catalogo_exige_sesion_y_lista_blackjack_publicado
-1 failed in 8.54s
-
-
-[exit=1]
+[exit=0]

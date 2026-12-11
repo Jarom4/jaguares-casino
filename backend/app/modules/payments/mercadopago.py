@@ -10,6 +10,7 @@ Reglas de seguridad:
 """
 
 import asyncio
+import contextlib
 import hashlib
 import hmac
 import re
@@ -53,7 +54,10 @@ class PurchaseView:
     credited_at: datetime | None
 
 
-_SELECT = "SELECT id, user_id, amount_mxn, chips, status, chips_removed, mp_payment_id, created_at, credited_at FROM chip_purchases "
+_SELECT = (
+    "SELECT id, user_id, amount_mxn, chips, status, chips_removed, mp_payment_id, created_at, credited_at "
+    "FROM chip_purchases "
+)
 _MINE = text(_SELECT + "WHERE id = :i AND user_id = :u")
 _ONE = text(_SELECT + "WHERE id = :i")
 
@@ -87,9 +91,9 @@ async def used_today(db: AsyncSession, user_id: uuid.UUID) -> int:
                 text(
                     "SELECT COALESCE(sum(amount_mxn), 0) FROM chip_purchases WHERE user_id = :u "
                     "AND created_at > clock_timestamp() - interval '24 hours' AND (status = 'acreditada' "
-                    f"OR (status = 'pendiente' AND created_at > clock_timestamp() - interval '{PENDING_MINUTES} minutes'))"
+                    "OR (status = 'pendiente' AND created_at > clock_timestamp() - make_interval(mins => :m)))"
                 ),
-                {"u": user_id},
+                {"u": user_id, "m": PENDING_MINUTES},
             )
         ).scalar_one()
     )
@@ -97,7 +101,9 @@ async def used_today(db: AsyncSession, user_id: uuid.UUID) -> int:
 
 async def recent(db: AsyncSession, user_id: uuid.UUID, limit: int = 10) -> list[PurchaseView]:
     rows = (
-        await db.execute(text(_SELECT + "WHERE user_id = :u ORDER BY created_at DESC LIMIT :n"), {"u": user_id, "n": limit})
+        await db.execute(
+            text(_SELECT + "WHERE user_id = :u ORDER BY created_at DESC LIMIT :n"), {"u": user_id, "n": limit}
+        )
     ).all()
     return [_view(r) for r in rows]
 
@@ -133,7 +139,9 @@ async def start_purchase(user_id: uuid.UUID, amount_mxn: int, meta: wallet.OpMet
     chips = amount_mxn * s.fichas_por_peso
     async with get_sessionmaker()() as db:
         # Una compra a la vez por jugador (bloqueo de su monedero) para que el máximo diario no se rebase.
-        if (await db.execute(text("SELECT 1 FROM wallets WHERE user_id = :u FOR NO KEY UPDATE"), {"u": user_id})).first() is None:
+        if (
+            await db.execute(text("SELECT 1 FROM wallets WHERE user_id = :u FOR NO KEY UPDATE"), {"u": user_id})
+        ).first() is None:
             raise WalletNotFound("sin billetera de jugador")
         if await used_today(db, user_id) + amount_mxn > s.max_diario_mxn:
             raise PurchaseError(
@@ -144,7 +152,14 @@ async def start_purchase(user_id: uuid.UUID, amount_mxn: int, meta: wallet.OpMet
                 "INSERT INTO chip_purchases (id, user_id, amount_mxn, chips, test_mode, ledger_key) "
                 "VALUES (:i, :u, :a, :c, :t, :k)"
             ),
-            {"i": purchase_id, "u": user_id, "a": amount_mxn, "c": chips, "t": test_mode(), "k": f"purchase:{purchase_id}"},
+            {
+                "i": purchase_id,
+                "u": user_id,
+                "a": amount_mxn,
+                "c": chips,
+                "t": test_mode(),
+                "k": f"purchase:{purchase_id}",
+            },
         )
         await db.commit()
 
@@ -186,20 +201,30 @@ async def _apply(row: Any, p: dict[str, Any], meta: wallet.OpMeta) -> None:
         and _PAYMENT_ID.fullmatch(str(p.get("id") or "")) is not None
     )
     if not matches:
-        await _audit(row.user_id, "payment_mismatch", row.id, meta, {"payment_id": str(p.get("id")), "status": p.get("status")})
+        await _audit(
+            row.user_id, "payment_mismatch", row.id, meta, {"payment_id": str(p.get("id")), "status": p.get("status")}
+        )
         return
     status, pid = p.get("status"), str(p["id"])
     if status == "approved" and row.status in ("pendiente", "rechazada"):
-        try:
+        # otro aviso la acreditó al mismo tiempo, o ese pago ya acreditó otra compra: nada que hacer
+        with contextlib.suppress(InvalidPosting, LedgerRejected):
             await wallet.credit_purchase(row.user_id, row.id, pid, meta)
-        except (InvalidPosting, LedgerRejected):
-            pass  # otro aviso la acreditó al mismo tiempo, o ese pago ya acreditó otra compra: nada que hacer
     elif status in ("refunded", "charged_back") and row.status == "acreditada" and row.mp_payment_id == pid:
         removed = await wallet.remove_purchase_chips(row.user_id, row.id, meta)
-        await _audit(row.user_id, "purchase_reversed", row.id, meta, {"payment_id": pid, "status": status, "chips_removed": removed})
+        await _audit(
+            row.user_id,
+            "purchase_reversed",
+            row.id,
+            meta,
+            {"payment_id": pid, "status": status, "chips_removed": removed},
+        )
     elif status in ("rejected", "cancelled", "refunded", "charged_back") and row.status == "pendiente":
         async with get_sessionmaker()() as db:
-            await db.execute(text("UPDATE chip_purchases SET status = 'rechazada' WHERE id = :i AND status = 'pendiente'"), {"i": row.id})
+            await db.execute(
+                text("UPDATE chip_purchases SET status = 'rechazada' WHERE id = :i AND status = 'pendiente'"),
+                {"i": row.id},
+            )
             await db.commit()
 
 
@@ -220,6 +245,24 @@ async def check_purchase(user_id: uuid.UUID, purchase_id: uuid.UUID, meta: walle
     # Primero los aprobados: un intento rechazado no debe tapar uno aprobado de la misma compra.
     for p in sorted(payments, key=lambda x: x.get("status") != "approved"):
         await _apply(await _reload(purchase_id), p, meta)
+    return _view(await _reload(purchase_id))
+
+
+async def refund_purchase(user_id: uuid.UUID, purchase_id: uuid.UUID, meta: wallet.OpMeta) -> PurchaseView:
+    """«Devolver mi depósito»: pide a Mercado Pago la devolución TOTAL del pago (el mismo monto, a la misma tarjeta) y
+    vuelve a consultar el pago; al verlo `refunded`, `_apply` retira las fichas de esa compra. Idempotente."""
+    async with get_sessionmaker()() as db:
+        row = (await db.execute(_MINE, {"i": purchase_id, "u": user_id})).first()
+    if row is None:
+        raise PurchaseError(404, "purchase_not_found", "No encontramos esa compra.")
+    if row.status == "devuelta":
+        return _view(row)
+    if row.status != "acreditada":
+        raise PurchaseError(409, "purchase_not_refundable", "Solo se puede devolver una compra acreditada.")
+    await asyncio.to_thread(gateway.mp_refund, payment_id=str(row.mp_payment_id), purchase_id=str(purchase_id))
+    await _audit(user_id, "refund_requested", purchase_id, meta, {"payment_id": str(row.mp_payment_id)})
+    # Nunca se confía en la respuesta de la devolución: se consulta el pago otra vez.
+    await _apply(row, await asyncio.to_thread(gateway.mp_get_payment, str(row.mp_payment_id)), meta)
     return _view(await _reload(purchase_id))
 
 

@@ -324,6 +324,7 @@ async def test_el_motor_de_produccion_registra_dados_y_usa_compromiso() -> None:
         "crash",
         "futbol_1x2",
         "futbol_boleto",
+        "futbol_boleto",  # versiones 1.0.0 y 1.1.0
         "slots",
         "plinko",
         "mines",

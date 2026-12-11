@@ -1,4 +1,58 @@
 ﻿$ ruff check .
-All checks passed!
+E501 Line too long (122 > 120)
+   --> app/core/config.py:148:121
+    |
+146 |     sports_events_interval_minutes: int = 360  # /fixtures: 1 petici├│n por liga (100 al d├¡a en el plan gratis)
+147 |     sports_odds_interval_minutes: int = 720  # /odds: 1 petici├│n por p├ígina de 10 partidos y liga
+148 |     sports_scores_interval_minutes: int = 180  # resultados de hasta 20 partidos por petici├│n; solo con boletos pendientes
+    |                                                                                                                         ^^
+149 |     sports_reserve_credits: int = 15  # por debajo de estas peticiones restantes en el d├¡a solo se piden resultados
+150 |     sports_settle_interval_seconds: int = 60  # backend: cada cu├ínto liquida los boletos con resultado
+    |
 
-[exit=0]
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/integration/test_sports.py:6:1
+   |
+ 4 |   a trav├®s del mismo c├│digo del sincronizador (`app.sports_sync`), con respuestas simuladas del proveedor."""
+ 5 |
+ 6 | / import uuid
+ 7 | | from datetime import UTC, datetime, timedelta
+ 8 | | from typing import Any
+ 9 | |
+10 | | import httpx
+11 | | import secrets
+12 | |
+13 | | import pytest
+14 | | from sqlalchemy import text
+15 | | from sqlalchemy.exc import DBAPIError
+16 | | from sqlalchemy.ext.asyncio import async_sessionmaker
+17 | |
+18 | | from app import sports_sync
+19 | | from app.db.session import get_sessionmaker
+20 | | from app.modules.game_engine.engine import get_engine
+21 | | from app.modules.sports import odds as op
+22 | | from app.modules.sports.service import SportsBook
+23 | | from app.modules.wallet.errors import LedgerRejected
+24 | | from tests.arcade_helpers import consistent, hdr, ready
+25 | | from tests.conftest import admin_with_mfa, role_engine
+26 | | from tests.wallet_helpers import balances, spend
+   | |________________________________________________^
+27 |
+28 |   S = "/api/v1/sports"
+   |
+help: Organize imports
+   |
+5  |
+6  + import secrets
+7  | import uuid
+--------------------------------------------------------------------------------
+11 | import httpx
+   - import secrets
+   -
+12 | import pytest
+   |
+
+Found 2 errors.
+[*] 1 fixable with `--fix`.
+
+[exit=1]

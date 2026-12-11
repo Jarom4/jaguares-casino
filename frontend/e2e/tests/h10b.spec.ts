@@ -1,6 +1,6 @@
 /** Corrección visual de H10: vuelo y cobro de Crash. */
 import { expect, test, type Page, type Response } from "@playwright/test";
-import { login, watchConsole } from "./helpers";
+import { dockOverlap, login, watchConsole } from "./helpers";
 
 const SHOTS = "/results/capturas";
 const PLAYERS = JSON.parse(process.env.E2E_PLAYERS ?? "[]") as { email: string; password: string }[];
@@ -337,9 +337,7 @@ test.describe("Corrección H10 · Crash", () => {
         await noOverflow(page);
       }
       await expect(page.getByTestId("screen")).toBeInViewport({ ratio: 0.99 });
-      const dock = (await page.getByTestId("play-dock").boundingBox())!;
-      const box = (await page.getByTestId("screen").boundingBox())!;
-      expect(box.y + box.height, "la barra tapa el vuelo").toBeLessThanOrEqual(dock.y + 1);
+      expect(await dockOverlap(page, page.getByTestId("screen")), "la barra tapa el vuelo").toBeLessThanOrEqual(1);
       await expect(page.getByTestId("cashout")).toBeInViewport({ ratio: 0.99 });
       finish = cashedAt(99_000, 100_000, { bet: 100, payout: 99_000, net: 98_900 });
       await arrived(page);

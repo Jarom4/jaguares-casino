@@ -108,7 +108,8 @@ def test_el_registro_de_produccion_solo_contiene_los_juegos_reales_y_ninguna_her
         ("casino_holdem", "holdem_casa", GameStatus.AVAILABLE),  # Póker: contra la casa
         ("crash", "curva_v1", GameStatus.AVAILABLE),
         ("futbol_1x2", "partido_1x2", GameStatus.AVAILABLE),  # Fase 2: apuestas deportivas
-        ("futbol_boleto", "boleto", GameStatus.AVAILABLE),  # sencilla o parlay
+        ("futbol_boleto", "boleto", GameStatus.AVAILABLE),  # sencilla o parlay (1.0.0)
+        ("futbol_boleto", "boleto", GameStatus.AVAILABLE),  # 1.1.0: + combo del mismo partido
         # retirados (Fase 1): registrados DESACTIVADOS, solo para su historial
         ("slots", "vogel_5x3_20", GameStatus.DISABLED),
         ("plinko", "tablero_v1", GameStatus.DISABLED),
@@ -126,6 +127,7 @@ def test_el_registro_de_produccion_solo_contiene_los_juegos_reales_y_ninguna_her
         "crash",
         "futbol_1x2",
         "futbol_boleto",
+        "futbol_boleto",  # versiones 1.0.0 y 1.1.0
     ]
     assert all(not g.spec.game_id.startswith("test_") for g in games)
 

@@ -268,60 +268,11 @@ export function SportsBook() {
   const picked = new Map(picks.map((p) => [p.event.id, p]));
 
   return (
-    <div className="space-y-10">
+    <div className="mx-auto max-w-5xl space-y-6">
       <Hero />
 
-      <section aria-labelledby="ligas-t">
-        <div className="mb-3 flex items-end justify-between gap-3">
-          <h2 id="ligas-t" className="font-serif text-2xl font-semibold text-frost-50">
-            Ligas
-          </h2>
-          {league !== "all" && (
-            <button
-              type="button"
-              onClick={() => {
-                setLeague("all");
-                setShown(10);
-              }}
-              className="text-sm text-cyan-300 underline-offset-4 hover:underline"
-            >
-              Ver todas
-            </button>
-          )}
-        </div>
-        <div className="grid gap-3 sm:grid-cols-3">
-          {LEAGUES.map((l) => {
-            const n = counts.get(l.key) ?? 0;
-            const on = league === l.key;
-            return (
-              <button
-                key={l.key}
-                type="button"
-                aria-pressed={on}
-                disabled={n === 0}
-                onClick={() => {
-                  setLeague(on ? "all" : l.key);
-                  setShown(10);
-                }}
-                className={cx("game-tile panel-lux flex items-center gap-4 rounded-2xl p-4 text-left disabled:cursor-default", on && "border-cyan-400/70")}
-              >
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-cyan-500/40 bg-ink-900 font-serif text-lg font-semibold text-cyan-300">
-                  {l.mark}
-                </span>
-                <span className="min-w-0">
-                  <span className="block font-semibold text-frost-50">{l.title}</span>
-                  <span className="block text-xs text-frost-500">
-                    {l.country} · {n > 0 ? `${n} ${n === 1 ? "partido" : "partidos"}` : "sin partidos por ahora"}
-                  </span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      <div className="grid gap-8 lg:grid-cols-[1fr_23rem]">
-        <div className="min-w-0 space-y-10">
+      <div className="grid gap-6 lg:grid-cols-[1fr_21rem]">
+        <div className="min-w-0 space-y-8">
           {loadError && <Alert tone="error">{loadError}</Alert>}
 
           <section aria-labelledby="partidos-t">
@@ -792,7 +743,7 @@ function SectionHead({ id, title, note }: { id: string; title: string; note?: st
 
 function Hero() {
   return (
-    <section className="panel-lux relative overflow-hidden rounded-3xl">
+    <section className="sports-hero panel-lux relative overflow-hidden rounded-3xl">
       <div className="grid items-center gap-6 p-6 sm:p-8 lg:grid-cols-[1.25fr_1fr] lg:p-10">
         <div className="relative z-10">
           <p className="mb-1.5 text-[0.7rem] font-bold uppercase tracking-[0.32em] text-cyan-400">Apuestas deportivas</p>
@@ -802,7 +753,7 @@ function Hero() {
             Partidos reales de Liga MX, Premier League y LaLiga. Apuesta al ganador o a los goles, junta varios partidos en un mismo boleto y
             multiplica el momio. Solo créditos virtuales.
           </p>
-          <div className="mt-5 flex flex-wrap gap-2 text-xs">
+          <div className="sports-tags mt-5 flex flex-wrap gap-2 text-xs">
             {["1 · X · 2", "Más / menos goles", "Parlay hasta 8 partidos", "Momio fijo al confirmar"].map((t) => (
               <span key={t} className="rounded-full border border-cyan-500/25 bg-ink-900/60 px-3 py-1.5 text-frost-300">
                 {t}
@@ -819,7 +770,7 @@ function Hero() {
 /** Ilustración de la cancha (SVG con atributos: la CSP no permite estilos en línea). */
 function PitchArt() {
   return (
-    <div className="relative mx-auto w-full max-w-md" aria-hidden="true">
+    <div className="sports-pitch relative mx-auto w-full max-w-md" aria-hidden="true">
       <svg viewBox="0 0 400 250" className="w-full" fill="none">
         <defs>
           <linearGradient id="pitch-g" x1="0" y1="0" x2="0" y2="1">

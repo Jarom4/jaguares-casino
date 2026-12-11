@@ -148,17 +148,18 @@ export function WalletDashboard() {
   const r = wallet.recharge;
 
   return (
-    <div className="space-y-6">
-      {error && <Alert tone="error">{error}</Alert>}
-      {notice && <Alert tone="ok">{notice}</Alert>}
+    <div className="wallet-split space-y-6">
+      {error && <div className="w-row"><Alert tone="error">{error}</Alert></div>}
+      {notice && <div className="w-row"><Alert tone="ok">{notice}</Alert></div>}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="w-row grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Balance label="Disponible" value={wallet.available} hint="Lo que puedes apostar ahora." tone="cyan" testId="balance-available" />
         <Balance label="Reservado" value={wallet.reserved} hint="Comprometido en apuestas abiertas." tone="muted" testId="balance-reserved" />
         <Balance label="Excedente" value={wallet.surplus} hint="Premios que no cabían bajo el límite. No se apuesta directamente." tone="copper" testId="balance-surplus" />
         <Balance label="Patrimonio total" value={wallet.net_worth} hint="Disponible + reservado + excedente. Es lo que cuenta en la clasificación." tone="frost" testId="balance-net-worth" />
       </div>
 
+      <div className="w-a space-y-6">
       <BuyChipsPanel onChanged={refresh} />
       <DepositPanel onChanged={refresh} />
 
@@ -180,8 +181,10 @@ export function WalletDashboard() {
           <div className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-copper-400" style={{ width: `${pct}%` }} />
         </div>
       </Card>
+      </div>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="w-b space-y-6">
+      <div className="w-b-cards grid gap-4 lg:grid-cols-3">
         <Card as="div" className="p-5">
           <h2 className="font-serif text-xl font-semibold text-frost-50">Bono diario</h2>
           <p className="mt-1 text-sm text-frost-500">{credits(b.amount)} créditos cada 24 horas.</p>
@@ -265,8 +268,9 @@ export function WalletDashboard() {
           </dl>
         </Card>
       )}
+      </div>
 
-      <Card as="section" className="p-5">
+      <Card as="section" className="w-c p-5">
         <h2 className="font-serif text-xl font-semibold text-frost-50">Historial de movimientos</h2>
         {history.length === 0 ? (
           <p className="mt-3 text-sm text-frost-500">Todavía no hay movimientos.</p>

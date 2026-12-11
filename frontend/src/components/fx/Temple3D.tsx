@@ -15,6 +15,7 @@ import { fx3d } from "@/lib/fx3d";
 import piedra from "@/assets/templo/piedra.webp";
 import friso from "@/assets/templo/friso.webp";
 import { sStoneDoor } from "@/lib/sound";
+import { fxRand } from "@/lib/fxRandom";
 
 const ACCENT: Record<string, number> = {
   blackjack: 0xffb347,
@@ -187,7 +188,7 @@ export function Temple3D({ game }: { game: string }) {
       halo.scale.setScalar(size * 3.2);
       halo.position.set(x, y + size * 0.35, z);
       scene.add(s, halo);
-      const f: Flame = { sprite: s, base: size, seed: Math.random() * 100 };
+      const f: Flame = { sprite: s, base: size, seed: fxRand() * 100 };
       if (light) {
         f.light = new THREE.PointLight(0xff8a3a, intensity, dist, 1.6);
         f.light.position.set(x, y + size * 0.6, z);
@@ -355,12 +356,12 @@ export function Temple3D({ game }: { game: string }) {
     const pos = new Float32Array(N * 3);
     const vel = new Float32Array(N);
     const resetEmber = (i: number, anywhere: boolean) => {
-      const fromFire = Math.random() < 0.6;
-      const x = fromFire ? (Math.random() < 0.5 ? -3.8 : 3.8) + (Math.random() - 0.5) * 0.8 : (Math.random() - 0.5) * 20;
+      const fromFire = fxRand() < 0.6;
+      const x = fromFire ? (fxRand() < 0.5 ? -3.8 : 3.8) + (fxRand() - 0.5) * 0.8 : (fxRand() - 0.5) * 20;
       pos[i * 3] = x;
-      pos[i * 3 + 1] = anywhere ? Math.random() * 10 : fromFire ? 1.6 : 0.2;
-      pos[i * 3 + 2] = fromFire ? -34 + (Math.random() - 0.5) * 0.8 : -26 - Math.random() * 26;
-      vel[i] = 0.4 + Math.random() * 1.1;
+      pos[i * 3 + 1] = anywhere ? fxRand() * 10 : fromFire ? 1.6 : 0.2;
+      pos[i * 3 + 2] = fromFire ? -34 + (fxRand() - 0.5) * 0.8 : -26 - fxRand() * 26;
+      vel[i] = 0.4 + fxRand() * 1.1;
     };
     for (let i = 0; i < N; i++) resetEmber(i, true);
     const embersGeo = new THREE.BufferGeometry();
@@ -397,10 +398,11 @@ export function Temple3D({ game }: { game: string }) {
     let entering = !document.hidden;
     let doorSound = false;
     if (entering) stage?.setAttribute("data-entering", "true");
-    const reveal = () => {
-      if (stage?.getAttribute("data-entering") === "true") stage.setAttribute("data-entering", "false");
-    };
+    // Siempre termina en "false": si la pestaña estaba en segundo plano (o el templo tarda) la sala quedaba en "pending"
+    // con sus animaciones en pausa, y la rueda de la ruleta (que entra con una animación) nunca aparecía.
+    const reveal = () => stage?.setAttribute("data-entering", "false");
     if (!entering) reveal();
+    const failsafe = window.setTimeout(reveal, 8000);
     const skip = () => {
       if (!entering) return;
       elapsed = DUR;
@@ -528,6 +530,7 @@ export function Temple3D({ game }: { game: string }) {
     };
     document.addEventListener("visibilitychange", vis);
     return () => {
+      window.clearTimeout(failsafe);
       disposed = true;
       window.clearTimeout(guard);
       reveal();

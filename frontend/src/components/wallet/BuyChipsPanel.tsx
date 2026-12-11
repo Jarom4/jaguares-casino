@@ -58,6 +58,28 @@ export function BuyChipsPanel({ onChanged }: { onChanged: () => Promise<void> | 
     [csrf, load, onChanged],
   );
 
+  async function refund(c: ChipPurchase) {
+    const ok = window.confirm(
+      `Se te devolverán $${credits(c.amount_mxn)} MXN a la misma tarjeta y se retirarán las fichas de esta compra. ¿Continuar?`,
+    );
+    if (!ok) return;
+    setBusy(c.id);
+    setError(null);
+    try {
+      const r = await api<ChipPurchase>(`/api/pagos/compras/${c.id}/devolver`, { method: "POST", csrf });
+      setNotice(
+        r.status === "devuelta"
+          ? { tone: "ok", text: `Depósito devuelto: $${credits(r.amount_mxn)} MXN regresan a tu tarjeta. Se retiraron ${credits(r.chips_removed)} fichas.` }
+          : { tone: "info", text: "Mercado Pago está procesando la devolución. Presiona «Revisar» en un momento." },
+      );
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "No se pudo devolver la compra.");
+    } finally {
+      setBusy(null);
+      await Promise.all([load(), onChanged()]);
+    }
+  }
+
   // Regreso desde Mercado Pago: /billetera?compra=<id>&... (se ignora todo lo demás que agregue Mercado Pago)
   useEffect(() => {
     if (handled.current || !csrf) return;
@@ -156,6 +178,11 @@ export function BuyChipsPanel({ onChanged }: { onChanged: () => Promise<void> | 
                 </div>
                 <div className="flex items-center gap-2">
                   <Badge tone={STATUS[c.status]?.tone ?? "muted"}>{STATUS[c.status]?.text ?? c.status}</Badge>
+                  {c.status === "acreditada" && (
+                    <Button variant="ghost" onClick={() => refund(c)} loading={busy === c.id} disabled={busy !== null} data-testid="chip-purchase-refund">
+                      Devolver
+                    </Button>
+                  )}
                   {(c.status === "pendiente" || c.status === "rechazada") && (
                     <Button variant="ghost" onClick={() => review(c.id)} loading={busy === c.id} disabled={busy !== null}>
                       Revisar

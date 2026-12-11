@@ -1,6 +1,6 @@
 ﻿$ pip-audit --require-hashes -r requirements.txt --disable-pip
 docker.exe : No known vulnerabilities found
-En C:\Users\Kidin\.gemini\antigravity\scratch\vogel-casino\ops\scripts\check-backend.ps1: 24 Carácter: 10
+At C:\Users\Jarom\OneDrive\Desktop\Claude\casino\vogel-casino\ops\scripts\check-backend.ps1:24 char:10
 +   $out = & docker run --rm vogel-casino/backend:dev sh -c "$cmd" 2>&1 ...
 +          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (No known vulnerabilities found:String) [], RemoteException

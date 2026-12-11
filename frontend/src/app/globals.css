@@ -1028,3 +1028,117 @@ a.portal:focus-visible { outline: 2px solid var(--color-cyan-300); outline-offse
 .bets-summary { padding: 0.6rem 0.8rem; border-radius: 0.65rem; font-size: 0.8rem; }
 .bets-summary-won { color: #bff5d3; background: rgb(63 191 120 / 0.12); }
 .bets-summary-lost { color: #ffd0cb; background: rgb(224 96 90 / 0.12); }
+
+/* ---------------------------------------------------------------- una sola pantalla (sin deslizar) en escritorio */
+.fit-screen-inner { transform-origin: top center; }
+@media (min-width: 1024px) {
+  /* Mesa a la izquierda; botón de jugar, fichas, apuesta e historial a la derecha. */
+  .game-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(20rem, 1fr);
+    gap: 0.75rem 1rem;
+    align-items: start;
+  }
+  .game-split > * { grid-column: 2; margin: 0 !important; min-width: 0; max-width: none !important; }
+  .game-split > section:first-of-type { grid-column: 1; grid-row: 1 / span 12; }
+  .game-split .play-dock { position: static; }
+  .game-split--side { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } /* la ruleta necesita el paño ancho */
+  main:has(.games-stage) { padding-top: 0.75rem; padding-bottom: 0.75rem; max-width: 100rem; }
+}
+
+/* Portada: en escritorio, texto y salas en la misma pantalla. */
+@media (min-width: 1024px) {
+  .home-split { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 2rem; align-items: end; padding-top: 2rem; padding-bottom: 2rem; }
+  .hero-temple:has(.home-split) { min-height: calc(100svh - 6.5rem); }
+  .home-salas .portal { padding: 1.5rem 0.8rem 0.9rem; }
+  .home-salas .portal-arch { height: 5.2rem; width: min(70%, 9rem); padding-top: 0.9rem; }
+  .home-salas .portal-glyph { width: 3rem; height: 3rem; }
+  .home-salas .portal-glow { top: 4.5rem; }
+  .home-salas .portal-kind { top: 0.9rem; right: 0.7rem; font-size: 0.55rem; }
+  .home-salas .portal-name { margin-top: 0.6rem; font-size: 1.35rem; }
+  .home-salas .portal-line { margin-top: 0.25rem; font-size: 0.72rem; line-height: 1.35; }
+  .home-salas .portal-cta { margin-top: 0.5rem; font-size: 0.65rem; }
+  main:has(.home-split) { padding-bottom: 0; }
+  .home-split .hero-title { font-size: clamp(2.4rem, 3.4vw, 4.4rem); }
+}
+@media (min-width: 1024px) and (max-height: 820px) {
+}
+
+/* Billetera en escritorio: saldos arriba y cuatro columnas a todo lo ancho: comprar | depositar y límite | bonos y
+   números | historial. Las listas largas (compras e historial) tienen su propio scroll para que todo quepa grande. */
+@media (min-width: 1024px) {
+  main:has(.wallet-split) { max-width: 100rem; }
+  .wallet-split { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+  .wallet-split > * { margin: 0 !important; min-width: 0; }
+  .wallet-split > .w-row { grid-column: 1 / -1; }
+  .wallet-split > .w-a { grid-column: 1 / span 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+  .wallet-split > .w-a > * { margin: 0 !important; min-width: 0; }
+  .wallet-split > .w-a > :first-child { grid-row: 1 / span 2; }
+  .wallet-split > .w-b { grid-column: 3; }
+  .wallet-split > .w-b > * { margin: 0 0 1rem !important; }
+  .wallet-split .w-b-cards { grid-template-columns: 1fr; gap: 1rem; }
+  .wallet-split > .w-c { grid-column: 4; }
+  .wallet-split ul[aria-label="Mis compras"], .wallet-split ul[aria-label="Movimientos"] { max-height: 15rem; overflow-y: auto; padding-right: 0.25rem; }
+  .wallet-split .p-5 { padding: 1rem 1.15rem; }
+}
+
+/* Deportes en escritorio: portada baja; los partidos usan el scroll normal y el boleto queda fijo a un lado. */
+@media (min-width: 1024px) {
+  .sports-hero > div { padding: 1rem 1.5rem; gap: 1rem; grid-template-columns: 1fr 14rem; }
+  .sports-hero h1 { font-size: 2rem; }
+  .sports-hero p.mt-3 { margin-top: 0.5rem; }
+  .sports-hero .mt-5 { margin-top: 0.75rem; }
+  main:has(.wallet-split), main:has(.member-card) { padding-top: 1rem; padding-bottom: 0.75rem; }
+}
+
+/* Pantallas bajas (laptop, ventana chica): la portada de deportes se reduce a título y texto para que los partidos se vean
+   sin bajar. */
+@media (max-height: 820px) {
+  .sports-hero .sports-pitch, .sports-hero .sports-tags { display: none; }
+  .sports-hero > div { grid-template-columns: 1fr; padding-top: 1rem; padding-bottom: 1rem; }
+}
+
+/* Juegos, billetera y perfil en computadora: todo cabe en una pantalla, sin deslizar (el pie de página se oculta). */
+@media (min-width: 1024px) {
+  body:has(.fit-screen) footer { display: none; }
+  html:has(.fit-screen) { overflow: hidden; }
+}
+
+/* Computadora con pantalla baja: menos márgenes y sin adornos en la mesa, para que al caber en la pantalla todo se vea
+   más grande (cartas, saldo y botones). */
+@media (min-width: 1024px) and (max-height: 900px) {
+  .game-split > section:first-of-type { padding: 0.75rem 1rem; }
+  .game-split .casino-rail { margin-top: 0.5rem; }
+  .game-split .casino-felt { padding-top: 0.25rem; padding-bottom: 0.5rem; }
+  .game-split .felt-print { display: none; }
+  .game-split .min-h-16 { min-height: 2.5rem; margin-top: 0.25rem; }
+  .game-split > section:first-of-type h2.font-serif { font-size: 1.9rem; line-height: 1.1; }
+}
+
+/* Perfil en computadora: tarjeta de socio más baja y el historial de jugadas con su propio scroll, para que la página
+   quepa en una pantalla sin reducirse hasta no leerse. */
+@media (min-width: 1024px) {
+  .member-card { padding: 1.4rem 2rem 1.2rem; }
+  .member-card > .relative { gap: 1.25rem; }
+  .member-card h1 { font-size: 2.4rem; }
+  [data-testid="account-history"] { max-height: 16rem; overflow-y: auto; }
+}
+
+/* Crash en computadora: los controles van en la columna derecha, que es angosta; uno por renglón para que no se
+   amontonen: apuesta (− cantidad +), auto-cobro y los botones de jugar a todo lo ancho. */
+@media (min-width: 1024px) {
+  .game-split .cr-dock { grid-template-columns: minmax(0, 1fr); max-width: none; gap: 0.6rem; }
+  .game-split .cr-dock > * { grid-column: 1 / -1; }
+  .game-split .cr-dock > .cr-auto { flex-direction: row; align-items: center; gap: 0.75rem; }
+  .game-split .cr-dock > .cr-auto span { font-size: 0.72rem; }
+  .game-split .cr-dock .sl-bet { grid-template-columns: 3.5rem minmax(0, 1fr) 3.5rem; }
+  .game-split .cr-dock > .sl-spin { min-height: 3.5rem; }
+}
+
+/* Ruleta en computadora: la rueda más grande (columna izquierda más ancha y la rueda ocupa casi toda) para que se
+   alcancen a ver sus números; el tablero, a la derecha, se ajusta al alto. */
+@media (min-width: 1024px) {
+  .game-split--side { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .game-split .rl-split { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1rem; }
+  .game-split .rl-split [data-testid="result-area"] > p { padding-block: 1rem; }
+}

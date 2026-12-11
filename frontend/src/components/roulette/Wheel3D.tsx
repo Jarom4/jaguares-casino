@@ -13,6 +13,7 @@ import * as THREE from "three";
 import { markGameBusy } from "@/lib/fx3d";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { WHEEL_ORDER, colorOf } from "@/lib/roulette";
+import { fxRand } from "@/lib/fxRandom";
 
 export type WheelView = { rotation: number; ball: { r: number; angle: number; h: number } | null; highlight: number | null };
 
@@ -61,9 +62,9 @@ function woodTexture() {
   g.fillStyle = "#4a2410";
   g.fillRect(0, 0, 1024, 64);
   for (let i = 0; i < 260; i++) {
-    const x = Math.random() * 1024;
-    g.fillStyle = `rgba(${Math.random() < 0.5 ? "20,8,2" : "120,62,28"},${0.12 + Math.random() * 0.25})`;
-    g.fillRect(x, 0, 1 + Math.random() * 6, 64);
+    const x = fxRand() * 1024;
+    g.fillStyle = `rgba(${fxRand() < 0.5 ? "20,8,2" : "120,62,28"},${0.12 + fxRand() * 0.25})`;
+    g.fillRect(x, 0, 1 + fxRand() * 6, 64);
   }
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
@@ -99,10 +100,10 @@ export function Wheel3D({ view }: { view: MutableRefObject<WheelView> }) {
     scene.environment = envMap;
     scene.environmentIntensity = 0.55;
 
-    // misma mirada que la rueda 2D: cámara a 15 m, mesa inclinada ~37°
+    // cámara a 16 m y más desde arriba (50°) que la rueda 2D (37°): los números se ven menos aplastados
     const camera = new THREE.PerspectiveCamera(20, 720 / 520, 0.5, 60);
-    const elev = (37 * Math.PI) / 180;
-    camera.position.set(0, 15 * Math.sin(elev), 15 * Math.cos(elev));
+    const elev = (50 * Math.PI) / 180;
+    camera.position.set(0, 16.2 * Math.sin(elev), 16.2 * Math.cos(elev)); // un poco más lejos: con este ángulo cabe el borde
     camera.lookAt(0, -0.08, 0);
 
     scene.add(new THREE.HemisphereLight(0xfff1d6, 0x1a0d06, 0.5));
@@ -173,11 +174,16 @@ export function Wheel3D({ view }: { view: MutableRefObject<WheelView> }) {
       g.save();
       g.translate(cx, 80);
       g.rotate(Math.PI); // la parte de arriba del número mira hacia afuera, como en una rueda real
-      g.fillStyle = "#ffffff";
-      g.font = `700 ${Math.round(w * 0.5)}px ui-sans-serif, system-ui, sans-serif`;
+      // números grandes, gruesos y con contorno oscuro para que se lean aunque la rueda gire o se vea inclinada
+      g.font = `900 ${Math.round(w * (n >= 10 ? 0.74 : 0.9))}px ui-sans-serif, system-ui, sans-serif`;
       g.textAlign = "center";
       g.textBaseline = "middle";
-      g.fillText(String(n), 0, 0);
+      g.lineJoin = "round";
+      g.lineWidth = w * 0.09;
+      g.strokeStyle = "rgba(0,0,0,0.85)";
+      g.strokeText(String(n), 0, 4);
+      g.fillStyle = "#ffffff";
+      g.fillText(String(n), 0, 4);
       g.restore();
     });
     const pocketT = stripTexture(32, (g, cx, w, n) => {

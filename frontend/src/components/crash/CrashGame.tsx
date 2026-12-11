@@ -44,6 +44,7 @@ export function CrashGame() {
   const [cashing, setCashing] = useState(false);
   const [offline, setOffline] = useState(false);
   const [lost, setLost] = useState<Intent | null>(null);
+  const [last, setLast] = useState<{ bet: number; auto: Intent["auto"] } | null>(null); // «Repetir apuesta»
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [late, setLate] = useState(""); // ronda cuyo cobro llegó después de la caída
@@ -160,6 +161,7 @@ export function CrashGame() {
     try {
       const r = await api<Round>("/api/v1/crash/rounds", { method: "POST", csrf, idempotencyKey: intent.key, body: { bet: intent.bet, auto_cashout_x100: intent.auto } });
       settled.current = "";
+      setLast({ bet: intent.bet, auto: intent.auto });
       apply(r, sent);
       void data.loadWallet();
     } catch (err) {
@@ -253,7 +255,7 @@ export function CrashGame() {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="game-split space-y-4">
       <section ref={stage} aria-label="Mesa de Crash" className="sl-stage scroll-mt-16 rounded-3xl border border-ink-700/80 p-2 shadow-panel sm:scroll-mt-20 sm:p-4">
         <div className="cr-cabinet" data-testid="crash" data-phase={round?.phase ?? "idle"} data-mode={mode === "parked" ? "idle" : mode === "holding" ? "flying" : mode} data-arrived={landed} data-round={round?.id ?? ""}>
           <Header eyebrow="Créditos virtuales" title="Crash" balance={data.wallet.available} surplus={data.wallet.surplus} />
@@ -368,6 +370,20 @@ export function CrashGame() {
         ) : (
           <button type="button" className="sl-spin" data-testid="bet" disabled={busy || !!lost || !autoOk || bet > data.wallet.available} onClick={() => void start({ key: crypto.randomUUID(), bet, auto: autoValue })}>
             {busy ? "Un momento…" : "APOSTAR"}
+          </button>
+        )}
+        {!active && last && (
+          <button
+            type="button"
+            className="sl-spin cr-repeat"
+            data-testid="repeat"
+            disabled={busy || !!lost || last.bet > data.wallet.available}
+            onClick={() => {
+              setBet(last.bet);
+              void start({ key: crypto.randomUUID(), bet: last.bet, auto: last.auto });
+            }}
+          >
+            REPETIR · {credits(last.bet)}
           </button>
         )}
         {!autoOk && <p className="sl-dock-note">El auto-cobro va de 1.01× a 1,000×.</p>}

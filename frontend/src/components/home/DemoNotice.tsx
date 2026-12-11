@@ -49,8 +49,8 @@ export function DemoNotice() {
           demostración. No es un casino real ni una empresa de apuestas.
         </p>
         <p>
-          Todo se juega con <strong className="text-frost-50">créditos virtuales</strong> que no valen dinero: no se puede
-          depositar, retirar, comprar ni cobrar nada.
+          Todo se juega con <strong className="text-frost-50">créditos virtuales</strong>. Las fichas se compran con Mercado
+          Pago y no se cambian por dinero: no hay retiros ni premios en efectivo. Cada compra se puede devolver completa.
         </p>
       </div>
       <button type="button" className="demo-notice-btn btn-glow mt-7" onClick={close} autoFocus data-testid="demo-ok">

@@ -43,6 +43,7 @@ async def ready(client: httpx.AsyncClient) -> dict:  # type: ignore[type-arg]
         "crash",
         "futbol_1x2",
         "futbol_boleto",
+        "futbol_boleto",  # versiones 1.0.0 y 1.1.0
     ]
     p = await player(client)
     p["uid"] = await user_id_of(p["email"])
@@ -72,6 +73,7 @@ async def test_el_catalogo_exige_sesion_y_solo_lista_dados_publicado(client: htt
         "crash",
         "futbol_1x2",
         "futbol_boleto",
+        "futbol_boleto",  # versiones 1.0.0 y 1.1.0
     ]
     cat = (await client.get(G)).json()
     assert [i["game_id"] for i in cat] == [

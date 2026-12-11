@@ -122,6 +122,18 @@ async def _last_ok(db: AsyncSession, kind: str, sport: str | None) -> datetime |
     return value
 
 
+async def _last_try(db: AsyncSession, kind: str, sport: str | None) -> datetime | None:
+    """Último intento, bueno o fallido: tras un error (clave, créditos, red) se espera el intervalo normal, para no
+    gastar créditos reintentando cada minuto."""
+    value: datetime | None = (
+        await db.execute(
+            text("SELECT max(at) FROM sports_sync_log WHERE kind = :k AND sport_key IS NOT DISTINCT FROM :s"),
+            {"k": kind, "s": sport},
+        )
+    ).scalar_one()
+    return value
+
+
 async def credits_remaining(db: AsyncSession) -> int | None:
     return (
         await db.execute(
@@ -352,17 +364,17 @@ async def tick(now: datetime | None = None) -> None:
             await sync_sports(db, key)
             await db.commit()
         for sport in leagues:
-            last = await _last_ok(db, "events", sport)
+            last = await _last_try(db, "events", sport)
             if "events" in forced or last is None or now - last > timedelta(minutes=s.sports_events_interval_minutes):
                 await sync_events(db, key, sport)
                 await db.commit()
-            last = await _last_ok(db, "odds", sport)
+            last = await _last_try(db, "odds", sport)
             due = last is None or now - last > timedelta(minutes=s.sports_odds_interval_minutes)
             if ("odds" in forced or due) and not low:
                 await sync_odds(db, key, sport)
                 await db.commit()
         for sport in await leagues_waiting_scores(db):
-            last = await _last_ok(db, "scores", sport)
+            last = await _last_try(db, "scores", sport)
             due = last is None or now - last > timedelta(minutes=s.sports_scores_interval_minutes)
             if ("scores" in forced or due) and not empty:
                 await sync_scores(db, key, sport)

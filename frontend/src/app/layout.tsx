@@ -13,7 +13,7 @@ const cinzel = Cinzel({ subsets: ["latin"], weight: ["500", "600", "700"], varia
 
 export const metadata: Metadata = {
   title: { default: "Jaguares Casino", template: "%s · Jaguares Casino" },
-  description: "Casino digital con créditos exclusivamente virtuales: sin dinero real.",
+  description: "Casino digital con créditos virtuales: las fichas se compran con Mercado Pago y no se cambian por dinero.",
   robots: { index: false, follow: false },
 };
 

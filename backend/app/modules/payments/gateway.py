@@ -99,3 +99,7 @@ def mp_get_payment(payment_id: str) -> dict[str, Any]:
 
 def mp_search(purchase_id: str) -> list[dict[str, Any]]:
     return list(_call("GET", f"/mp/payments?ref={urllib.parse.quote(purchase_id, safe='')}")["results"])
+
+
+def mp_refund(*, payment_id: str, purchase_id: str) -> dict[str, Any]:
+    return _call("POST", "/mp/refund", {"payment_id": payment_id, "purchase_id": purchase_id})

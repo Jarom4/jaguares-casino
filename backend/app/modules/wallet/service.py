@@ -713,7 +713,9 @@ async def credit_purchase(user_id: uuid.UUID, purchase_id: uuid.UUID, mp_payment
         if row is None:
             raise InvalidPosting("la compra no está pendiente de acreditar")
         amount = int(row[0])
-        to_available, to_surplus = economy.split_prize(amount, max(0, economy.headroom(ctx.wallet.available, ctx.wallet.reserved)))
+        to_available, to_surplus = economy.split_prize(
+            amount, max(0, economy.headroom(ctx.wallet.available, ctx.wallet.reserved))
+        )
         postings = [Posting("issuance", -amount)]
         if to_available:
             postings.append(Posting("player_available", to_available))

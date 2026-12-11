@@ -168,18 +168,29 @@ def test_mp_preferencia_en_pesos_con_referencia_de_la_compra(monkeypatch: pytest
 
     def fake(method: str, path: str, body: Any = None, idempotency: str | None = None) -> dict[str, Any]:
         seen.update(method=method, path=path, body=body)
-        return {"id": "123-abc", "init_point": "https://www.mercadopago.com.mx/x", "sandbox_init_point": "https://sandbox.mercadopago.com.mx/x"}
+        return {
+            "id": "123-abc",
+            "init_point": "https://www.mercadopago.com.mx/x",
+            "sandbox_init_point": "https://sandbox.mercadopago.com.mx/x",
+        }
 
     monkeypatch.setattr(pg, "_mp", fake)
     pid = str(uuid.uuid4())
-    base = {"purchase_id": pid, "amount_mxn": 100, "chips": 2000, "back_url": f"https://localhost:8443/billetera?compra={pid}"}
+    base = {
+        "purchase_id": pid,
+        "amount_mxn": 100,
+        "chips": 2000,
+        "back_url": f"https://localhost:8443/billetera?compra={pid}",
+    }
     out = pg.mp_create_preference({**base, "notification_url": None, "auto_return": False})
     b = seen["body"]
     assert seen["path"] == "/checkout/preferences" and b["external_reference"] == pid
     assert b["items"][0]["unit_price"] == 100 and b["items"][0]["currency_id"] == "MXN"
     assert "notification_url" not in b and "auto_return" not in b
     assert out["sandbox_init_point"].startswith("https://sandbox.mercadopago.com")
-    pg.mp_create_preference({**base, "notification_url": "https://casino.example.com/api/pagos/webhook", "auto_return": True})
+    pg.mp_create_preference(
+        {**base, "notification_url": "https://casino.example.com/api/pagos/webhook", "auto_return": True}
+    )
     assert seen["body"]["auto_return"] == "approved" and seen["body"]["notification_url"].endswith("/api/pagos/webhook")
     for bad in ({"amount_mxn": "100"}, {"purchase_id": "x"}, {"back_url": "javascript:alert(1)"},
                 {"notification_url": "http://inseguro.example/webhook"}):  # fmt: skip
@@ -194,3 +205,20 @@ def test_mp_solo_consulta_ids_numericos(monkeypatch: pytest.MonkeyPatch) -> None
             pg.mp_get_payment(bad)
     with pytest.raises(pg.GatewayError):
         pg.mp_search("no-es-uuid")
+
+
+def test_mp_devolucion_total_del_pago_indicado(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: dict[str, Any] = {}
+
+    def fake(method: str, path: str, body: Any = None, idempotency: str | None = None) -> dict[str, Any]:
+        seen.update(method=method, path=path, body=body, idem=idempotency)
+        return {"id": 1, "status": "approved"}
+
+    monkeypatch.setattr(pg, "_mp", fake)
+    pid = str(uuid.uuid4())
+    assert pg.mp_refund({"payment_id": "123456", "purchase_id": pid}) == {"status": "approved"}
+    assert seen == {"method": "POST", "path": "/v1/payments/123456/refunds", "body": {}, "idem": f"vc-refund-{pid}"}
+    monkeypatch.setattr(pg, "_mp", lambda *a, **k: pytest.fail("no debió llamar a Mercado Pago"))
+    for bad in ({"payment_id": "../x", "purchase_id": pid}, {"payment_id": "1", "purchase_id": "x"}):
+        with pytest.raises(pg.GatewayError):
+            pg.mp_refund(bad)

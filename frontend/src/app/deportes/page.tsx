@@ -6,5 +6,7 @@ export const metadata: Metadata = { title: "Deportes" };
 
 export default async function SportsPage() {
   await requireFullSession();
-  return <SportsBook />;
+  return (
+    <SportsBook />
+  );
 }

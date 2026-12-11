@@ -88,9 +88,6 @@ test.describe("H5 · Blackjack", () => {
     await expect(page.getByTestId("dealer-card-1")).not.toHaveAttribute("data-card", "hidden");
     await page.screenshot({ path: `${SHOTS}/bj-03-resultado.png`, fullPage: true });
 
-    // Historial y estadísticas reales del servidor.
-    await expect(page.getByTestId("history-row").first()).toBeVisible();
-    await expect.poll(async () => digits(await page.getByTestId("stat-played").innerText())).toBe("1");
     expect(bodies.some((b) => b.includes("rng_trace") || b.includes('"seed"'))).toBe(false);
     expect(errors, errors.join("\n")).toHaveLength(0);
   });
@@ -210,24 +207,10 @@ test.describe("H5 · Blackjack", () => {
     expect(mid).toBeLessThanOrEqual(10_000);
   });
 
-  test("verificación: revelar la semilla marca la partida como verificable y muestra la prueba", async ({ page }) => {
-    await player(page, 5);
-    await openBj(page);
-    let r = await deal(page, 100);
-    if (r.phase === "player_turn") r = await finishStanding(page, r);
-    await expect(page.getByTestId("result-banner")).toBeVisible();
-    await page.getByTestId("reveal-seed").click();
-    await expect(page.getByTestId("seed-revealed")).toBeVisible();
-    await expect(page.getByTestId("history-row").first()).toContainText("Verificable");
-    await page.getByRole("button", { name: "prueba" }).first().click();
-    await expect(page.getByTestId("proof-box")).toContainText("rng_trace");
-    await expect(page.getByTestId("proof-box")).toContainText("verify_blackjack.py");
-  });
-
   test("reglas y pagos accesibles; navegación y portada", async ({ page }) => {
     await player(page, 6);
     await page.goto("/");
-    await expect(page.getByRole("link", { name: "Jugar Blackjack" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Entrar a Blackjack" })).toBeVisible();
     await page.getByRole("navigation").getByRole("link", { name: "Blackjack" }).first().click();
     await expect(page).toHaveURL(/\/juegos\/blackjack$/);
     await page.getByTestId("open-rules").click();

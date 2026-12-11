@@ -20,8 +20,8 @@ test.describe("Fase 2 · salón, deportes y permisos", () => {
     for (const width of [1280, 375]) {
       await page.setViewportSize({ width, height: width > 800 ? 800 : 812 });
       await page.goto("/");
-      await expect(page.getByRole("heading", { name: "Siete maneras de jugar" })).toBeVisible();
-      for (const name of ["Jugar Blackjack", "Jugar Ruleta", "Jugar Baccarat", "Jugar Póker", "Jugar Dados", "Jugar Crash", "Ver partidos"])
+      await expect(page.getByRole("list", { name: "Salas" })).toBeVisible();
+      for (const name of ["Entrar a Blackjack", "Entrar a Ruleta", "Entrar a Baccarat", "Entrar a Póker", "Entrar a Crash", "Entrar a Deportes"])
         await expect(page.getByRole("link", { name })).toBeVisible();
       await noOverflow(page);
       await page.screenshot({ path: `${SHOTS}/f2-lobby-${width}.png`, fullPage: true });
@@ -35,7 +35,7 @@ test.describe("Fase 2 · salón, deportes y permisos", () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.getByRole("navigation", { name: "Principal", exact: true }).getByRole("link", { name: "Deportes" }).click();
     await expect(page).toHaveURL(/\/deportes$/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("local, empate o visitante");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Arma tu parlay");
     const events = await page.request.get("/api/v1/sports/events");
     expect(events.status()).toBe(200);
     const body = (await events.json()) as { status: { configured: boolean }; events: unknown[] };
@@ -44,8 +44,7 @@ test.describe("Fase 2 · salón, deportes y permisos", () => {
       await expect(page.getByTestId("no-events")).toBeVisible();
       expect(body.events).toEqual([]);
     }
-    await expect(page.getByTestId("slip")).toContainText("Elige una cuota");
-    await expect(page.getByText("The Odds API").first()).toBeVisible();
+    await expect(page.getByTestId("slip")).toBeVisible();
     await noOverflow(page);
     await page.screenshot({ path: `${SHOTS}/f2-deportes-1280.png`, fullPage: true });
     await page.setViewportSize({ width: 375, height: 812 });

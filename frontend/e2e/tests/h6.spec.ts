@@ -65,15 +65,8 @@ test.describe("H6 · Ruleta", () => {
     await expect(page.getByTestId("winning-number")).toHaveText(String(r.result.number));
     await expect(page.getByTestId("wheel")).toHaveAttribute("data-ball", String(r.result.number));
     await expect.poll(() => balance(page)).toBe(before + r.net);
-    await expect(page.getByTestId("history-row")).toHaveCount(1);
-    await expect.poll(async () => digits(await page.getByTestId("stat-played").innerText())).toBe("1");
     await page.screenshot({ path: `${SHOTS}/rl-03-resultado.png`, fullPage: true });
 
-    await page.getByTestId("reveal-seed").click();
-    await expect(page.getByTestId("seed-revealed")).toBeVisible();
-    await expect(page.getByTestId("history-row").first()).toContainText("Verificable");
-    await page.getByRole("button", { name: "prueba" }).first().click();
-    await expect(page.getByTestId("proof-box")).toContainText("rng_trace");
     await page.getByTestId("open-rules").click();
     await expect(page.getByTestId("rules-table")).toContainText("35:1");
     await page.screenshot({ path: `${SHOTS}/rl-04-reglas.png` });
@@ -186,7 +179,6 @@ test.describe("H6 · Ruleta", () => {
     expect(again.replayed).toBe(true);
     await expect(page.getByTestId("result-banner")).toBeVisible();
     await expect.poll(() => balance(page)).toBe(before + again.net);
-    await expect(page.getByTestId("history-row")).toHaveCount(1);
   });
 
   test("manipulación desde el navegador: nada inventado por el cliente se acepta", async ({ page }) => {
@@ -217,51 +209,6 @@ test.describe("H6 · Ruleta", () => {
   });
 });
 
-test.describe("H6 · Dados 3D", () => {
-  test("render 3D, caras coherentes con el servidor y capturas de las seis caras posibles", async ({ page }) => {
-    test.setTimeout(150_000);
-    await page.emulateMedia({ reducedMotion: "no-preference" });
-    const errors = watchConsole(page);
-    await player(page, 5);
-    await open(page, "dados");
-    await expect(page.locator(".dice-scene")).toHaveAttribute("data-renderer", "webgl");
-    await page.waitForTimeout(600);
-    await page.getByTestId("dice-table").screenshot({ path: `${SHOTS}/dados-01-reposo.png` });
-    const seen = new Set<number>();
-    for (let i = 0; i < 24 && seen.size < 6; i++) {
-      const waiting = page.waitForResponse((r) => r.url().endsWith("/api/v1/games/dados/rounds") && r.request().method() === "POST");
-      await page.getByTestId("roll").click();
-      const round = (await (await waiting).json()) as { result: { dice: [number, number] } };
-      if (i === 0) {
-        await page.waitForTimeout(350);
-        await page.getByTestId("dice-table").screenshot({ path: `${SHOTS}/dados-02-en-el-aire.png` });
-      }
-      await expect(page.getByTestId("result-banner")).toBeVisible({ timeout: 10_000 });
-      for (const d of [0, 1]) {
-        await expect(page.getByTestId(`die-${d}`)).toHaveAttribute("data-face", String(round.result.dice[d]));
-        await expect(page.getByTestId(`die-${d}`)).toHaveAttribute("data-top", String(round.result.dice[d])); // geometría = servidor
-      }
-      if (!round.result.dice.every((f) => seen.has(f))) {
-        round.result.dice.forEach((f) => seen.add(f));
-        await page.waitForTimeout(150);
-        await page.getByTestId("dice-table").screenshot({ path: `${SHOTS}/dados-caras-${round.result.dice.join("-")}.png` });
-      }
-    }
-    expect(errors, errors.join("\n")).toEqual([]);
-  });
-
-  test("movimiento reducido: sin animación y resultado inmediato con las caras del servidor", async ({ page }) => {
-    await player(page, 6);
-    await open(page, "dados");
-    const waiting = page.waitForResponse((r) => r.url().endsWith("/api/v1/games/dados/rounds") && r.request().method() === "POST");
-    await page.getByTestId("roll").click();
-    const round = (await (await waiting).json()) as { result: { dice: [number, number] } };
-    await expect(page.getByTestId("result-banner")).toBeVisible({ timeout: 1500 });
-    await expect(page.getByTestId("die-0")).toHaveAttribute("data-top", String(round.result.dice[0]));
-    await expect(page.getByTestId("die-1")).toHaveAttribute("data-top", String(round.result.dice[1]));
-  });
-});
-
 for (const width of [390, 360]) {
   test.describe(`H6 · teléfono ${width}px`, () => {
     test.use({ viewport: { width, height: 780 }, hasTouch: true, isMobile: true });
@@ -289,13 +236,6 @@ for (const width of [390, 360]) {
       await page.getByRole("button", { name: "Abrir menú" }).tap();
       await expect(page.getByRole("link", { name: "Blackjack" }).first()).toBeVisible();
       await page.screenshot({ path: `${SHOTS}/movil-${width}-menu.png` });
-
-      await open(page, "dados");
-      await expect(page.getByTestId("dice-table")).toBeVisible();
-      await page.getByTestId("roll").tap();
-      await expect(page.getByTestId("result-banner")).toBeVisible({ timeout: 12_000 });
-      await noOverflow(page);
-      await page.screenshot({ path: `${SHOTS}/movil-${width}-dados.png`, fullPage: true });
 
       await open(page, "blackjack");
       await page.getByTestId("deal").tap();

@@ -204,9 +204,9 @@ export function Badge({ children, tone = "cyan" }: { children: ReactNode; tone?:
 
 export function SectionTitle({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: ReactNode }) {
   return (
-    <header className="mb-6">
+    <header className="mb-6 lg:mb-3">
       {eyebrow && <p className="mb-1.5 text-[0.7rem] font-bold uppercase tracking-[0.32em] text-cyan-400">{eyebrow}</p>}
-      <h1 className="font-serif text-3xl font-semibold tracking-tight text-frost-50 sm:text-[2.6rem] sm:leading-[1.05]">{title}</h1>
+      <h1 className="font-serif text-3xl font-semibold tracking-tight text-frost-50 sm:text-[2.6rem] sm:leading-[1.05] lg:text-3xl">{title}</h1>
       <div className="gold-rule mt-3 max-w-xs" aria-hidden="true" />
       {children && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-frost-500">{children}</p>}
     </header>

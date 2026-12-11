@@ -277,7 +277,7 @@ export function RouletteGame() {
   const helperList = [...SELECTIONS.values()].filter((s) => ["straight", "split", "street", "corner", "line"].includes(s.kind) && s.numbers.includes(helperNumber));
 
   return (
-    <div className="space-y-6">
+    <div className="game-split game-split--side space-y-6">
       <section ref={stageRef} aria-label="Mesa de ruleta" className="rl-stage relative scroll-mt-20 overflow-hidden rounded-3xl border border-ink-700/80 p-3 shadow-panel sm:p-6">
         <div className="bg-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
         <div className="relative flex flex-wrap items-center justify-between gap-3 px-1">
@@ -302,7 +302,7 @@ export function RouletteGame() {
           </div>
         </div>
 
-        <div className="relative mt-3 grid items-center gap-3 lg:grid-cols-[1.4fr_1fr]">
+        <div className="rl-split relative mt-3 grid items-center gap-3 lg:grid-cols-[1.4fr_1fr]">
           <div className="mx-auto w-full max-w-2xl">
             <RouletteWheel spin={spin} reduced={reduced} onDone={settled} />
           </div>

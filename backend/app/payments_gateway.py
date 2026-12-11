@@ -19,6 +19,7 @@ Mercado Pago (Checkout Pro, ADR-0014; token en la variable de entorno MP_ACCESS_
   POST /mp/preference              -> crea la preferencia: {"preference_id", "init_point", "sandbox_init_point"}
   GET  /mp/payment/<id>            -> un pago (lo justo para decidir)
   GET  /mp/payments?ref=<uuid>     -> pagos de una compra (external_reference)
+  POST /mp/refund                  -> devolución TOTAL de un pago: {"status"}
 """
 
 import hmac
@@ -247,7 +248,9 @@ def mp_create_preference(payload: dict[str, Any]) -> dict[str, str]:
     notify = payload.get("notification_url")
     if not (_UUID.fullmatch(purchase_id) and _URL.fullmatch(back) and len(back) <= 300):
         raise GatewayError(400, "invalid_request")
-    if notify is not None and not (isinstance(notify, str) and notify.startswith("https://") and _URL.fullmatch(notify)):
+    if notify is not None and not (
+        isinstance(notify, str) and notify.startswith("https://") and _URL.fullmatch(notify)
+    ):
         raise GatewayError(400, "invalid_request")
     for v in (amount, chips):
         if not isinstance(v, int) or isinstance(v, bool) or v <= 0:
@@ -277,7 +280,11 @@ def mp_create_preference(payload: dict[str, Any]) -> dict[str, str]:
     for k in ("init_point", "sandbox_init_point"):
         if out[k] and not out[k].startswith(("https://www.mercadopago.com", "https://sandbox.mercadopago.com")):
             raise GatewayError(502, "mp_bad_response")
-    return {"preference_id": out["id"], "init_point": out["init_point"], "sandbox_init_point": out["sandbox_init_point"]}
+    return {
+        "preference_id": out["id"],
+        "init_point": out["init_point"],
+        "sandbox_init_point": out["sandbox_init_point"],
+    }
 
 
 def mp_get_payment(payment_id: str) -> dict[str, Any]:
@@ -295,6 +302,16 @@ def mp_search(ref: str) -> dict[str, Any]:
     if not isinstance(results, list):
         raise GatewayError(502, "mp_bad_response")
     return {"results": [_mp_payment(p) for p in results]}
+
+
+def mp_refund(payload: dict[str, Any]) -> dict[str, str]:
+    """Devuelve el pago COMPLETO a la misma tarjeta (sin monto: Mercado Pago devuelve todo)."""
+    payment_id = str(payload.get("payment_id", ""))
+    purchase_id = str(payload.get("purchase_id", ""))
+    if not (_MP_PAYMENT_ID.fullmatch(payment_id) and _UUID.fullmatch(purchase_id)):
+        raise GatewayError(400, "invalid_request")
+    data = _mp("POST", f"/v1/payments/{payment_id}/refunds", {}, idempotency=f"vc-refund-{purchase_id}")
+    return {"status": str(data.get("status") if isinstance(data, dict) else "")}
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
@@ -345,7 +362,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self._send(404, {"error": "not_found"})
 
     def do_POST(self) -> None:  # noqa: N802
-        if self.path not in ("/checkout", "/mp/preference"):
+        routes = {"/checkout": create_checkout, "/mp/preference": mp_create_preference, "/mp/refund": mp_refund}
+        if self.path not in routes:
             self._send(404, {"error": "not_found"})
             return
         try:
@@ -363,8 +381,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if not isinstance(payload, dict):
             self._send(400, {"error": "invalid_request"})
             return
-        fn = mp_create_preference if self.path == "/mp/preference" else create_checkout
-        self._handle(lambda: fn(payload))
+        self._handle(lambda: routes[self.path](payload))
 
 
 def main() -> None:
