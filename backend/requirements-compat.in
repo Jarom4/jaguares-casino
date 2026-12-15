@@ -3,7 +3,7 @@
 # NO se instala en la imagen: solo demuestra que la combinación aprobada es viable.
 # Cada fase añadirá a requirements.in solo lo que realmente use.
 fastapi==0.165.0
-uvicorn[standard]==0.54.0
+uvicorn[standard]==0.55.0
 pydantic-settings
 sqlalchemy[asyncio]==2.1.9
 asyncpg==0.32.0
